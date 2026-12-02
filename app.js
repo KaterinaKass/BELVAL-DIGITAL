@@ -6,7 +6,7 @@ q('.add').forEach(b=>b.onclick=()=>{set.has(b.dataset.k)?set.delete(b.dataset.k)
 q('[data-pick]').forEach(a=>a.addEventListener('click',()=>{set.add(a.dataset.pick);draw()}));
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;draw()}).observe($('order'));
 const sc=()=>h.classList.toggle('on',scrollY>30);addEventListener('scroll',sc,{passive:true});sc();
-const menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};bg.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=()=>menu(false);
+const menu=o=>{document.documentElement.classList.toggle('lock',o);h.classList.toggle('mo',o);nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};bg.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});matchMedia('(min-width:1001px)').addEventListener('change',()=>menu(false));
 $('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:'+me.dataset.mail+'?subject='+encodeURIComponent('Project request from '+d.get('name'))+'&body='+encodeURIComponent('Order:\n'+([...set].join('\n')||'-')+'\n\nName: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('msg'))};draw();
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 // hero: moving silk drawn on the graphics card, about 1 KB instead of a video file
@@ -39,6 +39,10 @@ const draw=t=>{mx+=(silk.m[0]-mx)*.05;my+=(silk.m[1]-my)*.05;g.uniform2f(ur,c.wi
 const loop=t=>{raf=0;if(t-last>30){last=t;draw(t)}if(on)raf=requestAnimationFrame(loop)};
 new ResizeObserver(size).observe(c);size();c.classList.add('on');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(c)})();
+// second headline line: one gradient that flows through all the letters
+(()=>{const l=document.querySelector('.l2'),f=()=>{const s=q('.wd',l);l.style.setProperty('--w',Math.max(320,...s.map(w=>w.offsetLeft+w.offsetWidth-l.offsetLeft))*1.35+'px');s.forEach(w=>q('span',w).forEach(c=>c.style.setProperty('--x',c.offsetLeft+(c.offsetParent==w?w.offsetLeft:0)-l.offsetLeft+'px')))};document.fonts.ready.then(f);addEventListener('resize',f)})();
+// portfolio: cards slide over each other
+const pj=q('.pj');if(!calm){const st=()=>{if(innerWidth<861)return;pj.forEach((p,i)=>{const n=pj[i+1];if(!n)return;const h=p.offsetHeight,k=Math.max(0,Math.min(1,1-(n.getBoundingClientRect().top-parseFloat(getComputedStyle(n).top))/h));p.style.scale=1-k*.07;p.style.setProperty('--d',k*.55)})};addEventListener('scroll',st,{passive:true});st()}
 // studio: stars that twinkle slowly
 const sky=()=>{const c=$('stars'),x=c.getContext('2d');let S=[],on=false,raf=0,last=0;const size=()=>{c.width=c.clientWidth;c.height=c.clientHeight;S=Array.from({length:Math.round(c.width/11)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:.5+Math.random()**3*1.5,p:Math.random()*6.3,s:.5+Math.random()*.9}));draw(0)};
 const draw=t=>{x.clearRect(0,0,c.width,c.height);for(const s of S){x.globalAlpha=.12+.8*(.5+.5*Math.sin(t/1000*s.s+s.p))**2;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill();if(s.r>1.4){x.globalAlpha*=.18;x.beginPath();x.arc(s.x,s.y,s.r*3.2,0,6.3);x.fill()}}};
