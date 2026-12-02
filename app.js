@@ -8,11 +8,48 @@ new IntersectionObserver(([e])=>{seen=e.isIntersecting;draw()}).observe($('order
 const sc=()=>h.classList.toggle('on',scrollY>30);addEventListener('scroll',sc,{passive:true});sc();
 const menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};bg.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=()=>menu(false);
 $('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:'+me.dataset.mail+'?subject='+encodeURIComponent('Project request from '+d.get('name'))+'&body='+encodeURIComponent('Order:\n'+([...set].join('\n')||'-')+'\n\nName: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('msg'))};draw();
-const far=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$('studio').classList.add('near');import(new URL(me.dataset.cam,location.href));far.disconnect()}}),{rootMargin:'700px 0px'});far.observe($('studio'));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+// hero: moving silk drawn on the graphics card, about 1 KB instead of a video file
+const silk={m:[0,0]};(()=>{const c=$('silk'),g=c.getContext('webgl',{antialias:false,alpha:false});if(!g)return;
+const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},p=g.createProgram();
+g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 r,m;uniform float t;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 u=gl_FragCoord.xy/r,q=u;float as=r.x/r.y;q.x*=as;q+=m*vec2(-.06,.06);
+vec3 c=vec3(.020,.022,.060);
+for(int k=0;k<4;k++){float i=float(k);
+float w=n(vec2(q.x*.75+i*3.7-t*.05,t*.07+i*2.))-.5;
+float y=.50+(i-1.5)*.11+w*(.75+.1*i)+.10*sin(q.x*1.5+t*.16+i*1.4)+(u.x-.5)*.18;
+float d=q.y-y;
+float th=.10+.16*n(vec2(q.x*.9+i*5.,t*.06));
+float body=smoothstep(-th*1.9,0.,d)*smoothstep(.012,-.004,d);
+float fold=.5+.5*sin(d*(26.+i*6.)+q.x*3.+n(vec2(q.x*1.6,i+t*.1))*7.);
+vec3 a=mix(vec3(.04,.22,1.),vec3(.42,.10,.95),smoothstep(0.,.38,u.x+w*.35));
+a=mix(a,vec3(.93,.04,.52),smoothstep(.28,.66,u.x+w*.4));a=mix(a,vec3(1.,.16,.22),smoothstep(.58,.86,u.x));a=mix(a,vec3(1.,.58,.18),smoothstep(.94,1.3,u.x+w*.3));
+c+=a*body*(.30+1.05*fold*fold)*(.55+.7*n(vec2(q.x*1.2-t*.05,q.y*2.+i)));
+c+=mix(a,vec3(1.),.35)*exp(-abs(d)*170.)*.9*n(vec2(q.x*2.-t*.15,i*9.));}
+c*=1.-.35*pow(length(u-.5)*1.15,2.);c=1.-exp(-c*1.5);c+=(h(gl_FragCoord.xy)-.5)/200.;
+gl_FragColor=vec4(c,1.);}`));
+g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return;g.useProgram(p);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');const la=g.getAttribLocation(p,'a');g.enableVertexAttribArray(la);g.vertexAttribPointer(la,2,g.FLOAT,false,0,0);
+const U=n=>g.getUniformLocation(p,n),ur=U('r'),um=U('m'),ut=U('t');let on=false,raf=0,last=0,mx=0,my=0;
+const size=()=>{const s=Math.min(1,1100/c.clientWidth);c.width=c.clientWidth*s;c.height=c.clientHeight*s;g.viewport(0,0,c.width,c.height);draw(6e3)};
+const draw=t=>{mx+=(silk.m[0]-mx)*.05;my+=(silk.m[1]-my)*.05;g.uniform2f(ur,c.width,c.height);g.uniform2f(um,mx,my);g.uniform1f(ut,t/1000+20);g.drawArrays(g.TRIANGLES,0,3)};
+const loop=t=>{raf=0;if(t-last>30){last=t;draw(t)}if(on)raf=requestAnimationFrame(loop)};
+new ResizeObserver(size).observe(c);size();c.classList.add('on');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(c)})();
+// studio: stars that twinkle slowly
+const sky=()=>{const c=$('stars'),x=c.getContext('2d');let S=[],on=false,raf=0,last=0;const size=()=>{c.width=c.clientWidth;c.height=c.clientHeight;S=Array.from({length:Math.round(c.width/11)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:.5+Math.random()**3*1.5,p:Math.random()*6.3,s:.5+Math.random()*.9}));draw(0)};
+const draw=t=>{x.clearRect(0,0,c.width,c.height);for(const s of S){x.globalAlpha=.12+.8*(.5+.5*Math.sin(t/1000*s.s+s.p))**2;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill();if(s.r>1.4){x.globalAlpha*=.18;x.beginPath();x.arc(s.x,s.y,s.r*3.2,0,6.3);x.fill()}}};
+const loop=t=>{raf=0;if(t-last>45){last=t;draw(t)}if(on)raf=requestAnimationFrame(loop)};new ResizeObserver(size).observe(c);if(!calm)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(c)};
+// numbers count up
+const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const b=e.target,n=+b.dataset.n;if(calm||n<5)return;const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});q('[data-n]').forEach(b=>cnt.observe(b));
+q('a[href="#compare"]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.cmp').open=true}));
+const far=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$('studio').classList.add('near');q('.pn').forEach(p=>p.src=p.dataset.src);sky();import(new URL(me.dataset.cam,location.href));far.disconnect()}}),{rootMargin:'700px 0px'});far.observe($('studio'));
 // show blocks as they scroll in
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-q('.rv,.pack,.bcard,.site,.mini,.ph').forEach(x=>{x.classList.add('rv');const i=[...x.parentNode.children].indexOf(x);x.style.setProperty('--dl',(i%4)*80+'ms');rv.observe(x)});
+q('.rv,.ph').forEach(x=>{x.classList.add('rv');const i=[...x.parentNode.children].indexOf(x);x.style.setProperty('--dl',(i%4)*80+'ms');rv.observe(x)});
 // visibility: the picture follows the row
 const rows=q('.vrow'),panes=q('.pane'),pick=i=>{rows.forEach((r,j)=>r.classList.toggle('on',i==j));panes.forEach((p,j)=>p.classList.toggle('on',i==j))};
 rows.forEach((r,i)=>{r.addEventListener('pointerenter',()=>pick(i));r.addEventListener('focusin',()=>pick(i))});
@@ -21,7 +58,6 @@ const st=q('.strip'),open=s=>st.forEach(x=>x.classList.toggle('on',x==s));st.for
 // drag the video row
 const rl=document.querySelector('.reels');if(fine){let x0=null,l0,mv=0;rl.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;x0=e.clientX;l0=rl.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;rl.classList.add('drag');rl.scrollLeft=l0-mv});addEventListener('pointerup',()=>{x0=null;rl.classList.remove('drag')})}
 if(!fine||calm)return;
-q('[data-tilt]').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--rx',(.5-y)*9+'deg');c.style.setProperty('--ry',(x-.5)*11+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})});
-const he=$('hero'),fl=q('.float>div'),mesh=document.querySelector('.mesh');he.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;fl.forEach(f=>f.style.translate=`${x*f.dataset.d}px ${y*f.dataset.d}px`);mesh.style.translate=`${x*60}px ${y*60}px`});
+const gc=$('gcard');$('hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gc.style.transform=`perspective(1000px) rotateY(${x*16-5}deg) rotateX(${-y*12}deg)`;silk.m=[x,y]});
 q('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.28}px`});b.addEventListener('pointerleave',()=>b.style.translate='0px')});
 })();

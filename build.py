@@ -1,6 +1,7 @@
 """Builds index.html. Edit the text here, then run: python3 build.py"""
 import html,hashlib
-from art import art
+OFFICE='Technoport<br>9, avenue des Hauts-Fourneaux<br>L-4362 Esch-sur-Alzette, Luxembourg'
+MAP='https://www.google.com/maps/search/?api=1&amp;query=Technoport+9+avenue+des+Hauts-Fourneaux+Esch-sur-Alzette'
 EMAIL='hello@belvaldigital.lu'  # TODO: confirm the real address
 e=html.escape
 def btn(n,cat,label='Add to order',cls=''):
@@ -17,13 +18,6 @@ def add(n,cat):
     return f'<button class="add" type="button" aria-pressed="false" data-k="{k}" aria-label="Add {e(n,True)}">Add to order</button>'
 LOGO='''<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="g1" x1="8" y1="6" x2="14" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#2a8cff"/><stop offset="1" stop-color="#7a35ff"/></linearGradient><linearGradient id="g2" x1="12" y1="8" x2="40" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#7a35ff"/><stop offset="1" stop-color="#ff3fa4"/></linearGradient><linearGradient id="g3" x1="12" y1="40" x2="42" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#ff2a6d"/><stop offset="1" stop-color="#ffab4a"/></linearGradient></defs><path d="M14 40h14.5a8.5 8.5 0 0 0 0-17H20" stroke="url(#g3)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8h14a7.5 7.5 0 0 1 0 15h-6" stroke="url(#g2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 8v32" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/></svg>'''
 logo=f'<a class="logo" href="#top">{LOGO}<span>BELVAL DIGITAL</span></a>'
-lamps=''.join(f'<circle class="lamp" cx="{x}" cy="{y}" r="2.6" fill="{c}"/>' for x,y,c in [(212,150,'#ffcf8a'),(250,190,'#ff5a7a'),(300,90,'#ffcf8a'),(330,160,'#7fd0ff'),(905,120,'#ffcf8a'),(960,70,'#ff5a7a'),(1010,170,'#7fd0ff'),(1080,200,'#ffcf8a'),(560,232,'#ffcf8a'),(700,240,'#ff5a7a'),(1270,205,'#ffcf8a')])
-def lattice(x,y0,y1,w):
-    n=max(2,(y1-y0)//w);s=(y1-y0)/n
-    return f'M{x} {y0}V{y1}M{x+w} {y0}V{y1}'+''.join(f'M{x} {y0+k*s:.0f}L{x+w} {y0+(k+1)*s:.0f}M{x+w} {y0+k*s:.0f}L{x} {y0+(k+1)*s:.0f}M{x} {y0+k*s:.0f}H{x+w}' for k in range(n))
-def furnace(x):  # simplified Belval blast furnace
-    return f'<path d="M{x} 300V190l16-20v-50l14-26h44l14 26v50l16 20v110zM{x+38} 94V40h28v54zM{x+30} 40h44v-9H{x+30}zM{x+120} 300v-120q0-22 20-22t20 22v120zM{x+166} 300V190q0-20 18-20t18 20v110zM{x-60} 300V120h16v180zM{x-64} 120h24v-7h-24z"/><path fill="none" stroke="#04041a" stroke-width="7" d="M{x+66} 48C{x+120} 30 {x+140} 90 {x+140} 165M{x+38} 60C{x-10} 60 {x-30} 90 {x-52} 118"/><path fill="none" stroke="#04041a" stroke-width="3" d="{lattice(x+84,30,170,18)}M{x+10} 150H{x+170}M{x-50} 200H{x+120}M{x+93} 34L{x+330} 290M{x+104} 34L{x+345} 290"/>'
-sky=f'<svg class="sky" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#04041a">{furnace(200)}<g transform="translate(0,-18)">{furnace(900)}</g><path d="M0 262h160v-18h70v10h260v-14h120v18h130v-26h90v20h420v-16h110v12h80v52H0zM610 250V120h14v130zM1330 260V90h16v170zM660 258v-44h110v44z"/></g>{lamps}</svg>'
 SITES=[('Landing page','One page with one goal: a sale, a sign-up or a call.',['One long page','Sign-up form','Ready for ads'],'landing'),('Business card website','Who you are and how to reach you.',['One to three pages','Map and contacts','Works on phones'],'card'),('CV and portfolio website','Your work and experience in one link.',['Project gallery','CV to download','Contact button'],'cv'),('Conference website','Everything guests need before and during your event.',['Schedule and speakers','Tickets','Partner pages'],'conf'),('Services website','A clear page for each service.',['A page per service','Request form','Reviews and questions'],'services'),('Small business website','For a shop, restaurant, salon or local company.',['Up to eight pages','News or menu','Google setup'],'shop')]
 WEB=[('Website redesign','A fresh look for the site you have.'),('Multilingual Website Creation','Your site in the languages your clients speak.'),('Online Booking & Lead Generation','Let people book or ask for a quote online.'),('Website Analytics & Conversion Tracking','See where your visitors and clients come from.'),('Website Hosting & Maintenance','We keep your site online and up to date.')]
 VIS=[('SEO','Help people find you on Google.'),('Local SEO & Google Business Profile','Show up on Google Maps and in local searches.'),('GEO / AI Search Visibility','Help AI tools like ChatGPT find and mention you.'),('Google Ads','Show up when people search for what you sell.'),('Meta Ads','Ads on Facebook and Instagram.'),('LinkedIn Ads','Reach companies and professionals.'),('TikTok Ads','Short video ads for a younger audience.'),('Email Marketing & Automation','Newsletters and emails that send themselves.'),('Articles in local media and newspapers','We write your story and pitch it to the local press.')]
@@ -34,48 +28,88 @@ PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event 
 WK='redesign lang booking analytics hosting'.split();BK='logo identity print'.split();PKK='p1 p2 p3 p4'.split()
 VK='seo local geo gads meta linkedin tiktok email press'.split();DK='film evideo socialc reel motion shoot studiop company'.split();HK='portrait pevent sport aerial arch street movie theater pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(5,9,8,9),(len(WEB),len(VIS),len(VID),len(PH))
-ix=0
-def A(k):
-    global ix; ix+=1; return art(k,ix-1)
-words=lambda t:' '.join(f'<span class="w"><span style="--i:{i}">{w}</span></span>' for i,w in enumerate(t.split()))
-sites=''.join(f'<article class="site s{i}" data-tilt>{A(k)}<div class="info"><h3>{n}</h3><p>{d}</p><div class="more"><div><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul>{btn(n,"Website",cls="lite")}</div></div></div></article>' for i,(n,d,l,k) in enumerate(SITES))
-extras=''.join(f'<article class="mini">{A(k)}<h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,"Web")}</article>' for (n,d),k in zip(WEB,WK))
-brand=''.join(f'<article class="bcard" data-tilt>{A(k)}<div><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,"Branding",cls="lite")}</div></article>' for (n,d),k in zip(BR,BK))
-va=[A(k) for k in VK]
-stage=''.join(f'<div class="pane{" on" if i==0 else ""}">{x}</div>' for i,x in enumerate(va))
-vis=''.join(f'<li class="vrow{" on" if i==0 else ""}" data-i="{i}"><div class="vart">{art(VK[i],ix-9+i)}</div><div><h3>{e(n)}</h3><p>{e(d)}</p></div>{btn(n,"Visibility")}</li>' for i,(n,d) in enumerate(VIS))
-vids=''.join(f'<article class="reel">{A(k)}<div><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,"Video and content",cls="lite")}</div></article>' for (n,d),k in zip(VID,DK))
-strips=''.join(f'<article class="strip" tabindex="0">{A(k)}<h3>{n.replace(" photography","")}</h3><div class="in"><p>{e(d)}</p>{btn(n,"Photography",cls="lite")}</div></article>' for (n,d),k in zip(PH,HK))
-packs=''.join(f'<article class="pack" data-tilt>{A(k)}<div class="body"><h3>{n}</h3><p>{t}</p><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul><p class="time">{w}</p>{btn(n,"Package","Choose package")}<a class="call" href="#order" data-pick="Discovery call">Book a Discovery Call</a></div></article>' for (n,t,_,l,w),k in zip(PK,PKK))
+
+def im(k,alt='',w=900,h=675,cls='',eager=False): return f'<img class="{cls}" src="assets/img/p/{k}.webp" alt="{e(alt,True)}" width="{w}" height="{h}" '+('fetchpriority="high">' if eager else 'loading="lazy" decoding="async">')
+_n=0
+def kick(t):
+    global _n;_n+=1;return f'<p class="kick"><b>{_n:02d}</b>BELVAL DIGITAL <i>/</i> {t}</p>'
+def head(k,t,p,x=''): return f'<div class="head rv {x}"><div class="ln"></div><div>{kick(k)}<h2>{t}</h2></div><p class="lead">{p}</p></div>'
+AR='<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+CK='<svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.3l3 3 6-6.4" fill="none" stroke="var(--on)" stroke-width="2"/></svg>'
+_l=0
+def letters(t,cls):
+    global _l;o=[]
+    for w in t.split():
+        c=''
+        for ch in w: c+=f'<span style="--i:{_l}">{ch}</span>';_l+=1
+        o.append(f'<span class="wd">{c}</span>')
+    return f'<span class="l {cls}" aria-hidden="true">{" ".join(o)}</span>'
+chips=lambda l:'<ul class="chips">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
+CATS=[('cweb','websites','Websites','A clear site that brings you clients.',['Landing pages','Business sites','Conferences','Portfolios','Online booking'],'A laptop lit in blue, violet and orange'),
+('cbrand','branding','Branding','One look everywhere.',['Logo','Brand identity','Print and digital'],'A fan of colour samples'),
+('cvis','visibility','Visibility','Be found on Google, social media and AI search.',['SEO','Google Ads','Meta Ads','AI search','Local press'],'An eye in pink and blue light'),
+('cvid','video','Video and content','Films and posts people want to watch.',['Company films','Events','Short videos','Motion design'],'A cinema camera in neon light'),
+('cpho','photo','Photography','Portraits, events, products and places.',['Portraits','Events','Architecture','Aerial','Advertising'],'A camera in violet light')]
+cats=''.join(f'<a class="cat c{i} rv" href="#{h}"><figure>{im(k,alt)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(c)}<span class="ex">Explore {AR}</span></div></a>' for i,(k,h,n,d,c,alt) in enumerate(CATS))
+total=len(SITES)+len(WEB)+len(BR)+len(VIS)+len(VID)+len(PH)
+nums=''.join(f'<div class="num rv"><p><b data-n="{n}">{n}</b><span>{u}</span></p><p>{t}</p></div>' for n,u,t in [(1,'week','our target for a standard website'),(4,'packages','ready to order'),(total,'services','to order one by one'),(30,'+ years','of experience behind our camera')])
+packs=''.join(f'<article class="pack rv"><figure>{im(k)}</figure><div class="body"><h3>{n}</h3><p>{t}</p><ul>{"".join(f"<li>{CK}{x}</li>" for x in l)}</ul><p class="time">{w}</p>{btn(n,"Package","Choose package","full")}<a class="call" href="#order" data-pick="Discovery call">Book a Discovery Call</a></div></article>' for (n,t,_,l,w),k in zip(PK,PKK))
+steps=''.join(f'<li class="rv"><b>{i+1:02d}</b><h3>{t}</h3><p>{d}</p></li>' for i,(t,d) in enumerate([('Call','We talk about what you need.'),('Plan','You get a clear scope, price and date.'),('Build','We create, you review.'),('Launch','Your business goes online.')]))
+def over(n,d,k,cat,w,h,cls): return f'<article class="over {cls} rv">{im(k,"",w,h)}<div><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat,cls="glass")}</div></article>'
+brand=''.join(over(n,d,k,'Branding',720,960,'') for (n,d),k in zip(BR,BK))
+sites=''.join(f'<article class="site s{i} rv"><figure>{im(k)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(l)}{btn(n,"Website",cls="glass")}</div></article>' for i,(n,d,l,k) in enumerate(SITES))
+extras=''.join(f'<article class="mini rv"><figure>{im(k,"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,"Web")}</article>' for (n,d),k in zip(WEB,WK))
+stage=''.join(f'<div class="pane{" on" if i==0 else ""}">{im(k)}</div>' for i,k in enumerate(VK))
+vis=''.join(f'<li class="vrow{" on" if i==0 else ""}" data-i="{i}"><div class="vart">{im(VK[i])}</div><div><h3>{e(n)}</h3><p>{e(d)}</p></div>{btn(n,"Visibility")}</li>' for i,(n,d) in enumerate(VIS))
+vids=''.join(over(n,d,k,'Video and content',720,960,'reel') for (n,d),k in zip(VID,DK))
+strips=''.join(f'<article class="strip" tabindex="0">{im(k,"",720,960)}<h3>{n.replace(" photography","")}</h3><div class="in"><p>{e(d)}</p>{btn(n,"Photography",cls="glass")}</div></article>' for (n,d),k in zip(PH,HK))
 mq=''.join(f'<span>{x}</span>' for x in ['Branding','Websites','SEO','Google Ads','Meta Ads','TikTok Ads','AI search','Video','Photography','Motion design','Local press'])
 imgs=['White studio with softboxes and lights','Photographer at work in a large white studio','Studio with lights and a computer desk','White backdrop with studio lights','Leica camera and lens','Two Canon cameras on tripods']
 photos=''.join(f'<figure class="ph f{i}"><img src="assets/img/studio-{i+1}.webp" alt="{a}" width="720" height="497" loading="lazy"></figure>' for i,a in enumerate(imgs))
-def head(t,p,x=''): return f'<div class="head rv {x}"><h2>{t}</h2><p class="lead">{p}</p></div>'
+FAQ=[('Is every website ready in one week?','One week is our target for a standard website with a clear scope. Larger sites need more time. We agree on the date before we start.'),('Can I order only one service?','Yes. Add any service to your order. Packages cost less than the same services booked one by one.'),('Can my website be in several languages?','Yes. Tell us which languages your clients speak.'),('Do you come to our office?','Yes. We bring our equipment to your company or event. You can also come to the studio.'),('How do I start?','Book a Discovery Call. Tell us what you need and we will send you a quote.')]
+faq=''.join(f'<details class="rv"><summary>{q}<i></i></summary><p>{a}</p></details>' for q,a in FAQ)
 V=lambda f:hashlib.md5(open(f,'rb').read()).hexdigest()[:6]
+CTA=f'<a class="btn {{}}" href="#order" data-pick="Discovery call">Book a Discovery Call {AR}</a>'
+fl=LOGO
+for x in '123': fl=fl.replace('g'+x,'h'+x)
+NAV=[('services','Services'),('packages','Packages'),('work','Portfolio'),('studio','Studio'),('faq','FAQ')]
+k1=head('SERVICES','Everything your business needs online.','We are a fast, creative digital studio powered by AI, for small businesses, startups and independent professionals in Luxembourg.')
+k2=kick('PACKAGES');k3=head('HOW IT WORKS','Four simple steps.','You always know what happens next.')
+k4=head('BRANDING','Look like one company everywhere.','From your website to your business card.')
+k5=head('WEB','Choose your website.','Standard sites with a clear scope take about a week. Larger sites need more time.')
+k6=kick('PORTFOLIO');k7=head('VISIBILITY','Be seen by the right people.','Choose one service or combine several.')
+k8=head('VIDEO AND CONTENT','Stories people watch.','We film and photograph in the studio, at your event or in your office.')
+k9=head('PHOTOGRAPHY','Photos with character.','Our photographer is Jean-Paul Kieffer. He has more than 30 years of experience and works in his own studio in Luxembourg.')
+k10=kick('STUDIO');k11=head('INSIDE THE STUDIO','Bright, large and ready.','White walls and professional equipment.')
+k12=kick('FAQ');k13=kick('CONTACT')
 H=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BELVAL DIGITAL | Your Business Online. In Just One Week.</title>
 <meta name="description" content="Fast, creative, AI-driven digital studio for small businesses, startups and independent professionals in Luxembourg.">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope.woff2"><link rel="stylesheet" href="styles.css?{V('styles.css')}"><script>document.documentElement.className='js'</script></head><body id="top">
-<header><div class="wrap bar0"><a class="logo" href="#top">{LOGO}<span>BELVAL DIGITAL</span></a><nav id="nav" aria-label="Main"><a href="#packages">Packages</a><a href="#branding">Branding</a><a href="#websites">Web</a><a href="#visibility">Visibility</a><a href="#video">Video and content</a><a href="#studio">Studio</a></nav><a class="btn dark" href="#order" data-pick="Discovery call">Book a call</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div></header>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#05070d"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope.woff2"><link rel="stylesheet" href="styles.css?{V('styles.css')}"><script>document.documentElement.className='js'</script></head><body id="top">
+<header><div class="wrap bar0"><a class="logo" href="#top">{LOGO}<span>BELVAL DIGITAL</span></a><nav id="nav" aria-label="Main">{''.join(f'<a href="#{i}">{t}</a>' for i,t in NAV)}</nav><a class="btn iv" href="#order" data-pick="Discovery call">Book a call {AR}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div></header>
 <main>
-<section class="hero" id="hero"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap hgrid"><div><h1>{words('Your Business Online.')}<br>{words('In Just One Week.')}</h1><p class="lead">From concept to a professional digital presence, powered by AI and creative thinking.</p><div class="row"><a class="btn dark" href="#order" data-pick="Discovery call">Book a Discovery Call</a><a class="btn line" href="#packages">See the packages</a></div><p class="fine">One week is our target for standard websites with a clear scope.</p></div>
-<div class="float" aria-hidden="true"><div data-d="26">{art('landing',8)}</div><div data-d="-34">{art('shoot',3)}</div><div data-d="48">{art('gads',4)}</div><div data-d="-20">{art('identity',11)}</div></div></div></section>
-<div class="mq" aria-hidden="true"><div>{mq}{mq}</div></div>
-<section class="pillars"><div class="wrap"><p class="say rv">We are a fast, creative and accessible AI-driven digital studio for small businesses, startups and independent professionals in Luxembourg.</p><div class="three"><div class="pl p-a rv"><h2>Fast</h2><p>AI helps us build standard websites in about a week.</p></div><div class="pl p-b rv"><h2>Creative</h2><p>Modern branding, beautiful web design, photos and video.</p></div><div class="pl p-c rv"><h2>Visible</h2><p>Be found on Google, on social media and in AI search.</p></div></div></div></section>
-<section id="packages" class="grey"><div class="wrap">{head('Ready-to-order packages','Each bundle costs less than the same services booked one by one. You can also order any service on its own.')}<div class="packs">{packs}</div>{table}</div></section>
-<section id="branding"><div class="wrap">{head('Branding','Look like one company everywhere, from your website to your business card.')}<div class="bcards">{brand}</div></div></section>
-<section id="websites" class="grey"><div class="wrap">{head('Web','Standard sites with a clear scope take about a week. Larger sites need more time.')}<div class="bento">{sites}</div><h3 class="sub">Add to your website</h3><div class="minis">{extras}</div></div></section>
-<section class="case"><div class="wrap"><div class="rv"><h2>Portfolio</h2><p class="lead">Conference website for DevFest Luxembourg 2027, with the schedule, speakers, partners and tickets in one place.</p></div><div class="shot" data-tilt><img src="assets/img/devfest.webp" alt="Home page of the DevFest Luxembourg 2027 website" width="1100" height="688" loading="lazy"></div></div></section>
-<section id="visibility"><div class="wrap">{head('Visibility','Be seen by the people you want to reach. Choose one service or combine several.')}<div class="vgrid"><div class="stage" aria-hidden="true">{stage}</div><ul class="vlist">{vis}</ul></div></div></section>
-<section id="video" class="lilac"><div class="wrap">{head('Video and Content Creation','We film and photograph in the studio, at your event or in your office.')}</div><div class="reels" tabindex="0" role="region" aria-label="Video and content services">{vids}</div></section>
-<section id="photo"><div class="wrap">{head('Photography','Our photographer is Jean-Paul Kieffer. He has more than 30 years of experience and works in his own studio in Luxembourg.')}<div class="strips">{strips}</div></div></section>
-<section id="studio" class="studio"><div class="sbg" aria-hidden="true"></div><div class="wrap"><div class="txt"><h2>A fully equipped photo and video studio</h2><p class="lead">A large white studio with professional cameras and lights. Come for portraits, product photos or video.</p><a class="btn white" href="#order" data-pick="Studio: Studio session">Book the studio</a></div></div><canvas id="cam" role="img" aria-label="3D camera that turns towards your cursor"></canvas></section>
-<section class="grey"><div class="wrap">{head('Inside the studio','A large, bright space with white walls and professional equipment.')}<div class="photos">{photos}</div><div class="gear"><div><h3>Leica and Canon</h3><p>Professional cameras and lenses for every kind of shoot.</p></div><div><h3>Large white space</h3><p>Room for teams, products and full-length portraits.</p></div><div><h3>Studio lighting</h3><p>Soft or dramatic light, set up for your shoot.</p></div><div><h3>Laptop on set</h3><p>See your photos on a screen during the shoot.</p></div></div></div></section>
-<section id="order" class="contact"><div class="wrap cgrid"><div><h2>Book a Discovery Call</h2><p class="lead">Tell us what you need and when you can talk. We will reply with a time and a quote.</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></div>
-<form id="f"><div><strong>Your order</strong><div class="picked" id="picked" aria-live="polite"></div></div><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Your project<textarea name="msg"></textarea></label><button class="btn dark">Write the email</button><small>This opens your email app with the message ready to send.</small></form></div>{sky}</section>
+<section class="hero" id="hero"><canvas id="silk" aria-hidden="true"></canvas><div class="veil"></div><div class="wrap hin"><p class="caps">Belval Digital <i>/</i> Digital studio <i>/</i> Luxembourg</p>
+<h1 aria-label="Your Business Online. In Just One Week.">{letters('Your Business Online.','l1')}{letters('In Just One Week.','l2')}</h1>
+<div class="hlow"><div><p class="lead">From concept to a professional digital presence, powered by AI and creative thinking.</p><div class="row">{CTA.format('iv')}<a class="btn out" href="#packages">See the packages</a></div></div>
+<div class="gcard" id="gcard"><span class="tag">FAST / CREATIVE / VISIBLE</span>{im('identity','Two cubes in blue, violet and pink',720,960,eager=True)}<div class="stat"><b>1</b><span>week: our target for standard websites with a clear scope</span></div></div></div></div>
+<div class="wrap hfoot"><span class="scr caps"><i></i>Scroll down</span><ul><li>Websites and branding</li><li>Google and AI search</li><li>Photo and video studio</li><li>Technoport, Belval</li></ul></div></section>
+<section id="services"><div class="wrap">{k1}</div><div class="mq" aria-hidden="true"><div>{mq}{mq}</div></div><div class="wrap"><div class="cats">{cats}</div></div></section>
+<section id="packages" class="blue"><div class="wrap"><div class="two"><div class="rv lined"><div class="ln"></div>{k2}<h2>Four packages. One team.</h2><p class="lead">Each bundle costs less than the same services booked one by one.</p><ul class="cks"><li>{CK}Clear list of what you get</li><li>{CK}You can add any other service</li><li>{CK}One contact from start to finish</li></ul><div class="row">{CTA.format('iv')}<a class="tl" href="#compare">Compare packages {AR}</a></div></div><div class="nums">{nums}</div></div><div class="packs">{packs}</div><div id="compare">{table}</div></div></section>
+<section class="ivory"><div class="wrap">{k3}<ol class="steps">{steps}</ol></div></section>
+<section id="branding" class="night"><div class="wrap">{k4}<div class="three">{brand}</div></div></section>
+<section id="websites"><div class="wrap">{k5}<div class="bento">{sites}</div><h3 class="sub">Add to your website</h3><div class="minis">{extras}</div></div></section>
+<section id="work" class="ivory"><div class="wrap"><div class="case rv"><div>{k6}<h2>DevFest Luxembourg</h2><p>Conference website with the schedule, speakers, partners and tickets in one place.</p>{chips(['Conference','Schedule','Tickets'])}</div><div class="shot"><img src="assets/img/devfest.webp" alt="Home page of the DevFest Luxembourg 2027 website" width="1100" height="688" loading="lazy"></div></div></div></section>
+<section id="visibility"><div class="wrap">{k7}<div class="vgrid"><div class="stage" aria-hidden="true">{stage}</div><ul class="vlist">{vis}</ul></div></div></section>
+<section id="video" class="night"><div class="wrap">{k8}</div><div class="reels" tabindex="0" role="region" aria-label="Video and content services">{vids}</div></section>
+<section id="photo"><div class="wrap">{k9}<div class="strips">{strips}</div></div></section>
+<section id="studio" class="studio"><div class="sbg" aria-hidden="true"><canvas id="stars"></canvas><img class="pn n1" alt="" data-src="assets/img/planet1.webp"><img class="pn n2" alt="" data-src="assets/img/planet2.webp"><img class="pn n3" alt="" data-src="assets/img/planet3.webp"><img class="pn n4" alt="" data-src="assets/img/planet4.webp"></div><div class="wrap"><div class="txt">{k10}<h2>A fully equipped photo and video studio</h2><p class="lead">A large white studio with professional cameras and lights. Come for portraits, product photos or video.</p><a class="btn iv" href="#order" data-pick="Studio: Studio session">Book the studio {AR}</a></div></div><canvas id="cam" role="img" aria-label="3D camera that turns towards your cursor"></canvas></section>
+<section><div class="wrap">{k11}<div class="photos">{photos}</div><div class="gear"><div><h3>Leica and Canon</h3><p>Professional cameras and lenses.</p></div><div><h3>Large white space</h3><p>Room for teams and products.</p></div><div><h3>Studio lighting</h3><p>Soft or dramatic, set up for you.</p></div><div><h3>Laptop on set</h3><p>See your photos during the shoot.</p></div></div></div></section>
+<section id="faq" class="ivory"><div class="wrap two top"><div class="rv lined"><div class="ln"></div>{k12}<h2>Good to know.</h2></div><div class="faq">{faq}</div></div></section>
+<section id="order" class="blue"><div class="wrap two top"><div class="rv lined"><div class="ln"></div>{k13}<h2>Book a Discovery Call.</h2><p class="lead">Tell us what you need and when you can talk. We will reply with a time and a quote.</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><div class="office"><p class="caps">Our office</p><address>{OFFICE}</address><a class="tl" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps {AR}</a></div></div>
+<form id="f"><div><strong>Your order</strong><div class="picked" id="picked" aria-live="polite"></div></div><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Your project<textarea name="msg"></textarea></label><button class="btn bl">Write the email {AR}</button><small>This opens your email app with the message ready to send.</small></form></div></section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#top">{LOGO.replace('g1','h1').replace('g2','h2').replace('g3','h3')}<span>BELVAL DIGITAL</span></a><span>Belval, Esch-sur-Alzette, Luxembourg</span></div></footer>
-<div class="bar" id="bar"><span id="n"></span><a class="btn white" href="#order">Order</a></div>
+<footer><div class="wrap"><div class="ftop"><div class="fbig">{fl}<p>Your business online.</p></div><div class="fcols"><div><h4>Services</h4><a href="#websites">Websites</a><a href="#branding">Branding</a><a href="#visibility">Visibility</a><a href="#video">Video and content</a><a href="#photo">Photography</a></div><div><h4>Studio</h4><a href="#packages">Packages</a><a href="#work">Portfolio</a><a href="#studio">Photo studio</a><a href="#faq">FAQ</a></div><div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="#order" data-pick="Discovery call">Book a Discovery Call</a><span>{OFFICE}</span></div></div></div><p class="fword" aria-hidden="true">BELVAL DIGITAL</p><div class="fbot caps"><span>Belval Digital</span><span>Fast / Creative / Visible</span><a href="#top">Back to top</a></div></div></footer>
+<div class="bar" id="bar"><span id="n"></span><a class="btn iv" href="#order">Order</a></div>
 <script src="app.js?{V('app.js')}" data-cam="./camera.js?{V('camera.js')}" data-mail="{EMAIL}" defer></script></body></html>"""
 open('index.html','w').write(H);open('assets/logo.svg','w').write(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))
