@@ -44,6 +44,16 @@ def letters(t,cls):
         for ch in w: c+=f'<span style="--i:{_l}">{ch}</span>';_l+=1
         o.append(f'<span class="wd">{c}</span>')
     return f'<span class="l {cls}" aria-hidden="true">{" ".join(o)}</span>'
+def wheel(ps):
+    o=''
+    for t,c in ps:
+        i=0;ws=[]
+        for w in t.split():
+            x=''
+            for ch in w: x+=f'<span style="--i:{i}">{ch}</span>';i+=1
+            ws.append(f'<span class="wd">{x}</span>')
+        o+=f'<span class="ph {c}">{" ".join(ws)}</span>'
+    return f'<span class="l l2 wheel" aria-hidden="true">{o}</span>'
 chips=lambda l:'<ul class="chips">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
 CATS=[('cweb','websites','Websites','A clear site that brings you clients.',['Landing pages','Business sites','Conferences','Portfolios','Online booking'],'A laptop lit in blue, violet and orange'),
 ('cbrand','branding','Branding','One look everywhere.',['Logo','Brand identity','Print and digital'],'A fan of colour samples'),
@@ -95,9 +105,9 @@ H=f"""<!doctype html>
 <header><div class="wrap bar0"><a class="logo" href="#top">{LOGO}<span>BELVAL DIGITAL</span></a><nav id="nav" aria-label="Main">{''.join(f'<a href="#{i}">{t}</a>' for i,t in NAV)}<a class="btn bl mcall" href="#order" data-pick="Discovery call">Book a Discovery Call</a></nav><a class="btn iv" href="#order" data-pick="Discovery call">Book a call {AR}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div></header>
 <main>
 <section class="hero" id="hero"><canvas id="silk" aria-hidden="true"></canvas><div class="veil"></div><div class="wrap hin"><p class="caps">Belval Digital <i>/</i> Digital studio <i>/</i> Luxembourg</p>
-<h1 aria-label="Your Business Online. In Just One Week.">{letters('Your Business Online.','l1')}{letters('In Just One Week.','l2')}</h1>
+<h1 aria-label="Your Business Online. In Just One Week.">{letters('Your Business','l1')}{wheel([('Online.','a'),('In Just One Week.','wk'),('On Google.','s'),('On social media.','s'),('On video.','s'),('In AI search.','s')])}</h1>
 <div class="hlow"><div><p class="lead">From concept to a professional digital presence, powered by AI and creative thinking.</p><div class="row">{CTA.format('iv')}<a class="btn out" href="#packages">See the packages</a></div></div>
-<div class="gcard" id="gcard"><span class="tag">FAST / CREATIVE / VISIBLE</span>{im('identity','Two cubes in blue, violet and pink',720,960,eager=True)}<div class="stat"><b>1</b><span>week: our target for standard websites with a clear scope</span></div></div></div></div>
+<div class="gcard" id="gcard"><span class="tag">FAST / CREATIVE / VISIBLE</span><div class="gv"><video id="gv" muted loop playsinline preload="none" width="640" height="784" poster="assets/img/glass.webp" aria-label="A hand holding a block of glass with the Belval Digital logo inside"><source src="assets/glass.mp4" type="video/mp4"></video></div><div class="stat"><b>1</b><span>week: our target for standard websites with a clear scope</span></div></div></div></div>
 <div class="wrap hfoot"><span class="scr caps"><i></i>Scroll down</span><ul><li>Websites and branding</li><li>Google and AI search</li><li>Photo and video studio</li><li>Technoport, Belval</li></ul></div></section>
 <section id="services"><div class="wrap">{k1}</div><div class="mq" aria-hidden="true"><div>{mq}{mq}</div></div><div class="wrap"><div class="cats">{cats}</div></div></section>
 <section id="packages" class="blue"><div class="wrap"><div class="two"><div class="rv lined"><div class="ln"></div>{k2}<h2>Four packages. One team.</h2><p class="lead">Each bundle costs less than the same services booked one by one.</p><ul class="cks"><li>{CK}Clear list of what you get</li><li>{CK}You can add any other service</li><li>{CK}One contact from start to finish</li></ul><div class="row">{CTA.format('iv')}<a class="tl" href="#compare">Compare packages {AR}</a></div></div><div class="nums">{nums}</div></div><div class="packs">{packs}</div><div id="compare">{table}</div></div></section>
@@ -114,7 +124,7 @@ H=f"""<!doctype html>
 <section id="order" class="blue"><div class="wrap two top"><div class="rv lined"><div class="ln"></div>{k13}<h2>Book a Discovery Call.</h2><p class="lead">Tell us what you need and when you can talk. We will reply with a time and a quote.</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><div class="office"><p class="caps">Our office</p><address>{OFFICE}</address><a class="tl" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps {AR}</a></div></div>
 <form id="f"><div><strong>Your order</strong><div class="picked" id="picked" aria-live="polite"></div></div><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label><label>Your project<textarea name="msg"></textarea></label><button class="btn bl">Write the email {AR}</button><small>This opens your email app with the message ready to send.</small></form></div></section>
 </main>
-<footer><div class="wrap"><div class="ftop"><div class="fbig">{fl}<p>Your business online.</p></div><div class="fcols"><div><h4>Services</h4><a href="#websites">Websites</a><a href="#branding">Branding</a><a href="#visibility">Visibility</a><a href="#video">Video and content</a><a href="#photo">Photography</a></div><div><h4>Studio</h4><a href="#packages">Packages</a><a href="#work">Portfolio</a><a href="#studio">Photo studio</a><a href="#faq">FAQ</a></div><div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="#order" data-pick="Discovery call">Book a Discovery Call</a><span>{OFFICE}</span></div></div></div><p class="fword" aria-hidden="true">BELVAL DIGITAL</p><div class="fbot caps"><span>Belval Digital</span><span>Fast / Creative / Visible</span><a href="#top">Back to top</a></div></div></footer>
+<footer><div class="wrap"><div class="ftop"><div class="fbig"><a class="fmark" href="#top">{LOGO}<span>Belval<br>Digital</span></a><i></i><p>Your business online<b>.</b></p></div><div class="fcols"><div><h4>Services</h4><a href="#websites">Websites</a><a href="#branding">Branding</a><a href="#visibility">Google and AI search</a><a href="#video">Video and content</a><a href="#photo">Photography</a></div><div><h4>Packages</h4><a href="#packages">All packages</a><a href="#compare">Compare</a><a href="#order">Your order</a></div><div><h4>Studio</h4><a href="#studio">Photo studio</a><a href="#photo">Our photographer</a></div><div><h4>Agency</h4><a href="#work">Portfolio</a><a href="#faq">FAQ</a><a href="#order">Contact</a></div></div></div><div class="frow"><div><h4>Write to us</h4><a href="mailto:{EMAIL}"><b>{EMAIL}</b></a></div><div><h4>Find us</h4><a href="{MAP}" target="_blank" rel="noopener">Technoport<br>9 avenue des Hauts-Fourneaux<br>L-4362 Esch-sur-Alzette</a></div><div><h4>Talk to us</h4><a href="#order" data-pick="Discovery call">Book a Discovery Call {AR}</a></div></div><div class="fbot caps"><span>Belval Digital / 2026 / Luxembourg</span><a href="#top">Back to top</a></div></div></footer>
 <div class="bar" id="bar"><span id="n"></span><a class="btn iv" href="#order">Order</a></div>
 <script src="app.js?{V('app.js')}" data-cam="./camera.js?{V('camera.js')}" data-mail="{EMAIL}" defer></script></body></html>"""
 open('index.html','w').write(H);open('assets/logo.svg','w').write(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))

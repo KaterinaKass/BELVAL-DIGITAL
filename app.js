@@ -39,8 +39,12 @@ const draw=t=>{mx+=(silk.m[0]-mx)*.05;my+=(silk.m[1]-my)*.05;g.uniform2f(ur,c.wi
 const loop=t=>{raf=0;if(t-last>30){last=t;draw(t)}if(on)raf=requestAnimationFrame(loop)};
 new ResizeObserver(size).observe(c);size();c.classList.add('on');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(c)})();
-// second headline line: one gradient that flows through all the letters
-(()=>{const l=document.querySelector('.l2'),f=()=>{const s=q('.wd',l);l.style.setProperty('--w',Math.max(320,...s.map(w=>w.offsetLeft+w.offsetWidth-l.offsetLeft))*1.35+'px');s.forEach(w=>q('span',w).forEach(c=>c.style.setProperty('--x',c.offsetLeft+(c.offsetParent==w?w.offsetLeft:0)-l.offsetLeft+'px')))};document.fonts.ready.then(f);addEventListener('resize',f)})();
+// second headline line: words roll like a wheel, one gradient flows through the letters
+(()=>{const l=document.querySelector('.l2'),P=q('.ph',l),f=()=>{l.style.setProperty('--w',Math.max(320,...P.map(p=>p.scrollWidth))*1.35+'px');q('.wd',l).forEach(w=>q('span',w).forEach(c=>c.style.setProperty('--x',c.offsetLeft+(c.offsetParent==w?w.offsetLeft:0)-l.offsetLeft+'px')))};document.fonts.ready.then(f);addEventListener('resize',f);
+if(calm){P[1].classList.add('in');return}
+const T=[2400,3600,1100,1100,1100,1100];let n=0;const show=()=>P[n].classList.add('in'),next=()=>{if(!document.hidden){const o=P[n];o.classList.remove('in');o.classList.add('out');setTimeout(()=>{o.style.display='none';o.classList.remove('out');o.offsetWidth;o.style.display=''},720);n=(n+1)%P.length;setTimeout(show,180)}setTimeout(next,T[n])};setTimeout(show,450);setTimeout(next,T[0]+900)})();
+// glass card video: plays only while it is on screen
+(()=>{const v=$('gv');if(calm||navigator.connection&&navigator.connection.saveData)return;new IntersectionObserver(([e])=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}).observe(v)})();
 // portfolio: cards slide over each other
 const pj=q('.pj');if(!calm){const st=()=>{if(innerWidth<861)return;pj.forEach((p,i)=>{const n=pj[i+1];if(!n)return;const h=p.offsetHeight,k=Math.max(0,Math.min(1,1-(n.getBoundingClientRect().top-parseFloat(getComputedStyle(n).top))/h));p.style.scale=1-k*.07;p.style.setProperty('--d',k*.55)})};addEventListener('scroll',st,{passive:true});st()}
 // studio: stars that twinkle slowly
