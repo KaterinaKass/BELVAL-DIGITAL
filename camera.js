@@ -54,16 +54,14 @@ const steps=[];for(let i=0;i<14;i++){const r=1.16-i*.032,y=2.46-i*.05;steps.push
 const glass=(r,y,bulge,c,o,ir)=>{const g=new T.SphereGeometry(r/Math.sin(bulge),64,32,0,6.2832,0,bulge);const m=new T.MeshPhysicalMaterial({color:c,roughness:.02,metalness:.2,transparent:true,opacity:o,clearcoat:1,iridescence:1,iridescenceIOR:1.9,iridescenceThicknessRange:[ir,ir],envMapIntensity:1.5,depthWrite:false});add(g,m,0,y-r/Math.sin(bulge),0,N)};
 glass(.6,1.76,.6,0x0a3a38,.75,320);glass(.36,1.92,.7,0x401060,.5,480);glass(.86,2.18,.55,0x08183a,.33,390);
 G.rotation.set(.1,-.62,.02);
-let tx=0,ty=0,cx=0,cy=0,vis=false,raf=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let zt=1,z=1,tx=0,ty=0,cx=0,cy=0,vis=false,raf=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.z=C.aspect<1.15?14.2*1.15/C.aspect:13.6;C.updateProjectionMatrix();if(still)R.render(S,C)}
-function loop(t){raf=0;cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;G.rotation.y=-.66+cx*.55;G.rotation.x=.12+cy*.32;G.rotation.z=.02-cx*.04;G.position.set(C.aspect>1?.6:.1,Math.sin(t/1100)*.16,0);R.render(S,C);if(vis)raf=requestAnimationFrame(loop)}
+function loop(t){raf=0;cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;G.rotation.y=-.66+cx*.55;G.rotation.x=.12+cy*.32;G.rotation.z=.02-cx*.04;G.position.set(C.aspect>1?.6:.1,Math.sin(t/1100)*.16,0);z+=(zt-z)*.05;G.scale.setScalar(z);R.render(S,C);if(vis)raf=requestAnimationFrame(loop)}
 host.addEventListener('pointermove',e=>{const b=host.getBoundingClientRect(),c=cv.getBoundingClientRect();tx=(e.clientX-(c.left+c.width/2))/(b.width*.6);ty=(e.clientY-(b.top+b.height/2))/(b.height*.6);tx=Math.max(-1,Math.min(1,tx));ty=Math.max(-1,Math.min(1,ty))});
-const bgd=host.querySelector('.sbg'),fx=host.querySelector('.flash'),calm=still;let over=false;
+const bgd=host.querySelector('.sbg'),calm=still;
 const ray=new T.Raycaster(),mp=new T.Vector2(),hit=e=>{const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(mp,C);return Math.abs(mp.x)<=1&&Math.abs(mp.y)<=1&&ray.intersectObject(G,true).length>0};
-const flash=()=>{if(calm)return;fx.classList.remove('go');void fx.offsetWidth;fx.classList.add('go')};
-host.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;if(!calm)bgd.style.translate=`${-tx*22}px ${-ty*16}px`;const o=hit(e);if(o&&!over)flash();over=o;host.style.cursor=o?'pointer':''});
-host.addEventListener('click',e=>{if(!e.target.closest('a')&&hit(e))flash()});
-host.addEventListener('pointerleave',()=>{tx=ty=0});
+host.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;if(!calm)bgd.style.translate=`${-tx*22}px ${-ty*16}px`;zt=hit(e)?1.05:1});
+host.addEventListener('pointerleave',()=>{tx=ty=0;zt=1});
 new ResizeObserver(size).observe(cv);size();
 if(still)R.render(S,C);else new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
 }catch(e){cv.style.display='none';console.warn('3D camera unavailable',e)}
