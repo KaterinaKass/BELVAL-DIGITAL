@@ -40,9 +40,9 @@ const loop=t=>{raf=0;if(t-last>30){last=t;draw(t)}if(on)raf=requestAnimationFram
 new ResizeObserver(size).observe(c);size();c.classList.add('on');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(c)})();
 // second headline line: words roll like a wheel, one gradient flows through the letters
-(()=>{const l=document.querySelector('.l2'),P=q('.ph',l),f=()=>{l.style.setProperty('--w',Math.max(320,...P.map(p=>p.scrollWidth))*1.35+'px');q('.wd',l).forEach(w=>q('span',w).forEach(c=>c.style.setProperty('--x',c.offsetLeft+(c.offsetParent==w?w.offsetLeft:0)-l.offsetLeft+'px')))};document.fonts.ready.then(f);addEventListener('resize',f);
-if(calm){P[1].classList.add('in');return}
-const T=[2400,3600,1100,1100,1100,1100];let n=0;const show=()=>P[n].classList.add('in'),next=()=>{if(!document.hidden){const o=P[n];o.classList.remove('in');o.classList.add('out');setTimeout(()=>{o.style.display='none';o.classList.remove('out');o.offsetWidth;o.style.display=''},720);n=(n+1)%P.length;setTimeout(show,180)}setTimeout(next,T[n])};setTimeout(show,450);setTimeout(next,T[0]+900)})();
+(()=>{const l=document.querySelector('.l2'),P=q('.wph',l),f=()=>{l.style.setProperty('--w',Math.max(320,...P.map(p=>p.scrollWidth))*1.35+'px');q('.wd',l).forEach(w=>q('span',w).forEach(c=>c.style.setProperty('--x',c.offsetLeft+(c.offsetParent==w?w.offsetLeft:0)-l.offsetLeft+'px')))};document.fonts.ready.then(f);addEventListener('resize',f);
+if(calm){P[1].classList.add('won');return}
+const T=[2400,3600,1100,1100,1100,1100];let n=0;const show=()=>P[n].classList.add('won'),next=()=>{if(!document.hidden){const o=P[n];o.classList.remove('won');o.classList.add('woff');setTimeout(()=>{o.style.display='none';o.classList.remove('woff');o.offsetWidth;o.style.display=''},720);n=(n+1)%P.length;setTimeout(show,180)}setTimeout(next,T[n])};setTimeout(show,450);setTimeout(next,T[0]+900)})();
 // glass card video: plays only while it is on screen
 (()=>{const v=$('gv');if(calm||navigator.connection&&navigator.connection.saveData)return;new IntersectionObserver(([e])=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}).observe(v)})();
 // portfolio: cards slide over each other

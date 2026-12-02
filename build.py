@@ -52,7 +52,7 @@ def wheel(ps):
             x=''
             for ch in w: x+=f'<span style="--i:{i}">{ch}</span>';i+=1
             ws.append(f'<span class="wd">{x}</span>')
-        o+=f'<span class="ph {c}">{" ".join(ws)}</span>'
+        o+=f'<span class="wph {c}">{" ".join(ws)}</span>'
     return f'<span class="l l2 wheel" aria-hidden="true">{o}</span>'
 chips=lambda l:'<ul class="chips">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
 CATS=[('cweb','websites','Websites','A clear site that brings you clients.',['Landing pages','Business sites','Conferences','Portfolios','Online booking'],'A laptop lit in blue, violet and orange'),
