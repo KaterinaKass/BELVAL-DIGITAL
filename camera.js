@@ -15,12 +15,10 @@ L(0x1e80ff,3,-5,4,4);L(0xff1a7a,3.4,6,1,3);L(0xff5a3a,2,3,6,-2);
 const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d');gx.fillStyle='#888';gx.fillRect(0,0,256,256);
 for(let i=0;i<5200;i++){gx.fillStyle=Math.random()>.5?'#ccc':'#333';gx.fillRect(Math.random()*256,Math.random()*256,2,2)}
 const gt=new T.CanvasTexture(gc);gt.wrapS=gt.wrapT=T.RepeatWrapping;gt.repeat.set(.8,.8);
-const nc=document.createElement('canvas');nc.width=nc.height=256;const nx=nc.getContext('2d'),nd=nx.createImageData(256,256);for(let i=0;i<nd.data.length;i+=4){const v=112+Math.random()*32;nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=255}nx.putImageData(nd,0,0);
-const nt=new T.CanvasTexture(nc);nt.wrapS=nt.wrapT=T.RepeatWrapping;nt.repeat.set(3,3);
-const body=new T.MeshPhysicalMaterial({color:0x16161f,roughness:.46,metalness:.5,clearcoat:.35,clearcoatRoughness:.3,bumpMap:nt,bumpScale:.18}),
+const body=new T.MeshStandardMaterial({color:0x16161f,roughness:.42,metalness:.5}),
  skin=new T.MeshStandardMaterial({color:0x111118,roughness:.75,metalness:.2,bumpMap:gt,bumpScale:.6}),
- met=new T.MeshStandardMaterial({color:0x22222c,roughness:.28,metalness:.9,bumpMap:nt,bumpScale:.08}),
- rub=new T.MeshStandardMaterial({color:0x0d0d13,roughness:.66,metalness:.25,bumpMap:nt,bumpScale:.3}),
+ met=new T.MeshStandardMaterial({color:0x22222c,roughness:.25,metalness:.9}),
+ rub=new T.MeshStandardMaterial({color:0x0d0d13,roughness:.6,metalness:.3}),
  chr=new T.MeshStandardMaterial({color:0xd0d0dc,roughness:.15,metalness:1}),
  blk=new T.MeshStandardMaterial({color:0x020206,roughness:.3,metalness:.6,side:T.DoubleSide});
 const G=new T.Group();S.add(G);
@@ -52,23 +50,18 @@ lathe([[1.08,.5],[1.12,.55],[1.12,1.05],[1.08,1.1]],rub);ribs(1.13,.42,130,0,.8,
 add(new T.TorusGeometry(1.1,.022,10,128),new T.MeshStandardMaterial({color:0xff1030,emissive:0xff1030,emissiveIntensity:1.6}),0,1.17,0,N).rotation.x=1.5708;
 lathe([[1.06,1.08],[1.12,1.14],[1.16,1.25],[1.16,1.5],[1.2,1.54],[1.2,1.95],[1.16,2]],met);ribs(1.2,.36,150,0,1.74,0,N);
 lathe([[1.15,1.98],[1.22,2.05],[1.27,2.2],[1.27,2.42],[1.24,2.46],[1.16,2.46]],met);
-// front of the lens: engraved name ring, then a deep black barrel
-lathe([[1.16,2.46],[1.1,2.47],[.99,2.45],[.97,2.4]],new T.MeshStandardMaterial({color:0x0a0a10,roughness:.35,metalness:.4}));
-const o3=new T.Object3D(),ti=new T.InstancedMesh(new T.BoxGeometry(.008,.003,.05),new T.MeshBasicMaterial({color:0xbfc3d0}),70);
-for(let i=0;i<70;i++){const a=-2.3+i*.034;if(i%9>6)continue;o3.position.set(Math.cos(a)*1.06,2.469,Math.sin(a)*1.06);o3.rotation.y=-a;o3.updateMatrix();ti.setMatrixAt(i,o3.matrix)}N.add(ti);
-const matte=new T.MeshStandardMaterial({color:0x020204,roughness:.9,metalness:0,side:T.DoubleSide});
-lathe([[.97,2.4],[.95,2.32],[.9,2.1],[.78,1.95],[.62,1.8],[.5,1.68],[0,1.62]],matte);
-for(const[rr,y]of[[.92,2.2],[.84,2.04],[.7,1.88],[.56,1.74]]){const b=add(new T.TorusGeometry(rr,.012,6,96),new T.MeshStandardMaterial({color:0x0c0c12,roughness:.5,metalness:.6}),0,y,0,N);b.rotation.x=1.5708}
-// aperture blades
-const bl=new T.MeshStandardMaterial({color:0x101016,roughness:.38,metalness:.8,side:T.DoubleSide});
-for(let i=0;i<9;i++){const sh=new T.Shape();sh.moveTo(.2,0);sh.lineTo(.62,-.05);sh.lineTo(.62,.32);sh.lineTo(.2,.08);const m=add(new T.ShapeGeometry(sh),bl,0,1.84+i*.002,0,N);m.rotation.set(-1.5708,0,i*.6981)}
-// glass: real refraction for the front element, coated inner elements that throw coloured reflections
-const glass=(r,y,bulge,o)=>{const g=new T.SphereGeometry(r/Math.sin(bulge),96,48,0,6.2832,0,bulge);const m=new T.MeshPhysicalMaterial({...o,envMap:S.environment});const x=add(g,m,0,y-r/Math.sin(bulge),0,N);return x};
-glass(.95,2.36,.5,{color:0xffffff,transmission:1,ior:1.52,thickness:.35,roughness:0,metalness:0,attenuationColor:new T.Color(0x9fb8d8),attenuationDistance:1.5,specularIntensity:1,clearcoat:1,clearcoatRoughness:0,iridescence:.55,iridescenceIOR:1.6,iridescenceThicknessRange:[260,430],envMapIntensity:.9});
-glass(.74,2.02,.55,{color:0x0a2a30,roughness:0,metalness:.1,transparent:true,opacity:.42,clearcoat:1,iridescence:1,iridescenceIOR:1.9,iridescenceThicknessRange:[330,330],envMapIntensity:1.6,depthWrite:false});
-glass(.52,1.82,.6,{color:0x3a0c50,roughness:0,metalness:.1,transparent:true,opacity:.45,clearcoat:1,iridescence:1,iridescenceIOR:1.9,iridescenceThicknessRange:[480,480],envMapIntensity:1.6,depthWrite:false});
-const hc=document.createElement('canvas');hc.width=hc.height=128;const hx=hc.getContext('2d'),hg=hx.createRadialGradient(64,64,0,64,64,64);hg.addColorStop(0,'rgba(120,90,255,.55)');hg.addColorStop(.5,'rgba(255,40,140,.16)');hg.addColorStop(1,'rgba(0,0,0,0)');hx.fillStyle=hg;hx.fillRect(0,0,128,128);
-const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(hc),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));halo.scale.set(11,9,1);halo.position.set(0,0,-3);halo.raycast=()=>{};G.add(halo);
+const steps=[];for(let i=0;i<14;i++){const r=1.16-i*.032,y=2.46-i*.05;steps.push([r,y],[r,y-.04])}steps.push([.68,1.7],[0,1.6]);lathe(steps,blk);
+const glass=(r,y,bulge,c,o,ir)=>{const g=new T.SphereGeometry(r/Math.sin(bulge),64,32,0,6.2832,0,bulge);const m=new T.MeshPhysicalMaterial({color:c,roughness:.02,metalness:.2,transparent:true,opacity:o,clearcoat:1,iridescence:1,iridescenceIOR:1.9,iridescenceThicknessRange:[ir,ir],envMapIntensity:1.5,depthWrite:false});add(g,m,0,y-r/Math.sin(bulge),0,N)};
+glass(.6,1.76,.6,0x0a3a38,.75,320);glass(.36,1.92,.7,0x401060,.5,480);glass(.86,2.18,.55,0x08183a,.33,390);
+// front element: clear, hard reflections like real glass
+{const R=.86/Math.sin(.55),g=new T.SphereGeometry(R,96,48,0,6.2832,0,.55);
+add(g,new T.MeshPhysicalMaterial({color:0x000000,roughness:0,metalness:0,transparent:true,opacity:.18,clearcoat:1,clearcoatRoughness:0,specularIntensity:1,ior:1.6,envMap:S.environment,envMapIntensity:3,depthWrite:false}),0,2.181-R,0,N);
+const hl=(w,h,round,soft,a)=>{const c=document.createElement('canvas');c.width=256;c.height=Math.round(256*h/w);const x=c.getContext('2d');x.filter=`blur(${soft}px)`;x.fillStyle=`rgba(255,255,255,${a})`;x.beginPath();x.roundRect(12,12,c.width-24,c.height-24,round);x.fill();return new T.CanvasTexture(c)};
+const spot=(t,w,h,px,pz,rot)=>{const d=Math.hypot(px,pz),y=2.18-(R-Math.sqrt(R*R-d*d))+.012;const m=add(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),px,y,pz,N);m.rotation.set(-Math.PI/2,0,rot);m.raycast=()=>{}};
+spot(hl(.42,.24,40,3,.9),.42,.24,-.36,-.4,.5);                     // softbox reflection
+spot(hl(.12,.12,60,1.5,1),.09,.09,-.12,-.6,0);                     // small sharp glint
+spot(hl(.5,.08,20,6,.35),.5,.08,.32,.5,.5);}                       // faint second light
+
 G.rotation.set(.1,-.62,.02);
 let zt=1,z=1,tx=0,ty=0,cx=0,cy=0,vis=false,raf=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.z=C.aspect<1.15?14.2*1.15/C.aspect:13.6;C.updateProjectionMatrix();if(still)R.render(S,C)}
