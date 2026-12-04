@@ -80,3 +80,12 @@ nav .mcall{margin-left:0!important;width:100%}
 /* glass card */
 .gv{border-radius:28px;overflow:hidden;aspect-ratio:640/784;border:1px solid #f4f0e84d;box-shadow:0 40px 80px -24px #000a,0 0 70px -20px #7a3cff88;background:#0d0930}.gv video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}.gcard{flex-basis:clamp(240px,22vw,325px)}.tag{top:-16px;border-radius:14px;z-index:1;box-shadow:inset 0 1px 0 #ffffff55,0 12px 30px -10px #0008}.stat{z-index:1;bottom:-22px;background:linear-gradient(160deg,#f4f0e82e,#1a1040b8);box-shadow:inset 0 1px 0 #ffffff55,0 16px 36px -12px #000a}
 @media(max-width:1000px){.ftop{grid-template-columns:1fr}}@media(max-width:760px){.tag{left:-16px}.stat{left:20px;right:-12px}.fcols{grid-template-columns:1fr 1fr}.frow{grid-template-columns:1fr;gap:26px}.gcard{margin-bottom:30px!important}}
+/* how it works, inside services */
+.how{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line);padding-top:26px}.how .caps{margin-bottom:18px}.how ol{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.how li{display:flex;gap:14px;align-items:baseline}.how b{font-size:1.5rem;font-weight:800;color:var(--bleu);letter-spacing:-.03em}.how span{color:var(--mute)}.how strong{color:var(--ink);font-weight:700;display:block}
+/* compare: cards on phones */
+.cmpm{display:none}
+@media(max-width:760px){.how ol{grid-template-columns:1fr 1fr;gap:20px}
+.cmp>div:first-of-type{display:none}.cmp{padding:0 18px}.cmpm{display:grid;gap:12px;padding-bottom:18px}.cmpm>div{background:#f4f0e812;border:1px solid #f4f0e830;border-radius:18px;padding:18px}.cmpm h4{font-size:1.05rem;margin-bottom:10px}.cmpm li{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px}.cmpm .ck{width:18px;height:18px;flex:none;color:#8fb0ff;--on:#1b2028}.cmpm em{font-style:normal;color:#c9cfe0;margin-left:auto;text-align:right}
+/* portfolio on phones: just the picture, no browser frame, no stacking */
+.stack{gap:20px}.pj{position:relative;top:0!important;scale:1!important;box-shadow:none}.pj .sh{display:none}.pv{height:auto!important;background:var(--a);perspective:none}.mon{position:static;width:100%;border-radius:0;box-shadow:none;transform:none!important;background:none}.mon p,.tel{display:none}.mon img{display:block;aspect-ratio:4/3;object-fit:cover;object-position:top}}
+@media(max-width:760px){.studio .btn{display:flex;width:100%;justify-content:center}}

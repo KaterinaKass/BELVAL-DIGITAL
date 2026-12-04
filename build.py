@@ -12,7 +12,6 @@ PK=[('Digital Starter','Get online quickly.','web',['Landing page or simple webs
 ('Digital Growth','Turn visitors into customers.','visibility',['Website','SEO','Paid advertising','Conversion tracking','Social media content'],'Timeline agreed with you'),
 ('Complete Brand Experience','Your whole brand, made by one team.','content',['Branding','Website','Professional photography','Video','Social media content','SEO','Advertising'],'Timeline agreed with you')]
 CMP=[('Website','Simple','Business','Yes','Yes'),('Branding','Basic','Full identity','','Yes'),('SEO','Basic','','Yes','Yes'),('Google Business Profile','','Yes','',''),('Photography','','Yes','','Yes'),('Video','','','','Yes'),('Social media content','','','Yes','Yes'),('Advertising','','','Yes','Yes'),('Conversion tracking','','','Yes','')]
-table='<details class="cmp"><summary>Compare the four packages</summary><div><table><thead><tr><td></td>'+''.join(f'<th scope="col">{p[0]}</th>' for p in PK)+'</tr></thead><tbody>'+''.join(f'<tr><th scope="row">{x[0]}</th>'+''.join(f'<td>{"✓" if v=="Yes" else v or "–"}</td>' for v in x[1:])+'</tr>' for x in CMP)+'</tbody></table></div></details>'
 def add(n,cat):
     k=e(f'{cat}: {n}',True)
     return f'<button class="add" type="button" aria-pressed="false" data-k="{k}" aria-label="Add {e(n,True)}">Add to order</button>'
@@ -23,11 +22,11 @@ WEB=[('Website redesign','A fresh look for the site you have.'),('Multilingual W
 VIS=[('SEO','Help people find you on Google.'),('Local SEO & Google Business Profile','Show up on Google Maps and in local searches.'),('GEO / AI Search Visibility','Help AI tools like ChatGPT find and mention you.'),('Google Ads','Show up when people search for what you sell.'),('Meta Ads','Ads on Facebook and Instagram.'),('LinkedIn Ads','Reach companies and professionals.'),('TikTok Ads','Short video ads for a younger audience.'),('Email Marketing & Automation','Newsletters and emails that send themselves.'),('Articles in local media and newspapers','We write your story and pitch it to the local press.')]
 VID=[('Professional video','A film about your company, product or team.'),('Event video','The best moments of your event, filmed and edited.'),('Social media content','Posts, photos and captions for your pages.'),('Short social videos','Short vertical videos for your pages.'),('Motion design','Moving graphics that explain your idea.'),('Professional photoshoot','Portraits, products and food.'),('Studio photoshoot','Photos in a fully equipped studio.'),('Photoshoot at your company','We come to you with our professional equipment.')]
 BR=[('Logo','A mark people recognise, in every format you need.'),('Brand identity','Logo, colours, fonts and simple rules for using them.'),('Print and digital design','Business cards, flyers, signs and social templates.')]
-PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Sport photography','Action shots of athletes and competitions.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Street photography','Real moments in the city.'),('Movie photography','Still photos on a film set.'),('Theater photography','Photos of plays and rehearsals.'),('Advertising photography','Images for campaigns, products and brands.')]
+PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Movie photography','Still photos on a film set.'),('Advertising photography','Images for campaigns, products and brands.')]
 
 WK='redesign lang booking analytics hosting'.split();BK='logo identity print'.split();PKK='p1 p2 p3 p4'.split()
-VK='seo local geo gads meta linkedin tiktok email press'.split();DK='film evideo socialc reel motion shoot studiop company'.split();HK='portrait pevent sport aerial arch street movie theater pads'.split()
-assert (len(WEB),len(VIS),len(VID),len(PH))==(5,9,8,9),(len(WEB),len(VIS),len(VID),len(PH))
+VK='seo local geo gads meta linkedin tiktok email press'.split();DK='film evideo socialc reel motion shoot studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
+assert (len(WEB),len(VIS),len(VID),len(PH))==(5,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
 def im(k,alt='',w=900,h=675,cls='',eager=False): return f'<img class="{cls}" src="assets/img/p/{k}.webp" alt="{e(alt,True)}" width="{w}" height="{h}" '+('fetchpriority="high">' if eager else 'loading="lazy" decoding="async">')
 _n=0
@@ -64,7 +63,8 @@ cats=''.join(f'<a class="cat c{i} rv" href="#{h}"><figure>{im(k,alt)}</figure><d
 total=len(SITES)+len(WEB)+len(BR)+len(VIS)+len(VID)+len(PH)
 nums=''.join(f'<div class="num rv"><p><b data-n="{n}">{n}</b><span>{u}</span></p><p>{t}</p></div>' for n,u,t in [(1,'week','our target for a standard website'),(4,'packages','ready to order'),(total,'services','to order one by one'),(30,'+ years','of experience behind our camera')])
 packs=''.join(f'<article class="pack rv"><figure>{im(k)}</figure><div class="body"><h3>{n}</h3><p>{t}</p><ul>{"".join(f"<li>{CK}{x}</li>" for x in l)}</ul><p class="time">{w}</p>{btn(n,"Package","Choose package","full")}<a class="call" href="#order" data-pick="Discovery call">Book a Discovery Call</a></div></article>' for (n,t,_,l,w),k in zip(PK,PKK))
-steps=''.join(f'<li class="rv"><b>{i+1:02d}</b><h3>{t}</h3><p>{d}</p></li>' for i,(t,d) in enumerate([('Call','We talk about what you need.'),('Plan','You get a clear scope, price and date.'),('Build','We create, you review.'),('Launch','Your business goes online.')]))
+table='<details class="cmp"><summary>Compare the four packages</summary><div><table><thead><tr><td></td>'+''.join(f'<th scope="col">{p[0]}</th>' for p in PK)+'</tr></thead><tbody>'+''.join(f'<tr><th scope="row">{x[0]}</th>'+''.join(f'<td>{"✓" if v=="Yes" else v or "–"}</td>' for v in x[1:])+'</tr>' for x in CMP)+'</tbody></table></div><div class="cmpm">'+''.join(f'<div><h4>{p[0]}</h4><ul>'+''.join(f'<li>{CK}{x[0]}'+('' if x[k+1]=='Yes' else f' <em>{x[k+1]}</em>')+'</li>' for x in CMP if x[k+1])+'</ul></div>' for k,p in enumerate(PK))+'</div></details>'
+steps=''.join(f'<li><b>{i+1:02d}</b><span><strong>{t}</strong> {d}</span></li>' for i,(t,d) in enumerate([('Call','We talk about what you need.'),('Plan','You get a clear scope, price and date.'),('Build','We create, you review.'),('Launch','Your business goes online.')]))
 def over(n,d,k,cat,w,h,cls): return f'<article class="over {cls} rv">{im(k,"",w,h)}<div><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat,cls="glass")}</div></article>'
 brand=''.join(over(n,d,k,'Branding',720,960,'') for (n,d),k in zip(BR,BK))
 sites=''.join(f'<article class="site s{i} rv"><figure>{im(k)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(l)}{btn(n,"Website",cls="glass")}</div></article>' for i,(n,d,l,k) in enumerate(SITES))
@@ -84,7 +84,7 @@ fl=LOGO
 for x in '123': fl=fl.replace('g'+x,'h'+x)
 NAV=[('services','Services'),('packages','Packages'),('work','Portfolio'),('studio','Studio'),('faq','FAQ')]
 k1=head('SERVICES','Everything your business needs online.','We are a fast, creative digital studio powered by AI, for small businesses, startups and independent professionals in Luxembourg.')
-k2=kick('PACKAGES');k3=head('HOW IT WORKS','Four simple steps.','You always know what happens next.')
+k2=kick('PACKAGES');
 k4=head('BRANDING','Look like one company everywhere.','From your website to your business card.')
 k5=head('WEB','Choose your website.','Standard sites with a clear scope take about a week. Larger sites need more time.')
 k6=head('PORTFOLIO','Our work.','Websites we are proud of.')
@@ -94,7 +94,7 @@ WORK=[('byborg','Byborg Enterprises','Online entertainment','A company with a st
 works=''.join(f'<article class="pj" style="--k:{i};--a:{c[0]};--b:{c[1]}"><div class="pt"><p class="pn0"><i></i><b>{i+1:02d}</b> / {len(WORK):02d}</p><p class="caps">{n} <i>/</i> {f}</p><h3>{t}</h3><p>{d}</p>{chips(l)}'+(f'<a class="btn iv" href="{u}" target="_blank" rel="noopener">View the project {AR}</a>' if u else '')+f'</div><div class="pv"><div class="mon"><p><i></i><i></i><i></i><span>{dom}</span></p><img src="assets/img/w/{k}.webp" alt="{n} website on a computer" width="{z[0]}" height="{z[1]}" loading="lazy"></div><div class="tel"><img src="assets/img/w/{k}-m.webp" alt="{n} website on a phone" width="440" height="960" loading="lazy"></div></div><span class="sh"></span></article>' for i,(k,n,f,t,d,l,dom,u,c,z) in enumerate(WORK))
 k7=head('VISIBILITY','Be seen by the right people.','Choose one service or combine several.')
 k8=head('VIDEO AND CONTENT','Stories people watch.','We film and photograph in the studio, at your event or in your office.')
-k9=head('PHOTOGRAPHY','Photos with character.','Our photographer is Jean-Paul Kieffer. He has more than 30 years of experience and works in his own studio in Luxembourg.')
+k9=head('PHOTOGRAPHY','Photo packages.','Our photographer is Jean-Paul Kieffer. He has more than 30 years of experience and works in his own studio in Luxembourg.')
 k10=kick('STUDIO');k11=head('INSIDE THE STUDIO','Bright, large and ready.','White walls and professional equipment.')
 k12=kick('FAQ');k13=kick('CONTACT')
 H=f"""<!doctype html>
@@ -109,9 +109,8 @@ H=f"""<!doctype html>
 <div class="hlow"><div><p class="lead">From concept to a professional digital presence, powered by AI and creative thinking.</p><div class="row">{CTA.format('iv')}<a class="btn out" href="#packages">See the packages</a></div></div>
 <div class="gcard" id="gcard"><span class="tag">FAST / CREATIVE / VISIBLE</span><div class="gv"><video id="gv" muted loop playsinline preload="none" width="640" height="784" poster="assets/img/glass.webp" aria-label="A hand holding a block of glass with the Belval Digital logo inside"><source src="assets/glass.mp4" type="video/mp4"></video></div><div class="stat"><b>1</b><span>week: our target for standard websites with a clear scope</span></div></div></div></div>
 <div class="wrap hfoot"><span class="scr caps"><i></i>Scroll down</span><ul><li>Websites and branding</li><li>Google and AI search</li><li>Photo and video studio</li><li>Technoport, Belval</li></ul></div></section>
-<section id="services"><div class="wrap">{k1}</div><div class="mq" aria-hidden="true"><div>{mq}{mq}</div></div><div class="wrap"><div class="cats">{cats}</div></div></section>
+<section id="services"><div class="wrap">{k1}</div><div class="mq" aria-hidden="true"><div>{mq}{mq}</div></div><div class="wrap"><div class="cats">{cats}</div><div class="how rv"><p class="caps">How it works</p><ol>{steps}</ol></div></div></section>
 <section id="packages" class="blue"><div class="wrap"><div class="two"><div class="rv lined"><div class="ln"></div>{k2}<h2>Four packages. One team.</h2><p class="lead">Each bundle costs less than the same services booked one by one.</p><ul class="cks"><li>{CK}Clear list of what you get</li><li>{CK}You can add any other service</li><li>{CK}One contact from start to finish</li></ul><div class="row">{CTA.format('iv')}<a class="tl" href="#compare">Compare packages {AR}</a></div></div><div class="nums">{nums}</div></div><div class="packs">{packs}</div><div id="compare">{table}</div></div></section>
-<section class="ivory"><div class="wrap">{k3}<ol class="steps">{steps}</ol></div></section>
 <section id="branding" class="night"><div class="wrap">{k4}<div class="three">{brand}</div></div></section>
 <section id="websites"><div class="wrap">{k5}<div class="bento">{sites}</div><h3 class="sub">Add to your website</h3><div class="minis">{extras}</div></div></section>
 <section id="work" class="ivory"><div class="wrap">{k6}<div class="stack">{works}</div></div></section>
