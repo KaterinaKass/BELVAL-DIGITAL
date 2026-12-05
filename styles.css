@@ -106,3 +106,5 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 #lb .lx{top:20px;right:20px;font-size:28px}#lb .lp{left:20px;top:50%;translate:0 -50%}#lb .ln2{right:20px;top:50%;translate:0 -50%}
 @media(max-width:760px){.gi{flex-basis:40%}.gnav{display:none}.strip .gl{display:none}#lb .lp,#lb .ln2{top:auto;bottom:24px;translate:none}}
 .pgal[hidden],.gal[hidden]{display:none}
+.strip.on h3{bottom:104px}.strip .in p{margin:0}
+@media(max-width:760px){.strip h3,.strip.on h3{bottom:20px}}
