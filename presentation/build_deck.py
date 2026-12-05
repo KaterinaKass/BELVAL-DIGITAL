@@ -193,15 +193,17 @@ def shade_bottom(sl, strength=85):
     gradient(sl, 0, H * 0.4, W, H * 0.6, [(0, NUIT, 0), (100, NUIT, strength)], angle=90)
 
 def h(sl, x, y, w, t, size=54, color=IVORY, align=LEFT, track=-0.035):
-    """Website h2: Manrope 800, tight letter spacing, line height ~1.06."""
+    """Website h2: Manrope 800, tight letter spacing, line height ~1.06. No full stop at the end."""
+    if t.endswith('.') and not t.endswith('..'): t = t[:-1]
     lines = t.split('\n')
     return text(sl, x, y, w, size / 72 * 1.08 * len(lines), lines, size=size, font=XB, color=color, line=0.88,
                 track=track, align=align)
 
-def kick(sl, x, y, num, label, color=IVORY, align=LEFT, w=8):
-    """Website .kick: '01  BELVAL DIGITAL / LABEL', caps, letter-spacing .16em."""
-    text(sl, x, y, w, 0.3, [[(f'{num:02d}', {'font': BD}), ('   BELVAL DIGITAL ', {}), ('/', {'color': '8A8F9C'}),
-                             ('  ' + label.upper(), {})]], size=11, font=SB, color=color, track=0.16, align=align)
+def kick(sl, x, y, num, label, color=IVORY, align=LEFT, w=8, brand=True):
+    """Website .kick: '01  BELVAL DIGITAL / LABEL', caps, letter-spacing .16em. brand=False: '01  LABEL'."""
+    runs = [(f'{num:02d}', {'font': BD})]
+    runs += [('   BELVAL DIGITAL ', {}), ('/', {'color': '8A8F9C'}), ('  ' + label.upper(), {})] if brand else [('   ' + label.upper(), {})]
+    text(sl, x, y, w, 0.3, [runs], size=11, font=SB, color=color, track=0.16, align=align)
 
 def line_mark(sl, x, y1, y2):
     """Website .ln: thin accent line with a dot on top, left of a heading block."""
@@ -396,17 +398,17 @@ def s_loadout(prs, p, n=5):
         while fs > 9 and _tw(t, fs) > cw - 0.3: fs -= 0.5
         text(sl, x + 0.16, y + 1.38, cw - 0.3, 0.24, t, size=fs, font=BD, color=IVORY, shadow=False)
         text(sl, x + 0.16, y + 1.6, cw - 0.3, 0.2, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
-    ck(sl, 0.88, 6.98, GREEN); text(sl, 1.24, 6.95, 3.5, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13, font=SB)
-    ck(sl, 4.55, 6.98, GREEN); text(sl, 4.91, 6.95, 3.5, 0.3, 'Website live in about one week', size=13, font=SB)
     notes(sl, 'Here is what ' + p['name'] + ' gets. One package, one team, one contact. Photos by our photographer Jean-Paul, 30+ years of experience.')
     return sl
 
 def s_office(prs, p, n=6):
-    sl = Slide(prs); scene(sl, 'office-sign'); shade_bottom(sl, 94); brand(sl)
-    line_mark(sl, 0.62, 4.92, 6.25)
-    kick(sl, 0.88, 4.85, n, 'Technoport, Belval')
-    h(sl, 0.85, 5.25, 11, 'Meet your crew.', size=58)
-    lead(sl, 0.88, 6.35, 11, 'Four people, one team, one contact for you.', 18, IVORY)
+    sl = Slide(prs); scene(sl, 'office-sign'); shade_bottom(sl, 97); brand(sl)
+    line_mark(sl, 0.62, 5.12, 6.3)
+    kick(sl, 0.88, 5.05, n, 'Technoport, Belval', brand=False)   # below the sign's 'business incubator' line
+    h(sl, 0.85, 5.38, 11, 'Meet your crew.', size=50)
+    lead(sl, 0.88, 6.33, 11, 'Four people, one team, one contact for you.', 17, IVORY)
+    ck(sl, 0.88, 6.88, GREEN); text(sl, 1.24, 6.85, 4.2, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13.5, font=SB)
+    ck(sl, 5.0, 6.88, GREEN); text(sl, 5.36, 6.85, 4.2, 0.3, 'Website live in about one week', size=13.5, font=SB)
     notes(sl, 'Our office is in Technoport, right next to the blast furnaces. This is the crew that will do the job.')
     return sl
 
