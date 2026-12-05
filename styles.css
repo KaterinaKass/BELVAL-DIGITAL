@@ -133,3 +133,4 @@ li:nth-child(2)>.ck{animation-delay:.35s}li:nth-child(3)>.ck{animation-delay:.7s
 .pvi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:scale 1.2s var(--ease)}.pj:hover .pvi{scale:1.03}
 @media(max-width:860px){.pv{height:auto!important;aspect-ratio:1/1}}
 .js .rv{opacity:1;translate:none;transition:translate .5s var(--ease),box-shadow .5s}.js .rv:not(.in) .ln{transform:none}.ln{transition:none}.steps li:before{transform:none;transition:none}.js .wd span{animation:none}.l2{animation:flow 14s linear infinite}
+#faq .lined .lead{color:var(--mute);margin-top:20px;max-width:24em}
