@@ -53,8 +53,8 @@ PERSONAS = {
               'Wants fresh photos of herself and her practice, and a new logo.'],
     quote='“I just want someone who does it well, for a fair price.”',
     package='Business Presence', package_note='+ SEO and Google Ads',
-    loadout=[('🖥', 'Website redesign', 'Ekaterina'), ('🎨', 'Logo, identity, brand book', 'Denis'),
-             ('🌐', 'Domain and hosting', 'Denis'), ('🔎', 'SEO and Google Ads', 'Julia'),
+    loadout=[('🖥', 'Website redesign', 'Ekaterina'), ('🎨', 'Logo, identity, brand book', 'Ekaterina'),
+             ('🌐', 'Domain, hosting, data protection', 'Denis'), ('🔎', 'SEO and Google Ads', 'Julia'),
              ('📱', 'Instagram page', 'Julia'), ('📸', 'Portrait and practice photos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. A calm, clear site takes shape: services, prices, online booking.',
     m1_list=['Sage-green brand colours', 'A page for every service', 'Online booking'],
@@ -75,8 +75,8 @@ PERSONAS = {
               'Instagram is random phone photos.'],
     quote='“My coffee is the best in Belval. Nobody knows it yet.”',
     package='Digital Growth', package_note='+ food photoshoot',
-    loadout=[('🖥', 'Website with menu and map', 'Ekaterina'), ('🎨', 'Logo, cups and sign design', 'Denis'),
-             ('🌐', 'Domain and hosting', 'Denis'), ('📍', 'Google Maps and local SEO', 'Julia'),
+    loadout=[('🖥', 'Website with menu and map', 'Ekaterina'), ('🎨', 'Logo, cups and sign design', 'Ekaterina'),
+             ('🌐', 'Domain, hosting, data protection', 'Denis'), ('📍', 'Google Maps and local SEO', 'Julia'),
              ('📣', 'Instagram and Meta ads', 'Julia'), ('📸', 'Food photos and short videos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. A warm site takes shape: menu, opening hours, map, photos.',
     m1_list=['Menu that is easy to update', 'Map and opening hours', 'Works great on phones'],
@@ -97,7 +97,7 @@ PERSONAS = {
               'Needs video and photos of the event for next year.'],
     quote='“Eight weeks to fill 600 seats. Help.”',
     package='Complete Brand Experience', package_note='event edition',
-    loadout=[('🖥', 'Event website and speakers', 'Ekaterina'), ('🎨', 'Event brand, badges, banners', 'Denis'),
+    loadout=[('🖥', 'Event website and speakers', 'Ekaterina'), ('🎨', 'Event brand, badges, banners', 'Ekaterina'),
              ('🎟', 'Tickets, domain, hosting', 'Denis'), ('📣', 'LinkedIn ads and press', 'Julia'),
              ('🌍', 'Site in English, French, German', 'Ekaterina'), ('🎬', 'Event video and photos', 'Video team')],
     m1='Ekaterina opens a laptop. A bold site takes shape: countdown, speakers, schedule, tickets.',
@@ -119,7 +119,7 @@ PERSONAS = {
               'No good photos of the team and their work.'],
     quote='“I want clients to book me at 2 a.m., not call me at 2 p.m.”',
     package='Digital Growth', package_note='+ studio photoshoot',
-    loadout=[('🖥', 'Website with online booking', 'Ekaterina'), ('🎨', 'Brand refresh, social templates', 'Denis'),
+    loadout=[('🖥', 'Website with online booking', 'Ekaterina'), ('🎨', 'Brand refresh, social templates', 'Ekaterina'),
              ('🗓', 'Booking system, domain, hosting', 'Denis'), ('📣', 'Instagram, Meta and TikTok ads', 'Julia'),
              ('📍', 'Google Maps and local SEO', 'Julia'), ('📸', 'Team photos and short videos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. An elegant site takes shape: services, prices, booking in two taps.',
@@ -332,7 +332,11 @@ def s_select(prs, p, n=3):
         text(sl, x + 0.25, y + chh - 0.88, cw - 0.4, 0.4, q['select_label'], size=19, font=XB,
              color=IVORY if sel else '9AA0AE', track=-0.02)
         text(sl, x + 0.25, y + chh - 0.46, cw - 0.4, 0.3, q['name'], size=12, font=MD, color=MUTE if sel else '7A7F8C')
-        if sel: chip(sl, x + 0.22, y + 0.22, 'Player 1', fill=IVORY)
+        if sel:   # solid dark badge so it reads on any photo
+            rect(sl, x + 0.22, y + 0.22, 1.32, 0.38, NUIT, 88, line=GOLD, line_alpha=90, lw=1, r=0.19)
+            rect(sl, x + 0.38, y + 0.36, 0.1, 0.1, GOLD, shape=OVAL)
+            text(sl, x + 0.56, y + 0.22, 1.0, 0.38, 'PLAYER 1', size=11, font=BD, color=GOLD, anchor=MIDDLE,
+                 track=0.14, shadow=False)
     notes(sl, 'Every business is different. Today we play as ' + p['name'] + '.')
     return sl
 
@@ -516,7 +520,7 @@ def s_m3(prs, p, n=10):
 
 def s_m4(prs, p, n=11):
     sl = s_mission(prs, p, n, 4, 'Own the\ncity.', p['key'] + '-brand',
-                   'Denis gives the brand one look everywhere. Our engineer Denis connects a short, clear domain.')
+                   'Ekaterina gives the brand one look everywhere. Our engineer Denis connects a short, clear domain.')
     rect(sl, 0.88, 4.5, 6.0, 0.8, IVORY, 10, line=IVORY, line_alpha=50, lw=1, r=0.4)
     image(sl, GLOBE, 1.13, 4.68, 0.44, 0.44)
     text(sl, 1.75, 4.5, 5.0, 0.8, p['domain'], size=24, font=XB, color=IVORY, anchor=MIDDLE, track=-0.02)
