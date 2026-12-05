@@ -238,12 +238,6 @@ def brand(sl):
     image(sl, LOGO, 0.5, 0.38, 0.38, 0.38)
     text(sl, 0.98, 0.4, 3, 0.36, 'BELVAL DIGITAL', size=13, font=BD, color=IVORY, anchor=MIDDLE, track=0.04)
 
-def stars(sl, n, total=5, label='VISIBILITY'):
-    x = W - 0.5 - 3.3
-    text(sl, x, 0.34, 3.3, 0.3, label, size=10, font=SB, color=MUTE, align=RIGHT, track=0.16)
-    text(sl, x, 0.56, 3.3, 0.5, [[('★' * n, {'color': GOLD}), ('★' * (total - n), {'color': '6A6E7A'})]],
-         size=24, font='Arial Unicode MS', align=RIGHT)
-
 def counter(sl, i, n):
     text(sl, W - 1.7, H - 0.55, 1.2, 0.3, f'{i:02d} / {n:02d}', size=10, font=SB, color='BBBBBB', align=RIGHT, track=0.16)
 
@@ -308,7 +302,7 @@ def s_select(prs, p, n=3):
 
 def s_profile(prs, p, n=4):
     sl = Slide(prs); scene(sl, p['key'] + '-before'); shade_left(sl, 94, 72)
-    brand(sl); stars(sl, 1)
+    brand(sl)
     line_mark(sl, 0.62, 1.32, 2.95)
     kick(sl, 0.88, 1.25, n, 'Character profile')
     h(sl, 0.85, 1.65, 7.5, p['name'] + '.', size=54)
@@ -333,7 +327,7 @@ def s_loadout(prs, p, n=5):
     sl = Slide(prs); picture(sl, os.path.join(SC, 'office.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 86)
     picture(sl, os.path.join(SC, p['key'] + '-portrait.jpg'), W - 4.6, 0, 4.6, H)
     gradient(sl, W - 4.6, 0, 1.8, H, [(0, NUIT, 100), (100, NUIT, 0)])
-    brand(sl); stars(sl, 1)
+    brand(sl)
     line_mark(sl, 0.62, 1.32, 2.4)
     kick(sl, 0.88, 1.25, n, 'The loadout')
     h(sl, 0.85, 1.65, 8, 'Ready to play.', size=54)
@@ -378,9 +372,9 @@ def s_crew(prs, p, n=7):
     notes(sl, 'Ekaterina designs the website. Denis creates the logo and brand. Dan sets up domain and hosting. Ashton brings people through Google and ads.')
     return sl
 
-def s_mission(prs, p, n, m, name, bg, body, star):
+def s_mission(prs, p, n, m, name, bg, body):
     sl = Slide(prs); scene(sl, bg); shade_left(sl, 94, 72)
-    brand(sl); stars(sl, star)
+    brand(sl)
     line_mark(sl, 0.62, 1.32, 3.0)
     kick(sl, 0.88, 1.25, n, f'Mission {m} of 4')
     h(sl, 0.85, 1.65, 6.6, name, size=52)
@@ -388,31 +382,81 @@ def s_mission(prs, p, n, m, name, bg, body, star):
     return sl
 
 def s_m1(prs, p, n=8):
-    sl = s_mission(prs, p, n, 1, 'Build the\nwebsite.', p['key'] + '-laptop', p['m1'], 2)
+    sl = s_mission(prs, p, n, 1, 'Build the\nwebsite.', p['key'] + '-laptop', p['m1'])
     checks(sl, 0.88, 4.55, 5.8, p['m1_list'])
     chip(sl, 0.88, 6.2, 'Target: about one week', GOLD)
     notes(sl, 'Zoom into the laptop: this is the first sketch of the new website.')
     return sl
 
+RIVALS = {   # other (made-up) results under the client in the Google mockup
+    'therapist': [('therapie-sud.lu', 'Cabinet Thérapie Sud – Psychologues à Esch-sur-Alzette'),
+                  ('psy-annuaire.lu', 'Find a psychotherapist in Luxembourg – Directory')],
+    'cafe': [('cafe-alzette.lu', "Café de l'Alzette – Breakfast and coffee in Esch"),
+             ('eat-esch.lu', 'The best coffee in Esch-sur-Alzette – 2027 list')],
+    'conf': [('lux-events.lu', 'Tech events in Luxembourg – 2027 calendar'),
+             ('meetup-sud.lu', 'Meetups in the south of Luxembourg')],
+    'salon': [('salon-lumiere.lu', 'Salon Lumière – Coiffure et beauté, Esch'),
+              ('beauty-guide.lu', 'Best beauty salons in the south of Luxembourg')],
+}
+GOOGLE = [('G', '4285F4'), ('o', 'EA4335'), ('o', 'FBBC05'), ('g', '4285F4'), ('l', '34A853'), ('e', 'EA4335')]
+
+def laptop_google(sl, p, x, y, w):
+    """Part of a laptop (cut by the slide edge) with a browser on a Google results page; the client is #1."""
+    A = 'Arial'; G1, G2, LINK, GREY = '202124', '4D5156', '1A0DAB', '70757A'
+    rect(sl, x, y, w, H - y + 0.4, '1D1D1F', line='6E6E73', lw=1.2, r=0.26)          # aluminium/black bezel
+    sx, sy, sw = x + 0.16, y + 0.16, w - 0.32
+    rect(sl, sx, sy, sw, H - sy + 0.3, WHITE, r=0.1)                                 # screen
+    # browser chrome: tab strip and address bar
+    rect(sl, sx, sy, sw, 0.36, 'DEE1E6', r=0.1); rect(sl, sx, sy + 0.2, sw, 0.16, 'DEE1E6')
+    for k, c in enumerate(['FF5F57', 'FEBC2E', '28C840']):
+        rect(sl, sx + 0.16 + k * 0.17, sy + 0.12, 0.11, 0.11, c, shape=OVAL)
+    rect(sl, sx + 0.72, sy + 0.07, 2.9, 0.29, WHITE, r=0.08)
+    text(sl, sx + 0.86, sy + 0.07, 2.7, 0.29, p['query'] + ' - Google Search', size=8.5, font=A, color=G1,
+         anchor=MIDDLE, shadow=False)
+    rect(sl, sx, sy + 0.36, sw, 0.36, WHITE); rect(sl, sx, sy + 0.72, sw, 0.012, 'DADCE0')
+    rect(sl, sx + 0.7, sy + 0.42, sw - 0.9, 0.25, 'F1F3F4', r=0.125)
+    text(sl, sx + 0.86, sy + 0.42, sw - 1.1, 0.25, 'google.com/search?q=' + p['query'].replace(' ', '+'), size=8.5,
+         font=A, color=G2, anchor=MIDDLE, shadow=False)
+    text(sl, sx + 0.15, sy + 0.42, 0.5, 0.25, '‹  ›', size=11, font=A, color=GREY, anchor=MIDDLE, shadow=False)
+    # Google logo and search box
+    cy = sy + 0.88
+    text(sl, sx + 0.25, cy, 1.2, 0.42, [[(ch, {'color': c}) for ch, c in GOOGLE]], size=21, font=A, bold=True,
+         anchor=MIDDLE, shadow=False)
+    rect(sl, sx + 1.45, cy + 0.02, sw - 1.75, 0.38, WHITE, line='DFE1E5', lw=1, r=0.19)
+    text(sl, sx + 1.65, cy + 0.02, sw - 2.4, 0.38, p['query'], size=11, font=A, color=G1, anchor=MIDDLE, shadow=False)
+    icon(sl, '🔍', sx + sw - 0.62, cy + 0.1, 0.2)
+    for k, t in enumerate(['All', 'Maps', 'Images', 'News']):
+        text(sl, sx + 1.65 + k * 0.62, cy + 0.47, 0.6, 0.22, t, size=8.5, font=A, color=LINK if k == 0 else GREY,
+             shadow=False)
+    rect(sl, sx + 1.65, cy + 0.69, 0.2, 0.025, LINK)
+    rect(sl, sx, cy + 0.72, sw, 0.01, 'EBEBEB')
+    # result 1: the client, highlighted
+    ry = cy + 0.86; lx = sx + 1.65
+    rect(sl, lx - 0.16, ry - 0.08, sw - 1.75, 0.98, 'E8F5EC', line='34A853', lw=1.2, r=0.14)
+    rect(sl, lx - 0.62, ry + 0.2, 0.36, 0.36, '34A853', shape=OVAL)
+    text(sl, lx - 0.62, ry + 0.2, 0.36, 0.36, '#1', size=10, font=A, bold=True, color=WHITE, align=CENTER,
+         anchor=MIDDLE, shadow=False)
+    rect(sl, lx, ry + 0.02, 0.2, 0.2, p['color'], shape=OVAL)
+    text(sl, lx + 0.28, ry, 4, 0.24, p['domain'], size=8.5, font=A, color=G1, anchor=MIDDLE, shadow=False)
+    text(sl, lx, ry + 0.26, sw - 2.0, 0.3, p['result_title'], size=12.5, font=A, color=LINK, shadow=False)
+    text(sl, lx, ry + 0.56, sw - 2.0, 0.3, p['result_text'], size=8.5, font=A, color=G2, shadow=False)
+    # results 2 and 3: others, below
+    for k, (dom, ttl) in enumerate(RIVALS[p['key']]):
+        yy = ry + 1.08 + k * 0.62
+        rect(sl, lx, yy + 0.02, 0.2, 0.2, 'BDC1C6', shape=OVAL)
+        text(sl, lx + 0.28, yy, 4, 0.24, dom, size=8.5, font=A, color=G1, anchor=MIDDLE, shadow=False)
+        text(sl, lx, yy + 0.25, sw - 2.0, 0.3, ttl, size=12.5, font=A, color=LINK, shadow=False)
+
 def s_m2(prs, p, n=9):
     sl = s_mission(prs, p, n, 2, 'Get found\non Google.', p['key'] + '-google',
-                   'Ashton sets up SEO, Google Business Profile and Google Ads. People search, and find you first.', 3)
-    x, y, w = 0.88, 4.55, 6.0
-    rect(sl, x, y, w, 2.25, WHITE, r=0.28)
-    rect(sl, x + 0.25, y + 0.24, w - 0.5, 0.46, 'F1F3F4', line='DADCE0', lw=0.75, r=0.23)
-    icon(sl, '🔍', x + 0.42, y + 0.32, 0.26)
-    text(sl, x + 0.85, y + 0.24, w - 1.2, 0.46, p['query'], size=13, font=MD, color='202124', anchor=MIDDLE, shadow=False)
-    rect(sl, x + 0.25, y + 0.95, 0.46, 0.46, BLEU, shape=OVAL)
-    text(sl, x + 0.25, y + 0.97, 0.46, 0.46, '#1', size=12, font=BD, color=WHITE, align=CENTER, anchor=MIDDLE, shadow=False)
-    text(sl, x + 0.9, y + 0.88, w - 1.1, 0.25, p['domain'], size=10.5, font=MD, color='4D5156', shadow=False)
-    text(sl, x + 0.9, y + 1.12, w - 1.1, 0.35, p['result_title'], size=13, font=BD, color='1A0DAB', shadow=False)
-    text(sl, x + 0.9, y + 1.5, w - 1.1, 0.6, p['result_text'], size=11.5, font=MD, color='4D5156', shadow=False)
-    notes(sl, 'Someone searches "' + p['query'] + '". ' + p['name'] + ' is the first result.')
+                   'Ashton sets up SEO, Google Business Profile and Google Ads. People search, and find you first.')
+    laptop_google(sl, p, 0.62, 4.12, 6.7)
+    notes(sl, 'Someone searches "' + p['query'] + '" on Google. ' + p['name'] + ' is the first result.')
     return sl
 
 def s_m3(prs, p, n=10):
     sl = s_mission(prs, p, n, 3, 'Fill the\ncalendar.', p['key'] + '-growth',
-                   'New photos, a clear site and ads bring new people every week.', 4)
+                   'New photos, a clear site and ads bring new people every week.')
     glass(sl, 0.88, 4.3, 6.4, 2.45, r=0.28)
     y = 4.5
     for lab, a, b in p['m3']:
@@ -430,7 +474,7 @@ def s_m3(prs, p, n=10):
 
 def s_m4(prs, p, n=11):
     sl = s_mission(prs, p, n, 4, 'Own the\ncity.', p['key'] + '-brand',
-                   'Denis gives the brand one look everywhere. Dan connects a short, clear domain.', 5)
+                   'Denis gives the brand one look everywhere. Dan connects a short, clear domain.')
     rect(sl, 0.88, 4.5, 6.0, 0.8, IVORY, 10, line=IVORY, line_alpha=50, lw=1, r=0.4)
     icon(sl, '🌐', 1.15, 4.69, 0.42)
     text(sl, 1.75, 4.5, 5.0, 0.8, p['domain'], size=24, font=XB, color=IVORY, anchor=MIDDLE, track=-0.02)
@@ -440,7 +484,7 @@ def s_m4(prs, p, n=11):
 
 def s_complete(prs, p, n=12):
     sl = Slide(prs); scene(sl, p['key'] + '-happy'); shade_left(sl, 90, 64)
-    brand(sl); stars(sl, 5)
+    brand(sl)
     line_mark(sl, 0.62, 1.32, 3.6)
     kick(sl, 0.88, 1.25, n, 'Mission complete', GOLD)
     h(sl, 0.85, 1.65, 7, 'Mission\ncomplete.', size=70, color=GOLD)

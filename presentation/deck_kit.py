@@ -30,6 +30,7 @@ FONT_FILES = {
     ('DIN Condensed', False): (SUP + 'DIN Condensed Bold.ttf', 0), ('DIN Condensed', True): (SUP + 'DIN Condensed Bold.ttf', 0),
     ('Avenir Next', False): ('/System/Library/Fonts/Avenir Next.ttc', 5),   # Medium
     ('Avenir Next', True): ('/System/Library/Fonts/Avenir Next.ttc', 0),    # Bold
+    ('Arial', False): (SUP + 'Arial.ttf', 0), ('Arial', True): (SUP + 'Arial Bold.ttf', 0),
     ('Arial Unicode MS', False): (SUP + 'Arial Unicode.ttf', 0), ('Arial Unicode MS', True): (SUP + 'Arial Unicode.ttf', 0),
 }
 SYMBOLS = set('★✓✕▶▲→')
