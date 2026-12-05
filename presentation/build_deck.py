@@ -257,8 +257,8 @@ def notes(sl, t): sl.pp.notes_slide.notes_text_frame.text = t
 # ---------------------------------------------------------------- slides
 def s_title(prs, p):
     sl = Slide(prs); scene(sl, 'title')
-    gradient(sl, 0, 0, W, H, [(0, NUIT, 72), (40, NUIT, 40), (68, NUIT, 0), (100, NUIT, 0)])
-    gradient(sl, 0, H * 0.55, W, H * 0.45, [(0, NUIT, 0), (100, NUIT, 65)], angle=90)
+    gradient(sl, 0, 0, W, H, [(0, '2A1206', 55), (38, '2A1206', 25), (62, '2A1206', 0), (100, '2A1206', 0)])
+    gradient(sl, 0, H * 0.6, W, H * 0.4, [(0, '2A1206', 0), (100, '2A1206', 45)], angle=90)
     image(sl, LOGO, 0.85, 0.75, 0.85, 0.85)
     kick(sl, 0.88, 1.95, 1, 'Pitch deck 2027')
     h(sl, 0.82, 2.3, 9, 'Belval\nDigital.', size=96)
