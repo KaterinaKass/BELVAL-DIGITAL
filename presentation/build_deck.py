@@ -390,7 +390,7 @@ def s_loadout(prs, p, n=5):
     return sl
 
 def s_office(prs, p, n=6):
-    sl = Slide(prs); scene(sl, 'office'); shade_bottom(sl, 94); brand(sl)
+    sl = Slide(prs); scene(sl, 'office-sign'); shade_bottom(sl, 94); brand(sl)
     line_mark(sl, 0.62, 4.92, 6.25)
     kick(sl, 0.88, 4.85, n, 'Technoport, Belval')
     h(sl, 0.85, 5.25, 11, 'Meet your crew.', size=58)

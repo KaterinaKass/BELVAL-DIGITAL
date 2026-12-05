@@ -43,3 +43,20 @@ save(soften(cover(src('powerups.jpg')), 2.8, 1.2, 1.05), 'strengths')
 print('backgrounds done')
 # last slide: a three-legged Belval lamp against the Maison du Savoir (user photo), blurred for the centred text
 save(soften(cover(src('belval-lamp-sky.jpg')), 6, 1.15, 1.0, 0.8), 'lamps')
+
+# slide 2: Place des Hauts-Fourneaux at dusk (user photo), cropped to the buildings at the back, turned to night
+def night(im):
+    from PIL import ImageChops
+    L = im.convert('L')   # only small bright spots (windows, lamps), not the smooth bright sky
+    lights = ImageChops.subtract(L, L.filter(ImageFilter.GaussianBlur(20))).point(lambda v: 255 if v > 35 else 0)
+    lights = ImageChops.multiply(lights, L.point(lambda v: 255 if v > 150 else 0)).filter(ImageFilter.GaussianBlur(2))
+    dark = ImageEnhance.Brightness(im).enhance(0.42)
+    dark = Image.blend(dark, Image.new('RGB', im.size, (12, 22, 60)), 0.28)          # blue night tint
+    out = Image.composite(ImageEnhance.Brightness(im).enhance(0.95), dark, lights)     # windows and lamps stay lit
+    glow = ImageEnhance.Brightness(im).enhance(1.1).filter(ImageFilter.GaussianBlur(12))
+    return ImageChops.add(out, ImageChops.multiply(glow, lights.filter(ImageFilter.GaussianBlur(14)).convert('RGB')).point(lambda v: v // 2))
+sq = src('problems-square.jpg'); sq = sq.crop((0, 0, sq.width, round(sq.width * 9 / 16)))
+save(soften(cover(night(sq)), 1.6, 1.15, 1.05), 'problems')
+
+# slide 6: the Technoport entrance sign (user photo)
+save(soften(cover(src('technoport-sign.jpg')), 0.6, 1.05, 1.0), 'office-sign')
