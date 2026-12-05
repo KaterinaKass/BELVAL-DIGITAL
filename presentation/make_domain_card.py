@@ -23,17 +23,17 @@ def stamp(img, box, angle, draw_fn, patch=None):
     img.paste(lay, (round(cx - lay.width / 2), round(cy - lay.height / 2)), lay)
 
 def address(d, w, h):   # padlock + domain, grey browser chrome text
-    s = h / 18
-    d.rounded_rectangle([8 * s, 6 * s, 16 * s, 14 * s], radius=1.5 * s, fill=(70, 120, 80))
-    d.arc([9.5 * s, 2 * s, 14.5 * s, 9 * s], 180, 360, fill=(70, 120, 80), width=round(1.6 * s))
-    d.text((21 * s, h / 2), 'https://' + DOMAIN, font=F('SemiBold', round(10.5 * s)), fill=(60, 64, 72), anchor='lm')
+    s = h / 13
+    d.rounded_rectangle([7 * s, 5 * s, 12.5 * s, 10.5 * s], radius=1.2 * s, fill=(70, 120, 80))
+    d.arc([8 * s, 2 * s, 11.5 * s, 7.5 * s], 180, 360, fill=(70, 120, 80), width=round(1.3 * s))
+    d.text((16 * s, h / 2), 'https://' + DOMAIN, font=F('SemiBold', round(8.6 * s)), fill=(60, 64, 72), anchor='lm')
 
 def search(d, w, h):
     d.text((0, h / 2), DOMAIN, font=F('Medium', round(h * 0.68)), fill=(40, 44, 52), anchor='lm')
 
-stamp(im, (64, 184, 288, 202), 2.6, address, patch=(190, 193, 199, 255))          # address bar (was empty)
+stamp(im, (66, 178, 286, 191), 5.5, address, patch=(191, 193, 198, 255))          # address bar (was empty): 5.5° screen tilt
 stamp(im, (82, 301, 266, 331), 3.0, lambda d, w, h: None, patch=(216, 220, 226, 255))  # hide the made-up domain
 stamp(im, (90, 305, 266, 326), 3.0, search)
-im = im.crop((0, 172, 496, 356))   # card shape (2.7:1): address bar and search field both in view
+im = im.crop((0, 140, 496, 392))   # card shape (1.97:1): address bar and search field both in view
 im.save(os.path.join(HERE, 'scenes', 'services', 'therapist-2.jpg'), quality=92)
 print('domain card done')

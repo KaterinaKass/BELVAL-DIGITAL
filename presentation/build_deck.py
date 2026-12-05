@@ -369,6 +369,11 @@ def s_profile(prs, p, n=4):
     notes(sl, 'Meet ' + p['name'] + '. ' + ' '.join(p['problems']))
     return sl
 
+def _tw(t, size, font='Manrope-Bold.ttf'):
+    """Width of a line of text in inches."""
+    from PIL import ImageFont
+    return ImageFont.truetype(os.path.join(HERE, 'fonts', font), 400).getlength(t) * size / 400 / 72
+
 def s_loadout(prs, p, n=5):
     sl = Slide(prs); picture(sl, os.path.join(SC, 'office.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 86)
     picture(sl, os.path.join(SC, p['key'] + '-portrait.jpg'), W - 4.6, 0, 4.6, H)
@@ -381,15 +386,18 @@ def s_loadout(prs, p, n=5):
     text(sl, x, 2.62, 1.6, 0.32, 'READY PACKAGE', size=10, font=SB, color=MUTE, track=0.16, anchor=MIDDLE)
     x += 1.6; x += chip(sl, x, 2.62, p['package'], fill=IVORY) + 0.1
     chip(sl, x, 2.62, p['package_note'])
-    cw, ch, gap = 2.62, 1.72, 0.12
+    # service cards: big photo, one-line title (shrunk to fit), credit underneath
+    cw, ch, gap = 2.62, 1.86, 0.1
     for i, (ic, t, who) in enumerate(p['loadout']):
-        x = 0.88 + (i % 3) * (cw + gap); y = 3.1 + (i // 3) * (ch + gap)
+        x = 0.88 + (i % 3) * (cw + gap); y = 3.05 + (i // 3) * (ch + gap)
         glass(sl, x, y, cw, ch, r=0.2, alpha=9)
-        picture(sl, os.path.join(SC, 'services', f"{p['key']}-{i}.jpg"), x + 0.07, y + 0.07, cw - 0.14, 0.92, radius=0.14)
-        text(sl, x + 0.16, y + 1.06, cw - 0.3, 0.42, t, size=11.5, font=BD, color=IVORY, shadow=False, line=1.05)
-        text(sl, x + 0.16, y + 1.45, cw - 0.3, 0.22, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
-    ck(sl, 0.88, 6.9, GREEN); text(sl, 1.24, 6.87, 3.5, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13, font=SB)
-    ck(sl, 4.55, 6.9, GREEN); text(sl, 4.91, 6.87, 3.5, 0.3, 'Website live in about one week', size=13, font=SB)
+        picture(sl, os.path.join(SC, 'services', f"{p['key']}-{i}.jpg"), x + 0.07, y + 0.07, cw - 0.14, 1.26, radius=0.14)
+        fs = 11.5
+        while fs > 9 and _tw(t, fs) > cw - 0.3: fs -= 0.5
+        text(sl, x + 0.16, y + 1.38, cw - 0.3, 0.24, t, size=fs, font=BD, color=IVORY, shadow=False)
+        text(sl, x + 0.16, y + 1.6, cw - 0.3, 0.2, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
+    ck(sl, 0.88, 6.98, GREEN); text(sl, 1.24, 6.95, 3.5, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13, font=SB)
+    ck(sl, 4.55, 6.98, GREEN); text(sl, 4.91, 6.95, 3.5, 0.3, 'Website live in about one week', size=13, font=SB)
     notes(sl, 'Here is what ' + p['name'] + ' gets. One package, one team, one contact. Photos by our photographer Jean-Paul, 30+ years of experience.')
     return sl
 
