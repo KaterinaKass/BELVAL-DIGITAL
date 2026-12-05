@@ -54,9 +54,23 @@ def night(im):
     dark = Image.blend(dark, Image.new('RGB', im.size, (12, 22, 60)), 0.28)          # blue night tint
     out = Image.composite(ImageEnhance.Brightness(im).enhance(0.95), dark, lights)     # windows and lamps stay lit
     glow = ImageEnhance.Brightness(im).enhance(1.1).filter(ImageFilter.GaussianBlur(12))
-    return ImageChops.add(out, ImageChops.multiply(glow, lights.filter(ImageFilter.GaussianBlur(14)).convert('RGB')).point(lambda v: v // 2))
+    out = ImageChops.add(out, ImageChops.multiply(glow, lights.filter(ImageFilter.GaussianBlur(14)).convert('RGB')).point(lambda v: v // 2))
+    # keep the sunset: the bright, smooth sky stays, richer pink and orange towards the horizon
+    w, h = im.size
+    smooth = ImageChops.subtract(L.filter(ImageFilter.MaxFilter(5)), L.filter(ImageFilter.MinFilter(5))).point(lambda v: 255 if v < 22 else 0)
+    upper = Image.linear_gradient('L').resize((w, h)).point(lambda v: 255 if v < 150 else max(0, 255 - (v - 150) * 6))
+    sky = ImageChops.multiply(ImageChops.multiply(L.point(lambda v: 255 if v > 120 else 0), smooth), upper)
+    sky = sky.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(5))
+    glow = Image.new('RGB', (w, h), (255, 120, 90)); band = Image.linear_gradient('L').resize((w, h)).point(lambda v: min(255, v * 2))
+    sunset = Image.composite(glow, im, band.point(lambda v: v * 0.45))               # deeper colour near the horizon
+    sunset = ImageEnhance.Color(ImageEnhance.Contrast(sunset).enhance(1.15)).enhance(1.6)
+    sunset = ImageEnhance.Brightness(sunset).enhance(0.9).filter(ImageFilter.GaussianBlur(2.5))   # smooth, painterly sky
+    return Image.composite(sunset, out, sky)
 sq = src('problems-square.jpg'); sq = sq.crop((0, 0, sq.width, round(sq.width * 9 / 16)))
 save(soften(cover(night(sq)), 1.6, 1.15, 1.05), 'problems')
 
 # slide 6: the Technoport entrance sign (user photo)
 save(soften(cover(src('technoport-sign.jpg')), 0.6, 1.05, 1.0), 'office-sign')
+
+# slide 7 (crew): Luxembourg Learning Centre with the blast furnaces (user photo), softened behind the cards
+save(soften(cover(src('belval-learning-centre.jpg')), 3, 1.1, 1.0, 0.9), 'crew-bg')

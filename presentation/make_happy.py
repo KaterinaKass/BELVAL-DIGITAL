@@ -16,7 +16,7 @@ Wd, Hd = fg.size
 
 # --- background: Technoport in the same low, warm evening light that lights her hair from behind
 bg = Image.open(os.path.join(HERE, 'scenes', 'technoport.jpg')).convert('RGB').resize(fg.size, Image.LANCZOS)
-bg = bg.filter(ImageFilter.GaussianBlur(5 * S))
+bg = bg.filter(ImageFilter.GaussianBlur(1.6 * S))          # only a touch of depth: she stands in this place
 bg = ImageEnhance.Brightness(bg).enhance(0.78)
 bg = Image.blend(bg, Image.new('RGB', bg.size, (255, 150, 70)), 0.22)
 glow = Image.new('L', bg.size, 0)                        # the low sun, behind her right shoulder

@@ -35,7 +35,7 @@ BODY = MD
 
 # ---------------------------------------------------------------- content
 CREW = [
-    ('ekaterina', 'Ekaterina', 'Product designer', 'Designs your website: clear pages, booking, every screen size.', GREEN),
+    ('ekaterina', 'Ekaterina', 'Product designer', 'Designs your website: clear pages, booking, every screen size.', ORANGE),
     ('jeanpaul', 'Jean-Paul', 'Photographer', 'Portraits, places and products. 30+ years, his own studio in Luxembourg.', VIOLET),
     ('denis', 'Denis', 'Software engineer', 'Registers your domain, sets up hosting and keeps the site fast.', BLUE),
     ('julia', 'Julia', 'SEO and ads', 'Puts you on page one of Google and runs your Google and Meta ads.', PINK),
@@ -413,7 +413,8 @@ def s_office(prs, p, n=6):
     return sl
 
 def s_crew(prs, p, n=7):
-    sl = Slide(prs); picture(sl, os.path.join(SC, 'office.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 87); brand(sl)
+    sl = Slide(prs); picture(sl, os.path.join(SC, 'crew-bg.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 50)
+    gradient(sl, 0, 0, W, H * 0.45, [(0, NUIT, 60), (100, NUIT, 0)], angle=90); brand(sl)
     kick(sl, 0.88, 1.0, n, 'The crew')
     h(sl, 0.85, 1.35, 11, 'Who does what.', size=44)
     cw, chh, gap = 2.8, 3.25, 0.22
