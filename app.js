@@ -63,6 +63,17 @@ const rows=q('.vrow'),panes=q('.pane'),pick=i=>{rows.forEach((r,j)=>r.classList.
 rows.forEach((r,i)=>{r.addEventListener('pointerenter',()=>pick(i));r.addEventListener('focusin',()=>pick(i))});
 // photo strips: first one open
 const st=q('.strip'),open=s=>st.forEach(x=>x.classList.toggle('on',x==s));st.forEach(s=>{s.addEventListener('pointerenter',()=>open(s));s.addEventListener('focusin',()=>open(s));s.addEventListener('click',()=>open(s))});open(st[0]);
+// photo packages: click a card to open its gallery below
+const pg=$('pgal'),gals=q('.gal'),gcap=$('gcap');let cg=null;
+const showGal=k=>{gals.forEach(g=>g.hidden=g.dataset.g!=k);cg=gals.find(g=>!g.hidden);q('img[data-src]',cg).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});gcap.textContent=cg.dataset.t+' / Jean-Paul Kieffer';cg.scrollLeft=0;st.forEach(x=>x.classList.toggle('sel',x.dataset.g==k));if(pg.hidden){pg.hidden=false;pg.classList.remove('show');void pg.offsetWidth;pg.classList.add('show')}if(!fine)setTimeout(()=>pg.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'}),60)};
+st.forEach(s=>{s.addEventListener('click',e=>{if(!e.target.closest('.add'))showGal(s.dataset.g)});s.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target==s)showGal(s.dataset.g)})});
+q('.gnav button').forEach(b=>b.onclick=()=>cg&&cg.scrollBy({left:(b.classList.contains('gp')?-1:1)*cg.clientWidth*.8,behavior:calm?'auto':'smooth'}));
+const lb=$('lb'),li=lb.querySelector('img');let its=[],ix=0;const lshow=i=>{ix=(i+its.length)%its.length;const b=its[ix];li.src=b.dataset.l;li.width=b.dataset.w;li.height=b.dataset.h;li.alt=b.querySelector('img').alt};
+q('.gi').forEach(b=>b.onclick=()=>{its=q('.gi',b.parentNode);lshow(its.indexOf(b));lb.showModal()});
+lb.querySelector('.lx').onclick=()=>lb.close();lb.querySelector('.lp').onclick=()=>lshow(ix-1);lb.querySelector('.ln2').onclick=()=>lshow(ix+1);
+lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')lshow(ix-1);if(e.key=='ArrowRight')lshow(ix+1)});
+// studio videos play only while visible
+if(!calm&&!(navigator.connection&&navigator.connection.saveData))q('.ph video').forEach(v=>new IntersectionObserver(([e])=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()},{threshold:.25}).observe(v));
 // drag the video row
 const rl=document.querySelector('.reels');if(fine){let x0=null,l0,mv=0;rl.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;x0=e.clientX;l0=rl.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;rl.classList.add('drag');rl.scrollLeft=l0-mv});addEventListener('pointerup',()=>{x0=null;rl.classList.remove('drag')})}
 if(!fine||calm)return;
