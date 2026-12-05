@@ -37,8 +37,8 @@ BODY = MD
 CREW = [
     ('ekaterina', 'Ekaterina', 'Product designer', 'Designs your website: clear pages, booking, every screen size.', GREEN),
     ('jeanpaul', 'Jean-Paul', 'Photographer', 'Portraits, places and products. 30+ years, his own studio in Luxembourg.', VIOLET),
-    ('dan', 'Denis', 'Software engineer', 'Registers your domain, sets up hosting and keeps the site fast.', BLUE),
-    ('ashton', 'Julia', 'SEO and ads', 'Puts you on page one of Google and runs your Google and Meta ads.', PINK),
+    ('denis', 'Denis', 'Software engineer', 'Registers your domain, sets up hosting and keeps the site fast.', BLUE),
+    ('julia', 'Julia', 'SEO and ads', 'Puts you on page one of Google and runs your Google and Meta ads.', PINK),
 ]
 
 PERSONAS = {
@@ -168,6 +168,20 @@ def make_logo(path, size=768):
     out.save(path)
 
 LOGO = os.path.join(OUT, '.logo.png')
+GLOBE = os.path.join(OUT, '.globe.png')
+
+def make_globe(path, size=360, color=(244, 240, 232)):
+    """Flat line icon of a globe (web address), drawn 4x and scaled down for smooth edges."""
+    k = 4; S = size * k; w = 20 * k; m = Image.new('L', (S, S), 0); d = ImageDraw.Draw(m)
+    p = w // 2 + k
+    d.ellipse([p, p, S - p, S - p], outline=255, width=w)                       # outline
+    d.ellipse([S * 0.3, p, S * 0.7, S - p], outline=255, width=w)               # meridian
+    d.line([p, S / 2, S - p, S / 2], fill=255, width=w)                         # equator
+    for f in (0.27, 0.73):                                                      # two parallels
+        y = S * f; half = ((S / 2 - p) ** 2 - (y - S / 2) ** 2) ** 0.5
+        d.line([S / 2 - half, y, S / 2 + half, y], fill=255, width=w)
+    m = m.resize((size, size), Image.LANCZOS)
+    out = Image.new('RGBA', (size, size), color + (0,)); out.putalpha(m); out.save(path)
 
 # ---------------------------------------------------------------- helpers (website blocks)
 def scene(sl, name): return picture(sl, os.path.join(SC, name + '.jpg'), 0, 0, W, H)
@@ -178,11 +192,11 @@ def shade_left(sl, strength=88, reach=62):
 def shade_bottom(sl, strength=85):
     gradient(sl, 0, H * 0.4, W, H * 0.6, [(0, NUIT, 0), (100, NUIT, strength)], angle=90)
 
-def h(sl, x, y, w, t, size=54, color=IVORY, align=LEFT):
+def h(sl, x, y, w, t, size=54, color=IVORY, align=LEFT, track=-0.035):
     """Website h2: Manrope 800, tight letter spacing, line height ~1.06."""
     lines = t.split('\n')
     return text(sl, x, y, w, size / 72 * 1.08 * len(lines), lines, size=size, font=XB, color=color, line=0.88,
-                track=-0.035, align=align)
+                track=track, align=align)
 
 def kick(sl, x, y, num, label, color=IVORY, align=LEFT, w=8):
     """Website .kick: '01  BELVAL DIGITAL / LABEL', caps, letter-spacing .16em."""
@@ -476,9 +490,9 @@ def s_m4(prs, p, n=11):
     sl = s_mission(prs, p, n, 4, 'Own the\ncity.', p['key'] + '-brand',
                    'Denis gives the brand one look everywhere. Our engineer Denis connects a short, clear domain.')
     rect(sl, 0.88, 4.5, 6.0, 0.8, IVORY, 10, line=IVORY, line_alpha=50, lw=1, r=0.4)
-    icon(sl, '🌐', 1.15, 4.69, 0.42)
+    image(sl, GLOBE, 1.13, 4.68, 0.44, 0.44)
     text(sl, 1.75, 4.5, 5.0, 0.8, p['domain'], size=24, font=XB, color=IVORY, anchor=MIDDLE, track=-0.02)
-    checks(sl, 0.88, 5.6, 6, p['m4_list'])
+    checks(sl, 0.88, 5.6, 6, p['m4_list'], color='1FA971')
     notes(sl, 'Now the brand is on the street, on the phone and in Google. And the domain is easy to remember.')
     return sl
 
@@ -521,13 +535,14 @@ def s_why(prs, p, n=13):
 def s_end(prs, p, n=14):
     sl = Slide(prs); scene(sl, 'technoport')
     rect(sl, 0, 0, W, H, NUIT2, 50)
-    image(sl, LOGO, W / 2 - 0.5, 0.85, 1.0, 1.0)
+    rect(sl, W / 2 - 0.68, 0.62, 1.36, 1.36, NUIT, 82, line=IVORY, line_alpha=22, lw=0.9, r=0.34)   # dark tile so the B reads
+    image(sl, LOGO, W / 2 - 0.45, 0.85, 0.9, 0.9)
     kick(sl, 0, 2.15, n, 'Start', align=CENTER, w=W)
-    h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER)
+    h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER, track=-0.012)   # looser: 'rt' touched
     bw = 3.6; gap = 0.15; ow = 3.2
     x = (W - bw - gap - ow) / 2
     btn(sl, x, 4.95, 'Book a Discovery Call', w=bw)
-    btn(sl, x + bw + gap, 4.95, 'belvaldigital.lu', 'out', w=ow, size=14)
+    btn(sl, x + bw + gap, 4.95, 'belval-digital.lu', 'out', w=ow, size=14)
     text(sl, 0, 5.95, W, 0.3, 'TECHNOPORT  /  9 AVENUE DES HAUTS-FOURNEAUX  /  L-4362 ESCH-SUR-ALZETTE', size=10.5,
          font=SB, color=MUTE, align=CENTER, track=0.16)
     text(sl, 0, 6.35, W, 0.3, 'OUR BASE: TECHNOPORT BELVAL', size=10, font=SB, color=MUTE, align=CENTER, track=0.16)
@@ -555,6 +570,6 @@ if __name__ == '__main__':
     args = sys.argv[1:]
     preview = args[args.index('--preview') + 1] if '--preview' in args else None
     which = [a for a in args if a in PERSONAS] or ORDER
-    make_logo(LOGO)
+    make_logo(LOGO); make_globe(GLOBE)
     for k in which:
         print('built', os.path.relpath(build(k, preview), HERE) + '.pptx / .pdf')
