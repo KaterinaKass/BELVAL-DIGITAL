@@ -134,3 +134,11 @@ li:nth-child(2)>.ck{animation-delay:.35s}li:nth-child(3)>.ck{animation-delay:.7s
 @media(max-width:860px){.pv{height:auto!important;aspect-ratio:1/1}}
 .js .rv{opacity:1;translate:none;transition:translate .5s var(--ease),box-shadow .5s}.js .rv:not(.in) .ln{transform:none}.ln{transition:none}.steps li:before{transform:none;transition:none}.js .wd span{animation:none}.l2{animation:flow 14s linear infinite}
 #faq .lined .lead{color:var(--mute);margin-top:20px;max-width:24em}
+.aiwhat{gap:40px;align-items:stretch}.aiwhat .cks li{display:flex;gap:12px;align-items:flex-start}.aiwhat .cks .ck{flex:none;width:22px;height:22px;margin-top:2px}
+.aifund{border-radius:var(--r);padding:clamp(28px,3vw,44px);color:var(--ivoire);background:radial-gradient(70% 80% at 0 0,#3a58c4 0,transparent 70%),radial-gradient(60% 70% at 100% 100%,#7a2fb0 0,transparent 70%),var(--bleu);display:flex;flex-direction:column;justify-content:flex-end;min-height:300px}.aifund b{font-size:clamp(4rem,2rem + 6vw,7.5rem);font-weight:800;letter-spacing:-.05em;line-height:.9;margin:auto 0 18px}.aifund p:last-child{color:#f4f0e8cc;max-width:26em}
+.aisec .sub{margin-top:clamp(56px,6vw,88px)}
+.aib{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0}.ais4{grid-template-columns:repeat(4,1fr)}.aib li{background:#fff;border-radius:var(--r);padding:28px;border:1px solid #1b20281a}.aib b{display:block;color:var(--bleu);font-weight:800;font-size:1.05rem;margin-bottom:34px}.aib h3{font-size:1.25rem;margin-bottom:8px}.aib p{color:var(--mute)}
+.aisvs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.aisv{background:var(--nuit2);color:var(--ivoire);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;min-height:340px}.aisv .ain{font-weight:800;color:#8fb0ff}.aisv h3{font-size:1.35rem;margin-top:auto}.aisv p{color:#f4f0e8b3}.aisv .tl{margin-top:6px;color:var(--ivoire)}
+.aibot{gap:56px}.aiw{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}.aiw div{border-top:1px solid #1b202833;padding-top:18px}.aiw h3{font-size:1.1rem}.aiw p{color:var(--mute);margin-top:6px}
+@media(max-width:1000px){.aib,.ais4,.aisvs{grid-template-columns:1fr 1fr}.aibot{gap:0}}
+@media(max-width:600px){.aib,.ais4,.aisvs,.aiw{grid-template-columns:1fr}.aisv{min-height:0}.aisv h3{margin-top:14px}}
