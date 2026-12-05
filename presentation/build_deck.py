@@ -483,7 +483,7 @@ def s_end(prs, p, n=14):
     bw = 3.6; gap = 0.15; ow = 3.2
     x = (W - bw - gap - ow) / 2
     btn(sl, x, 4.95, 'Book a Discovery Call', w=bw)
-    btn(sl, x + bw + gap, 4.95, 'belval-digital.vercel.app', 'out', w=ow, size=13)
+    btn(sl, x + bw + gap, 4.95, 'belvaldigital.lu', 'out', w=ow, size=14)
     text(sl, 0, 5.95, W, 0.3, 'TECHNOPORT  /  9 AVENUE DES HAUTS-FOURNEAUX  /  L-4362 ESCH-SUR-ALZETTE', size=10.5,
          font=SB, color=MUTE, align=CENTER, track=0.16)
     text(sl, 0, 6.35, W, 0.3, 'OUR BASE: TECHNOPORT BELVAL', size=10, font=SB, color=MUTE, align=CENTER, track=0.16)
