@@ -37,7 +37,7 @@ def save(im, name): im.convert('RGB').save(os.path.join(OUT, name + '.jpg'), qua
 
 def src(name): return Image.open(os.path.join(SRC, name)).convert('RGB')
 
-save(soften(extend_bottom(src('title-ref.jpg')), 3.2, 1.25, 1.05), 'title')
+save(soften(extend_bottom(src('title-ref.jpg')), 0.8, 1.2, 1.05), 'title')
 save(soften(cover(src('technoport.jpg')), 3.0, 1.35, 1.05), 'technoport')
 save(soften(cover(src('powerups.jpg')), 2.8, 1.2, 1.05), 'strengths')
 print('backgrounds done')
