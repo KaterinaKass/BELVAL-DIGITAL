@@ -37,8 +37,8 @@ BODY = MD
 CREW = [
     ('ekaterina', 'Ekaterina', 'Product designer', 'Designs your website: clear pages, booking, every screen size.', GREEN),
     ('denis', 'Denis', 'Visual designer', 'Draws your logo and brand identity, with a brand book.', VIOLET),
-    ('dan', 'Dan', 'Developer', 'Registers your domain, sets up hosting and keeps the site fast.', BLUE),
-    ('ashton', 'Ashton', 'SEO and ads', 'Puts you on page one of Google and runs your Google and Meta ads.', PINK),
+    ('dan', 'Denis', 'Software engineer', 'Registers your domain, sets up hosting and keeps the site fast.', BLUE),
+    ('ashton', 'Julia', 'SEO and ads', 'Puts you on page one of Google and runs your Google and Meta ads.', PINK),
 ]
 
 PERSONAS = {
@@ -54,8 +54,8 @@ PERSONAS = {
     quote='“I just want someone who does it well, for a fair price.”',
     package='Business Presence', package_note='+ SEO and Google Ads',
     loadout=[('🖥', 'Website redesign', 'Ekaterina'), ('🎨', 'Logo, identity, brand book', 'Denis'),
-             ('🌐', 'Domain and hosting', 'Dan'), ('🔎', 'SEO and Google Ads', 'Ashton'),
-             ('📱', 'Instagram page', 'Ashton'), ('📸', 'Portrait and practice photos', 'Jean-Paul Kieffer')],
+             ('🌐', 'Domain and hosting', 'Denis'), ('🔎', 'SEO and Google Ads', 'Julia'),
+             ('📱', 'Instagram page', 'Julia'), ('📸', 'Portrait and practice photos', 'Jean-Paul Kieffer')],
     m1='Ekaterina opens a laptop. A calm, clear site takes shape: services, prices, online booking.',
     m1_list=['Sage-green brand colours', 'A page for every service', 'Online booking'],
     query='psychotherapist esch-sur-alzette', result_title='Sophie Weber – Psychotherapy in Esch-sur-Alzette',
@@ -76,8 +76,8 @@ PERSONAS = {
     quote='“My coffee is the best in Belval. Nobody knows it yet.”',
     package='Digital Growth', package_note='+ food photoshoot',
     loadout=[('🖥', 'Website with menu and map', 'Ekaterina'), ('🎨', 'Logo, cups and sign design', 'Denis'),
-             ('🌐', 'Domain and hosting', 'Dan'), ('📍', 'Google Maps and local SEO', 'Ashton'),
-             ('📣', 'Instagram and Meta ads', 'Ashton'), ('📸', 'Food photos and short videos', 'Jean-Paul Kieffer')],
+             ('🌐', 'Domain and hosting', 'Denis'), ('📍', 'Google Maps and local SEO', 'Julia'),
+             ('📣', 'Instagram and Meta ads', 'Julia'), ('📸', 'Food photos and short videos', 'Jean-Paul Kieffer')],
     m1='Ekaterina opens a laptop. A warm site takes shape: menu, opening hours, map, photos.',
     m1_list=['Menu that is easy to update', 'Map and opening hours', 'Works great on phones'],
     query='coffee belval', result_title='Furnace Coffee – Specialty coffee in Belval',
@@ -98,7 +98,7 @@ PERSONAS = {
     quote='“Eight weeks to fill 600 seats. Help.”',
     package='Complete Brand Experience', package_note='event edition',
     loadout=[('🖥', 'Event website and speakers', 'Ekaterina'), ('🎨', 'Event brand, badges, banners', 'Denis'),
-             ('🎟', 'Tickets, domain, hosting', 'Dan'), ('📣', 'LinkedIn ads and press', 'Ashton'),
+             ('🎟', 'Tickets, domain, hosting', 'Denis'), ('📣', 'LinkedIn ads and press', 'Julia'),
              ('🌍', 'Site in English, French, German', 'Ekaterina'), ('🎬', 'Event video and photos', 'Video team')],
     m1='Ekaterina opens a laptop. A bold site takes shape: countdown, speakers, schedule, tickets.',
     m1_list=['Schedule and speaker pages', 'Ticket sales built in', 'Partner pages for sponsors'],
@@ -120,8 +120,8 @@ PERSONAS = {
     quote='“I want clients to book me at 2 a.m., not call me at 2 p.m.”',
     package='Digital Growth', package_note='+ studio photoshoot',
     loadout=[('🖥', 'Website with online booking', 'Ekaterina'), ('🎨', 'Brand refresh, social templates', 'Denis'),
-             ('🗓', 'Booking system, domain, hosting', 'Dan'), ('📣', 'Instagram, Meta and TikTok ads', 'Ashton'),
-             ('📍', 'Google Maps and local SEO', 'Ashton'), ('📸', 'Team photos and short videos', 'Jean-Paul Kieffer')],
+             ('🗓', 'Booking system, domain, hosting', 'Denis'), ('📣', 'Instagram, Meta and TikTok ads', 'Julia'),
+             ('📍', 'Google Maps and local SEO', 'Julia'), ('📸', 'Team photos and short videos', 'Jean-Paul Kieffer')],
     m1='Ekaterina opens a laptop. An elegant site takes shape: services, prices, booking in two taps.',
     m1_list=['Online booking with reminders', 'Services and prices', 'Instagram gallery'],
     query='hair salon esch-sur-alzette', result_title='Glow Studio – Hair and beauty in Esch-sur-Alzette',
@@ -335,15 +335,15 @@ def s_loadout(prs, p, n=5):
     text(sl, x, 2.62, 1.6, 0.32, 'READY PACKAGE', size=10, font=SB, color=MUTE, track=0.16, anchor=MIDDLE)
     x += 1.6; x += chip(sl, x, 2.62, p['package'], fill=IVORY) + 0.1
     chip(sl, x, 2.62, p['package_note'])
-    cw, ch = 2.62, 1.3
+    cw, ch, gap = 2.62, 1.72, 0.12
     for i, (ic, t, who) in enumerate(p['loadout']):
-        x = 0.88 + (i % 3) * (cw + 0.14); y = 3.22 + (i // 3) * (ch + 0.14)
-        glass(sl, x, y, cw, ch, r=0.22, alpha=9)
-        icon(sl, ic, x + 0.22, y + 0.26, 0.4)
-        text(sl, x + 0.8, y + 0.24, cw - 0.95, 0.65, t, size=13, font=BD, color=IVORY, shadow=False, line=1.1)
-        text(sl, x + 0.8, y + 0.9, cw - 0.95, 0.3, 'by ' + who, size=10.5, font=MD, color=MUTE, shadow=False)
-    ck(sl, 0.88, 6.32, GREEN); text(sl, 1.24, 6.29, 3.5, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13.5, font=SB)
-    ck(sl, 4.55, 6.32, GREEN); text(sl, 4.91, 6.29, 3.5, 0.3, 'Website live in about one week', size=13.5, font=SB)
+        x = 0.88 + (i % 3) * (cw + gap); y = 3.1 + (i // 3) * (ch + gap)
+        glass(sl, x, y, cw, ch, r=0.2, alpha=9)
+        picture(sl, os.path.join(SC, 'services', f"{p['key']}-{i}.jpg"), x + 0.07, y + 0.07, cw - 0.14, 0.92, radius=0.14)
+        text(sl, x + 0.16, y + 1.06, cw - 0.3, 0.42, t, size=11.5, font=BD, color=IVORY, shadow=False, line=1.05)
+        text(sl, x + 0.16, y + 1.45, cw - 0.3, 0.22, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
+    ck(sl, 0.88, 6.9, GREEN); text(sl, 1.24, 6.87, 3.5, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13, font=SB)
+    ck(sl, 4.55, 6.9, GREEN); text(sl, 4.91, 6.87, 3.5, 0.3, 'Website live in about one week', size=13, font=SB)
     notes(sl, 'Here is what ' + p['name'] + ' gets. One package, one team, one contact. Photos by our photographer Jean-Paul Kieffer, 30+ years of experience.')
     return sl
 
@@ -369,7 +369,7 @@ def s_crew(prs, p, n=7):
         text(sl, x + 0.25, y + chh - 0.62, cw - 0.4, 0.45, nm, size=24, font=XB, color=IVORY, track=-0.03)
         chip(sl, x, y + chh + 0.18, role, col)
         text(sl, x, y + chh + 0.62, cw, 1.0, ab, size=12.5, font=MD, color=MUTE, shadow=False, line=1.2)
-    notes(sl, 'Ekaterina designs the website. Denis creates the logo and brand. Dan sets up domain and hosting. Ashton brings people through Google and ads.')
+    notes(sl, 'Ekaterina designs the website. Denis creates the logo and brand. Denis, our software engineer, sets up domain and hosting. Julia brings people through Google and ads.')
     return sl
 
 def s_mission(prs, p, n, m, name, bg, body):
@@ -449,7 +449,7 @@ def laptop_google(sl, p, x, y, w):
 
 def s_m2(prs, p, n=9):
     sl = s_mission(prs, p, n, 2, 'Get found\non Google.', p['key'] + '-google',
-                   'Ashton sets up SEO, Google Business Profile and Google Ads. People search, and find you first.')
+                   'Julia sets up SEO, Google Business Profile and Google Ads. People search, and find you first.')
     laptop_google(sl, p, 0.62, 4.12, 6.7)
     notes(sl, 'Someone searches "' + p['query'] + '" on Google. ' + p['name'] + ' is the first result.')
     return sl
@@ -474,7 +474,7 @@ def s_m3(prs, p, n=10):
 
 def s_m4(prs, p, n=11):
     sl = s_mission(prs, p, n, 4, 'Own the\ncity.', p['key'] + '-brand',
-                   'Denis gives the brand one look everywhere. Dan connects a short, clear domain.')
+                   'Denis gives the brand one look everywhere. Our engineer Denis connects a short, clear domain.')
     rect(sl, 0.88, 4.5, 6.0, 0.8, IVORY, 10, line=IVORY, line_alpha=50, lw=1, r=0.4)
     icon(sl, '🌐', 1.15, 4.69, 0.42)
     text(sl, 1.75, 4.5, 5.0, 0.8, p['domain'], size=24, font=XB, color=IVORY, anchor=MIDDLE, track=-0.02)
