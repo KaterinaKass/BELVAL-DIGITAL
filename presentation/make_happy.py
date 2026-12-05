@@ -1,5 +1,5 @@
 """Slide 12 (psychotherapist): the same woman with her laptop, unchanged, in front of the real Technoport photo,
-with floating app icons in the logo's gradient colours.
+with floating app icons in the sage greens of her new website, placed in mirrored pairs.
 Mask from macOS Vision (tools/personmask). Run from presentation/ after make_backgrounds.py:
     .venv/bin/python make_happy.py
 """
@@ -25,18 +25,18 @@ glow = glow.filter(ImageFilter.GaussianBlur(160 * S))
 bg = Image.composite(Image.blend(bg, Image.new('RGB', bg.size, (255, 196, 120)), 0.55), bg, glow)
 
 # --- her: tone the bright rim on the hair down, so it reads as backlight, not as a cut-out
-edge = ImageChops.subtract(m.filter(ImageFilter.MaxFilter(5)), m.filter(ImageFilter.MinFilter(31)))
+edge = ImageChops.subtract(m.filter(ImageFilter.MaxFilter(5)), m.filter(ImageFilter.MinFilter(41)))
 edge = edge.filter(ImageFilter.GaussianBlur(8 * S))
-soft = ImageEnhance.Brightness(ImageEnhance.Color(fg).enhance(0.8)).enhance(0.86)
+soft = ImageEnhance.Brightness(ImageEnhance.Color(fg).enhance(0.75)).enhance(0.8)
 fg = Image.composite(soft, fg, edge)
-mm = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.5 * S))
+mm = m.point(lambda v: max(0, min(255, (v - 60) * 255 // 150))).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.5 * S))   # drop the faint halo pixels
 wrap = ImageChops.multiply(ImageChops.invert(mm.filter(ImageFilter.GaussianBlur(12 * S))), mm)
 fg = Image.composite(Image.blend(fg, bg.filter(ImageFilter.GaussianBlur(14 * S)), 0.5), fg,
                      wrap.point(lambda v: min(255, v * 2)))
 out = bg.copy(); out.paste(fg, (0, 0), mm)
 
 # --- icons: rounded tiles in the logo gradients, white flat glyphs
-GRADS = [('7a35ff', 'ff3fa4'), ('ff2a6d', 'ffab4a'), ('2a8cff', '7a35ff'), ('ff3fa4', 'ffab4a'), ('7a35ff', '2a8cff')]
+GRADS = [('a9bb95', '6d8460'), ('9cb08a', '5f7553'), ('b5c4a3', '7b9169')]   # sage greens of her website
 
 def hexc(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
@@ -93,9 +93,10 @@ def place(img, kind, cx, cy, n, grad, angle):
     img.alpha_composite(sh, (x - p, y - p + 7 * S)); img.alpha_composite(t, (x, y))
 
 img = out.convert('RGBA')
-for kind, cx, cy, n, gi, ang in [('heart', 885, 170, 86, 0, 8), ('calendar', 1345, 250, 92, 1, -7),
-                                 ('star', 1440, 470, 70, 3, 10), ('chat', 815, 385, 66, 2, -9),
-                                 ('check', 1250, 70, 58, 4, 6), ('pin', 1470, 120, 60, 0, -5)]:
-    place(img, kind, cx, cy, n, GRADS[gi], ang)
+HX = 1075                                                # her face's centre line; icons mirror around it
+for kind, dx, cy, n, gi, ang in [('heart', -210, 175, 76, 0, 7), ('calendar', 210, 175, 76, 0, -7),
+                                 ('chat', -285, 345, 76, 1, -6), ('star', 285, 345, 76, 1, 6),
+                                 ('check', -125, 40, 60, 2, 5), ('pin', 125, 40, 60, 2, -5)]:
+    place(img, kind, HX + dx, cy, n, GRADS[gi], ang)
 img.convert('RGB').save(os.path.join(HERE, 'scenes', 'therapist-happy.jpg'), quality=90)
 print('therapist-happy done')

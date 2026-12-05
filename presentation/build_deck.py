@@ -533,14 +533,15 @@ def s_complete(prs, p, n=12):
     brand(sl)
     line_mark(sl, 0.62, 1.32, 3.6)
     kick(sl, 0.88, 1.25, n, 'Mission complete', GOLD)
-    h(sl, 0.85, 1.65, 7, 'Mission\ncomplete.', size=70, color=GOLD)
+    h(sl, 0.85, 1.65, 7, 'Mission\ncomplete', size=70, color=GOLD)
     lead(sl, 0.88, 3.85, 6, p['name'] + ' is online. And happy.', 19, IVORY)
-    x, y = 0.88, 4.5
-    for r in p['rewards']:
-        w = 0.4 + (len(r) + 2) * 12 * 0.0122
-        if x + w > 6.0: x, y = 0.88, y + 0.45
-        chip(sl, x, y, '+ ' + r, IVORY, 12)
-        x += w + 0.12
+    # rewards: a 2-column grid of equal pills, text left-aligned and vertically centred, no plus signs
+    pw, ph, gx, gy = 2.55, 0.46, 0.14, 0.14
+    for i, r in enumerate(p['rewards']):
+        x = 0.88 + (i % 2) * (pw + gx); y = 4.5 + (i // 2) * (ph + gy)
+        rect(sl, x, y, pw, ph, IVORY, 8, line=IVORY, line_alpha=60, lw=1, r=ph / 2)
+        text(sl, x + 0.24, y, pw - 0.3, ph, r.upper(), size=11.5, font=SB, color=IVORY, anchor=MIDDLE,
+             track=0.1, shadow=False)
     ry = max(5.75, y + 0.65)          # below the last row of reward chips
     text(sl, 0.88, ry, 3, 0.3, 'REPUTATION', size=10, font=SB, color=MUTE, track=0.16)
     text(sl, 0.88, ry + 0.25, 4, 0.8, '+100', size=48, font=XB, color=GOLD, track=-0.035)
