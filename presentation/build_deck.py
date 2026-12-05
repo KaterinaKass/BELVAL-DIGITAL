@@ -509,8 +509,9 @@ def s_complete(prs, p, n=12):
         if x + w > 6.0: x, y = 0.88, y + 0.45
         chip(sl, x, y, '+ ' + r, IVORY, 12)
         x += w + 0.12
-    text(sl, 0.88, 5.75, 3, 0.3, 'REPUTATION', size=10, font=SB, color=MUTE, track=0.16)
-    text(sl, 0.88, 6.0, 4, 0.8, '+100', size=48, font=XB, color=GOLD, track=-0.035)
+    ry = max(5.75, y + 0.65)          # below the last row of reward chips
+    text(sl, 0.88, ry, 3, 0.3, 'REPUTATION', size=10, font=SB, color=MUTE, track=0.16)
+    text(sl, 0.88, ry + 0.25, 4, 0.8, '+100', size=48, font=XB, color=GOLD, track=-0.035)
     notes(sl, 'Ready-made package, one team, one week for the website. ' + p['name'] + ' now gets clients online.')
     return sl
 
@@ -533,7 +534,7 @@ def s_why(prs, p, n=13):
     return sl
 
 def s_end(prs, p, n=14):
-    sl = Slide(prs); scene(sl, 'technoport')
+    sl = Slide(prs); scene(sl, 'lamps')
     rect(sl, 0, 0, W, H, NUIT2, 50)
     rect(sl, W / 2 - 0.68, 0.62, 1.36, 1.36, NUIT, 82, line=IVORY, line_alpha=22, lw=0.9, r=0.34)   # dark tile so the B reads
     image(sl, LOGO, W / 2 - 0.45, 0.85, 0.9, 0.9)
