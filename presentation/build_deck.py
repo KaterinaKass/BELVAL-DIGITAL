@@ -36,7 +36,7 @@ BODY = MD
 # ---------------------------------------------------------------- content
 CREW = [
     ('ekaterina', 'Ekaterina', 'Product designer', 'Designs your website: clear pages, booking, every screen size.', GREEN),
-    ('denis', 'Denis', 'Visual designer', 'Draws your logo and brand identity, with a brand book.', VIOLET),
+    ('jeanpaul', 'Jean-Paul', 'Photographer', 'Portraits, places and products. 30+ years, his own studio in Luxembourg.', VIOLET),
     ('dan', 'Denis', 'Software engineer', 'Registers your domain, sets up hosting and keeps the site fast.', BLUE),
     ('ashton', 'Julia', 'SEO and ads', 'Puts you on page one of Google and runs your Google and Meta ads.', PINK),
 ]
@@ -55,7 +55,7 @@ PERSONAS = {
     package='Business Presence', package_note='+ SEO and Google Ads',
     loadout=[('🖥', 'Website redesign', 'Ekaterina'), ('🎨', 'Logo, identity, brand book', 'Denis'),
              ('🌐', 'Domain and hosting', 'Denis'), ('🔎', 'SEO and Google Ads', 'Julia'),
-             ('📱', 'Instagram page', 'Julia'), ('📸', 'Portrait and practice photos', 'Jean-Paul Kieffer')],
+             ('📱', 'Instagram page', 'Julia'), ('📸', 'Portrait and practice photos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. A calm, clear site takes shape: services, prices, online booking.',
     m1_list=['Sage-green brand colours', 'A page for every service', 'Online booking'],
     query='psychotherapist esch-sur-alzette', result_title='Sophie Weber – Psychotherapy in Esch-sur-Alzette',
@@ -77,7 +77,7 @@ PERSONAS = {
     package='Digital Growth', package_note='+ food photoshoot',
     loadout=[('🖥', 'Website with menu and map', 'Ekaterina'), ('🎨', 'Logo, cups and sign design', 'Denis'),
              ('🌐', 'Domain and hosting', 'Denis'), ('📍', 'Google Maps and local SEO', 'Julia'),
-             ('📣', 'Instagram and Meta ads', 'Julia'), ('📸', 'Food photos and short videos', 'Jean-Paul Kieffer')],
+             ('📣', 'Instagram and Meta ads', 'Julia'), ('📸', 'Food photos and short videos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. A warm site takes shape: menu, opening hours, map, photos.',
     m1_list=['Menu that is easy to update', 'Map and opening hours', 'Works great on phones'],
     query='coffee belval', result_title='Furnace Coffee – Specialty coffee in Belval',
@@ -121,7 +121,7 @@ PERSONAS = {
     package='Digital Growth', package_note='+ studio photoshoot',
     loadout=[('🖥', 'Website with online booking', 'Ekaterina'), ('🎨', 'Brand refresh, social templates', 'Denis'),
              ('🗓', 'Booking system, domain, hosting', 'Denis'), ('📣', 'Instagram, Meta and TikTok ads', 'Julia'),
-             ('📍', 'Google Maps and local SEO', 'Julia'), ('📸', 'Team photos and short videos', 'Jean-Paul Kieffer')],
+             ('📍', 'Google Maps and local SEO', 'Julia'), ('📸', 'Team photos and short videos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. An elegant site takes shape: services, prices, booking in two taps.',
     m1_list=['Online booking with reminders', 'Services and prices', 'Instagram gallery'],
     query='hair salon esch-sur-alzette', result_title='Glow Studio – Hair and beauty in Esch-sur-Alzette',
@@ -344,7 +344,7 @@ def s_loadout(prs, p, n=5):
         text(sl, x + 0.16, y + 1.45, cw - 0.3, 0.22, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
     ck(sl, 0.88, 6.9, GREEN); text(sl, 1.24, 6.87, 3.5, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13, font=SB)
     ck(sl, 4.55, 6.9, GREEN); text(sl, 4.91, 6.87, 3.5, 0.3, 'Website live in about one week', size=13, font=SB)
-    notes(sl, 'Here is what ' + p['name'] + ' gets. One package, one team, one contact. Photos by our photographer Jean-Paul Kieffer, 30+ years of experience.')
+    notes(sl, 'Here is what ' + p['name'] + ' gets. One package, one team, one contact. Photos by our photographer Jean-Paul, 30+ years of experience.')
     return sl
 
 def s_office(prs, p, n=6):
@@ -369,7 +369,7 @@ def s_crew(prs, p, n=7):
         text(sl, x + 0.25, y + chh - 0.62, cw - 0.4, 0.45, nm, size=24, font=XB, color=IVORY, track=-0.03)
         chip(sl, x, y + chh + 0.18, role, col)
         text(sl, x, y + chh + 0.62, cw, 1.0, ab, size=12.5, font=MD, color=MUTE, shadow=False, line=1.2)
-    notes(sl, 'Ekaterina designs the website. Denis creates the logo and brand. Denis, our software engineer, sets up domain and hosting. Julia brings people through Google and ads.')
+    notes(sl, 'Ekaterina designs the website. Jean-Paul shoots the photos. Denis, our software engineer, sets up domain and hosting. Julia brings people through Google and ads.')
     return sl
 
 def s_mission(prs, p, n, m, name, bg, body):
