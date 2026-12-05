@@ -237,11 +237,33 @@ def dark(sl, x, y, w, hh, r=0.28):
     """Website .cat card: night-blue."""
     rect(sl, x, y, w, hh, NUIT2, 88, line=IVORY, line_alpha=14, lw=0.75, r=r)
 
+_marks = {}
+
+def mark_png(color, mark):
+    """Filled circle with a white check or cross, drawn 8x and scaled down so the edges stay clean."""
+    key = (color, mark)
+    if key not in _marks:
+        n, k = 96, 8; N = n * k
+        im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.ellipse([0, 0, N - 1, N - 1], fill='#' + color)
+        w = int(N * 0.105)
+        if mark == '✓':
+            pts = [(N * .29, N * .52), (N * .44, N * .66), (N * .72, N * .36)]
+        else:
+            pts = None
+            for a, b in [((.34, .34), (.66, .66)), ((.66, .34), (.34, .66))]:
+                d.line([(N * a[0], N * a[1]), (N * b[0], N * b[1])], fill='white', width=w)
+                for px_, py_ in (a, b): d.ellipse([N * px_ - w / 2, N * py_ - w / 2, N * px_ + w / 2, N * py_ + w / 2], fill='white')
+        if pts:
+            d.line(pts, fill='white', width=w, joint='curve')
+            for px_, py_ in (pts[0], pts[-1]): d.ellipse([px_ - w / 2, py_ - w / 2, px_ + w / 2, py_ + w / 2], fill='white')
+        path = os.path.join(OUT, f'.mark-{color}-{"ok" if mark == "✓" else "no"}.png')
+        im.resize((n * 2, n * 2), Image.LANCZOS).save(path); _marks[key] = path
+    return _marks[key]
+
 def ck(sl, x, y, color=ACC, size=0.24, mark='✓'):
-    """Website CK icon: filled circle with a check."""
-    rect(sl, x, y, size, size, color, shape=OVAL)
-    text(sl, x, y + 0.01, size, size, mark, size=size * 45, font='Arial Unicode MS', color=WHITE, align=CENTER,
-         anchor=MIDDLE, shadow=False)
+    """Website CK icon: filled circle with a check (or a cross)."""
+    image(sl, mark_png(color, mark), x, y, size, size)
 
 def checks(sl, x, y, w, items, color=ACC, size=16, mark='✓', gap=0.42):
     for i, t in enumerate(items):
@@ -319,18 +341,24 @@ def s_profile(prs, p, n=4):
     brand(sl)
     line_mark(sl, 0.62, 1.32, 2.95)
     kick(sl, 0.88, 1.25, n, 'Character profile')
-    h(sl, 0.85, 1.65, 7.5, p['name'] + '.', size=54)
+    h(sl, 0.85, 1.65, 7.5, p['name'], size=54)
     text(sl, 0.88, 2.5, 7, 0.4, p['role'], size=17, font=SB, color=p['color'])
-    glass(sl, 0.88, 3.15, 6.55, 1.25, r=0.22)
-    y = 3.33
+    # character stats: one clean progress bar per stat, value in words on the right; facts in their own column
+    rect(sl, 0.88, 3.12, 6.55, 1.32, NUIT2, 70, line=IVORY, line_alpha=16, lw=0.75, r=0.22)
+    WORD = {0: 'None', 1: 'Low', 2: 'Low', 3: 'Okay', 4: 'High', 5: 'Max'}
+    y = 3.3
     for lab, v in p['stats']:
-        text(sl, 1.12, y - 0.02, 1.6, 0.3, lab.upper(), size=9, font=SB, color=MUTE, track=0.14)
-        bar(sl, 2.55, y + 0.02, 1.75, v, color=GREEN if v >= 4 else ORANGE if v >= 2 else PINK)
-        y += 0.33
+        col = GREEN if v >= 4 else ORANGE if v >= 2 else PINK
+        text(sl, 1.12, y, 1.3, 0.24, lab.upper(), size=9, font=SB, color=MUTE, track=0.14, shadow=False)
+        rect(sl, 2.42, y + 0.07, 1.55, 0.09, IVORY, 14, r=0.045)
+        if v: rect(sl, 2.42, y + 0.07, 1.55 * v / 5, 0.09, col, r=0.045)
+        text(sl, 4.05, y - 0.02, 0.6, 0.24, WORD[v], size=10.5, font=BD, color=col, shadow=False)
+        y += 0.36
+    rect(sl, 4.78, 3.3, 0.01, 0.98, IVORY, 18)
     for i, (lab, v) in enumerate(p['facts']):
-        yy = 3.3 + i * 0.52
-        text(sl, 4.6, yy, 2.7, 0.25, lab.upper(), size=9, font=SB, color=MUTE, track=0.14)
-        text(sl, 4.6, yy + 0.18, 2.75, 0.3, v, size=14, font=BD, color=IVORY)
+        yy = 3.28 + i * 0.52
+        text(sl, 5.0, yy, 2.4, 0.22, lab.upper(), size=9, font=SB, color=MUTE, track=0.14, shadow=False)
+        text(sl, 5.0, yy + 0.19, 2.4, 0.3, v, size=14, font=BD, color=IVORY, shadow=False)
     text(sl, 0.88, 4.62, 6.6, 0.3, 'PROBLEMS', size=10, font=SB, color=PINK, track=0.16)
     checks(sl, 0.88, 4.92, 6.6, p['problems'], PINK, 13.5, '✕', 0.4)
     text(sl, 0.88, 6.62, 6.8, 0.4, p['quote'], size=15, font=BD, color=GOLD)
