@@ -117,3 +117,19 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 .nfx.trk .num:after,.nfx .num.hot .nglare{opacity:1}
 .nfx.trk .num:not(.hot){transform:scale(.985)}
 .nfx .num.hot{box-shadow:0 26px 56px -16px #0b1230cc}
+.ck{--on:#fff!important;color:#3a7bff!important;overflow:visible}.ck circle{fill:url(#ckg)}.ck path{stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ck{animation:ckglow 2.8s ease-in-out infinite;filter:drop-shadow(0 0 4px #38c8ff99)}
+li:nth-child(2)>.ck{animation-delay:.35s}li:nth-child(3)>.ck{animation-delay:.7s}li:nth-child(4)>.ck{animation-delay:1.05s}li:nth-child(5)>.ck{animation-delay:1.4s}li:nth-child(6)>.ck{animation-delay:1.75s}li:nth-child(7)>.ck{animation-delay:2.1s}
+@keyframes ckglow{0%,100%{filter:drop-shadow(0 0 3px #38c8ff80)}50%{filter:drop-shadow(0 0 9px #4fd8ffee) drop-shadow(0 0 2px #fff)}}
+@media(prefers-reduced-motion:reduce){.ck{animation:none}}
+.cmp summary{list-style:none;display:flex;align-items:center;gap:14px}.cmp summary::-webkit-details-marker{display:none}
+.cmp summary:after{content:"";width:34px;height:34px;flex:none;border-radius:50%;border:1px solid #f4f0e866;background:#f4f0e814 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 8l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .45s var(--ease),background-color .3s}
+.cmp summary:hover:after{background-color:#f4f0e833}.cmp[open] summary:after{transform:rotate(180deg)}
+@media(min-width:1001px){#cam{left:auto;right:0;width:min(68%,calc(100% - max(clamp(20px,3vw,40px),(100% - 1360px)/2 + clamp(20px,3vw,40px)) - 512px))}}
+.fbig{--fs:clamp(2.3rem,1.4rem + 2.2vw,3.4rem)}.fmark{font-size:var(--fs)}
+.fbig p{margin:18px 0 0 calc(var(--fs)*1.75 + 20px);color:#f4f0e8b3;font-weight:600;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);letter-spacing:-.01em}
+.num{box-shadow:none!important;background:linear-gradient(165deg,#f4f0e824 0%,#f4f0e80a 48%,#0a133a40 100%);border-color:#f4f0e82e}
+.nfx .num.hot{box-shadow:none!important;background:linear-gradient(165deg,#f4f0e833 0%,#f4f0e810 48%,#0a133a55 100%)}
+.pvi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:scale 1.2s var(--ease)}.pj:hover .pvi{scale:1.03}
+@media(max-width:860px){.pv{height:auto!important;aspect-ratio:1/1}}
+.js .rv{opacity:1;translate:none;transition:translate .5s var(--ease),box-shadow .5s}.js .rv:not(.in) .ln{transform:none}.ln{transition:none}.steps li:before{transform:none;transition:none}.js .wd span{animation:none}.l2{animation:flow 14s linear infinite}
