@@ -526,7 +526,7 @@ def s_why(prs, p, n=13):
              ('Ready', 'Four ready packages. Clear price and date before we start.', ORANGE)]
     for i, (t, d, c) in enumerate(items):
         x = 0.88 + (i % 2) * 3.3; y = 2.85 + (i // 2) * 2.0
-        glass(sl, x, y, 3.15, 1.85)
+        rect(sl, x, y, 3.15, 1.85, NUIT2, 72, line=IVORY, line_alpha=20, lw=0.9, r=0.28)   # solid frosted card
         rect(sl, x + 0.3, y + 0.32, 0.12, 0.12, c, shape=OVAL)
         text(sl, x + 0.3, y + 0.5, 2.7, 0.6, t, size=32, font=XB, color=IVORY, track=-0.035)
         text(sl, x + 0.3, y + 1.12, 2.6, 0.7, d, size=12.5, font=MD, color=MUTE, line=1.2)
@@ -535,9 +535,8 @@ def s_why(prs, p, n=13):
 
 def s_end(prs, p, n=14):
     sl = Slide(prs); scene(sl, 'lamps')
-    rect(sl, 0, 0, W, H, NUIT2, 50)
-    rect(sl, W / 2 - 0.68, 0.62, 1.36, 1.36, NUIT, 82, line=IVORY, line_alpha=22, lw=0.9, r=0.34)   # dark tile so the B reads
-    image(sl, LOGO, W / 2 - 0.45, 0.85, 0.9, 0.9)
+    rect(sl, 0, 0, W, H, NUIT2, 58)
+    image(sl, LOGO, W / 2 - 0.5, 0.85, 1.0, 1.0)
     kick(sl, 0, 2.15, n, 'Start', align=CENTER, w=W)
     h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER, track=-0.012)   # looser: 'rt' touched
     bw = 3.6; gap = 0.15; ow = 3.2

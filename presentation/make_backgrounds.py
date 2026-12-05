@@ -41,5 +41,5 @@ save(soften(extend_bottom(src('title-ref.jpg')), 3.2, 1.25, 1.05), 'title')
 save(soften(cover(src('technoport.jpg')), 3.0, 1.35, 1.05), 'technoport')
 save(soften(cover(src('powerups.jpg')), 2.8, 1.2, 1.05), 'strengths')
 print('backgrounds done')
-# last slide: University square under the canopy, with the three-legged Belval lamps (user photo)
-save(soften(cover(src('belval-lamps.jpg')), 1.4, 1.1, 1.05), 'lamps')
+# last slide: a three-legged Belval lamp against the Maison du Savoir (user photo), blurred for the centred text
+save(soften(cover(src('belval-lamp-sky.jpg')), 6, 1.15, 1.0, 0.8), 'lamps')

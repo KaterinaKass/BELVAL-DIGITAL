@@ -179,9 +179,9 @@ def _shadow_xml(r):
     rPr = r._r.get_or_add_rPr()
     eff = etree.Element(qn('a:effectLst'))
     sh = etree.SubElement(eff, qn('a:outerShdw'))
-    sh.set('blurRad', '50800'); sh.set('dist', '25400'); sh.set('dir', '2700000'); sh.set('algn', 'tl')
+    sh.set('blurRad', '228600'); sh.set('dist', '0'); sh.set('dir', '0'); sh.set('algn', 'ctr')   # soft halo, no drop
     c = etree.SubElement(sh, qn('a:srgbClr')); c.set('val', '000000')
-    etree.SubElement(c, qn('a:alpha')).set('val', '85000')
+    etree.SubElement(c, qn('a:alpha')).set('val', '30000')
     fill = rPr.find(qn('a:solidFill'))
     if fill is not None: fill.addnext(eff)
     else: rPr.insert(0, eff)
@@ -253,10 +253,10 @@ def _draw_text(s, x, y, w, h, paras, size, color, font, bold, align, anchor, sha
                 d.text((tx, base), t[0], font=f, fill=rgba(t[4]), anchor='ls'); tx += _measure(t)
         ty += lh + (sp if end else 0)
     if shadow:
-        a = lay.getchannel('A').point(lambda v: v * 0.85)
+        # a wide, faint halo for legibility on photos, not a visible drop shadow
+        a = lay.getchannel('A').filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(16)).point(lambda v: v * 0.4)
         sh = Image.new('RGBA', lay.size, (0, 0, 0, 0)); sh.putalpha(a)
-        sh = sh.filter(ImageFilter.GaussianBlur(3))
-        base = Image.new('RGBA', lay.size, (0, 0, 0, 0)); base.alpha_composite(sh, (3, 3)); base.alpha_composite(lay)
+        base = Image.new('RGBA', lay.size, (0, 0, 0, 0)); base.alpha_composite(sh); base.alpha_composite(lay)
         lay = base
     s.im.alpha_composite(lay, (px(x) - pad, px(y) - pad)) if px(x) >= pad and px(y) >= pad else _paste_clip(s, lay, px(x) - pad, px(y) - pad)
 
