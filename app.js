@@ -77,6 +77,10 @@ if(!calm&&!(navigator.connection&&navigator.connection.saveData))q('.ph video').
 // drag the video row
 const rl=document.querySelector('.reels');if(fine){let x0=null,l0,mv=0;rl.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;x0=e.clientX;l0=rl.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;rl.classList.add('drag');rl.scrollLeft=l0-mv});addEventListener('pointerup',()=>{x0=null;rl.classList.remove('drag')})}
 if(!fine||calm)return;
+// packages number tiles: tilt + glare under the pointer, shared edge spotlight across the grid
+{const g=document.querySelector('.nums'),cs=q('.num',g);g.classList.add('nfx');cs.forEach(c=>c.append(Object.assign(document.createElement('i'),{className:'nglare'})));
+g.addEventListener('pointermove',e=>{cs.forEach(c=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,on=x>=0&&y>=0&&x<=r.width&&y<=r.height;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');c.style.setProperty('--rx',on?((y/r.height-.5)*-8).toFixed(2)+'deg':'0deg');c.style.setProperty('--ry',on?((x/r.width-.5)*10).toFixed(2)+'deg':'0deg');c.classList.toggle('hot',on)});g.classList.add('trk')});
+g.addEventListener('pointerleave',()=>{g.classList.remove('trk');cs.forEach(c=>{c.classList.remove('hot');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})}
 const gc=$('gcard');$('hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gc.style.transform=`perspective(1000px) rotateY(${x*16-5}deg) rotateX(${-y*12}deg)`;silk.m=[x,y]});
 q('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.28}px`});b.addEventListener('pointerleave',()=>b.style.translate='0px')});
 })();
