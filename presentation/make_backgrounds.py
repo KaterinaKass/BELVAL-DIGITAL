@@ -1,4 +1,4 @@
-"""Turns the Belval photos in scenes/src/ into soft, colourful slide backgrounds in scenes/.
+"""Turns the photos in scenes/src/ into the soft, colourful backgrounds of slide 1 (title) and slide 14 (Technoport).
 Run from presentation/:  .venv/bin/python make_backgrounds.py
 """
 import os
@@ -38,8 +38,5 @@ def save(im, name): im.convert('RGB').save(os.path.join(OUT, name + '.jpg'), qua
 def src(name): return Image.open(os.path.join(SRC, name)).convert('RGB')
 
 save(soften(extend_bottom(src('title-ref.jpg')), 3.2, 1.25, 1.05), 'title')
-save(soften(cover(src('problems-night.jpg')), 3.0, 1.3, 1.05), 'problems')
 save(soften(cover(src('technoport.jpg')), 3.0, 1.35, 1.05), 'technoport')
-save(soften(cover(src('strengths.jpg')), 2.6, 1.2), 'strengths')
-save(soften(cover(src('office.jpg')), 1.2, 1.15), 'office')
 print('backgrounds done')
