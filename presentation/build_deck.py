@@ -1,12 +1,14 @@
 """Builds the BELVAL DIGITAL game-style pitch decks, one per client type, as PPTX and PDF.
 
-Run:   python build_deck.py                    -> all four decks in presentation/out/
+Run (from presentation/):
+       python build_deck.py                    -> all four decks in out/
        python build_deck.py cafe salon         -> only these
-       python build_deck.py --preview DIR      -> also writes one PNG per slide to DIR
+       python build_deck.py --preview DIR      -> also writes one JPG per slide to DIR
 
-Needs python-pptx, Pillow and macOS system fonts (Impact, Avenir Next, DIN Condensed).
+Needs python-pptx, Pillow and fontTools (python3 -m venv .venv && .venv/bin/pip install python-pptx pillow fonttools brotli).
+Type: Manrope from the website, static files in fonts/. Install them to see the PPTX as designed.
 The PDF is drawn by the script itself (deck_kit.py), with no PowerPoint or Keynote.
-Scenes live in presentation/scenes/ (generated with Figma AI). Edit the texts below.
+Scenes live in scenes/ (generated with Figma AI). Edit the texts below.
 """
 import os, sys
 from PIL import Image, ImageDraw
@@ -20,12 +22,16 @@ SC = os.path.join(HERE, 'scenes')
 OUT = os.path.join(HERE, 'out')
 os.makedirs(OUT, exist_ok=True)
 
-HEAD = 'Impact'            # game-poster headlines
-BODY = 'Avenir Next'       # close to Manrope on the website
-HUD = 'DIN Condensed'      # HUD numbers and labels
+# Website type and colours (styles.css)
+XB = 'Manrope ExtraBold'   # h1, h2: weight 800, letter-spacing -.035em
+BD = 'Manrope'             # bold 700
+SB = 'Manrope SemiBold'    # buttons, kicks: 600
+MD = 'Manrope Medium'      # body
+IVORY, BLEU, NUIT, NUIT2, ACC, MUTE = 'F4F0E8', '243B8A', '05070D', '0B1230', 'E0563A', 'DFE3F2'
 WHITE, BLACK = 'FFFFFF', '000000'
-GREEN, VIOLET, PINK, ORANGE, BLUE, GOLD = '3DF58A', '8B5CFF', 'FF3FA4', 'FFAB4A', '2A8CFF', 'FFD34D'
-INK = '0B0A12'
+GREEN, VIOLET, PINK, ORANGE, BLUE, GOLD = '3DDC97', '7A35FF', 'FF3FA4', 'FFAB4A', '2A8CFF', 'FFD34D'
+INK = NUIT
+BODY = MD
 
 # ---------------------------------------------------------------- content
 CREW = [
@@ -163,272 +169,323 @@ def make_logo(path, size=768):
 
 LOGO = os.path.join(OUT, '.logo.png')
 
-# ---------------------------------------------------------------- helpers
+# ---------------------------------------------------------------- helpers (website blocks)
 def scene(sl, name): return picture(sl, os.path.join(SC, name + '.jpg'), 0, 0, W, H)
 
 def shade_left(sl, strength=88, reach=62):
-    gradient(sl, 0, 0, W, H, [(0, INK, strength), (reach * 0.55, INK, strength * 0.75), (reach, INK, 0), (100, INK, 0)])
+    gradient(sl, 0, 0, W, H, [(0, NUIT, strength), (reach * 0.55, NUIT, strength * 0.75), (reach, NUIT, 0), (100, NUIT, 0)])
 
 def shade_bottom(sl, strength=85):
-    gradient(sl, 0, H * 0.45, W, H * 0.55, [(0, INK, 0), (100, INK, strength)], angle=90)
+    gradient(sl, 0, H * 0.4, W, H * 0.6, [(0, NUIT, 0), (100, NUIT, strength)], angle=90)
 
-def tag(sl, x, y, label, color=GREEN, fg=INK, size=13):
-    w = 0.3 + len(label) * size * 0.0095
-    rect(sl, x, y, w, 0.34, color)
-    text(sl, x, y + 0.03, w, 0.34, label, size=size, font=HUD, bold=True, color=fg, align=CENTER,
-         anchor=MIDDLE, shadow=False)
+def h(sl, x, y, w, t, size=54, color=IVORY, align=LEFT):
+    """Website h2: Manrope 800, tight letter spacing, line height ~1.06."""
+    lines = t.split('\n')
+    return text(sl, x, y, w, size / 72 * 1.08 * len(lines), lines, size=size, font=XB, color=color, line=0.88,
+                track=-0.035, align=align)
+
+def kick(sl, x, y, num, label, color=IVORY, align=LEFT, w=8):
+    """Website .kick: '01  BELVAL DIGITAL / LABEL', caps, letter-spacing .16em."""
+    text(sl, x, y, w, 0.3, [[(f'{num:02d}', {'font': BD}), ('   BELVAL DIGITAL ', {}), ('/', {'color': '8A8F9C'}),
+                             ('  ' + label.upper(), {})]], size=11, font=SB, color=color, track=0.16, align=align)
+
+def line_mark(sl, x, y1, y2):
+    """Website .ln: thin accent line with a dot on top, left of a heading block."""
+    rect(sl, x, y1, 0.014, y2 - y1, ACC)
+    rect(sl, x - 0.033, y1 - 0.02, 0.08, 0.08, ACC, shape=OVAL)
+
+def lead(sl, x, y, w, t, size=17, color=MUTE):
+    return text(sl, x, y, w, 1.2, t, size=size, font=MD, color=color, line=1.25)
+
+def btn(sl, x, y, label, kind='iv', w=None, size=14):
+    """Website .btn: pill, 600 weight. iv = ivory on blue text, out = glass outline."""
+    w = w or 0.75 + len(label) * size * 0.0098
+    if kind == 'iv': rect(sl, x, y, w, 0.56, IVORY, r=0.28)
+    else: rect(sl, x, y, w, 0.56, IVORY, 7, line=IVORY, line_alpha=40, lw=1, r=0.28)
+    text(sl, x, y + 0.02, w, 0.56, label + '  →', size=size, font=SB, color=BLEU if kind == 'iv' else IVORY,
+         align=CENTER, anchor=MIDDLE, shadow=False)
     return w
 
+def chip(sl, x, y, label, color=IVORY, size=11, fill=None):
+    """Website .chips li: outlined pill."""
+    w = 0.4 + len(label) * size * 0.0122
+    if fill: rect(sl, x, y, w, 0.32, fill, r=0.16)
+    else: rect(sl, x, y, w, 0.32, color, 6, line=color, line_alpha=75, lw=0.9, r=0.16)
+    text(sl, x, y + 0.015, w, 0.32, label.upper(), size=size, font=SB, color=NUIT if fill else color, align=CENTER,
+         anchor=MIDDLE, shadow=False, track=0.12)
+    return w
+
+def glass(sl, x, y, w, hh, r=0.28, alpha=12):
+    """Website .num card: ivory glass, thin ivory border, 28px radius."""
+    rect(sl, x, y, w, hh, IVORY, alpha, line=IVORY, line_alpha=24, lw=0.9, r=r)
+
+def dark(sl, x, y, w, hh, r=0.28):
+    """Website .cat card: night-blue."""
+    rect(sl, x, y, w, hh, NUIT2, 88, line=IVORY, line_alpha=14, lw=0.75, r=r)
+
+def ck(sl, x, y, color=ACC, size=0.24, mark='✓'):
+    """Website CK icon: filled circle with a check."""
+    rect(sl, x, y, size, size, color, shape=OVAL)
+    text(sl, x, y + 0.01, size, size, mark, size=size * 45, font='Arial Unicode MS', color=WHITE, align=CENTER,
+         anchor=MIDDLE, shadow=False)
+
+def checks(sl, x, y, w, items, color=ACC, size=16, mark='✓', gap=0.42):
+    for i, t in enumerate(items):
+        ck(sl, x, y + i * gap + 0.03, color, mark=mark)
+        text(sl, x + 0.38, y + i * gap, w - 0.38, gap, t, size=size, font=SB, color=IVORY)
+
 def brand(sl):
-    image(sl, LOGO, 0.45, 0.36, 0.42, 0.42)
-    text(sl, 0.95, 0.38, 3, 0.4, 'BELVAL DIGITAL', size=15, font=BODY, bold=True, anchor=MIDDLE)
+    image(sl, LOGO, 0.5, 0.38, 0.38, 0.38)
+    text(sl, 0.98, 0.4, 3, 0.36, 'BELVAL DIGITAL', size=13, font=BD, color=IVORY, anchor=MIDDLE, track=0.04)
 
 def stars(sl, n, total=5, label='VISIBILITY'):
-    x = W - 0.45 - 3.3
-    text(sl, x, 0.34, 3.3, 0.3, label, size=12, font=HUD, bold=True, color='DDDDDD', align=RIGHT)
-    text(sl, x, 0.56, 3.3, 0.5, [[('★' * n, {'color': GOLD}), ('★' * (total - n), {'color': '555555'})]],
-         size=26, font='Arial Unicode MS', align=RIGHT)
+    x = W - 0.5 - 3.3
+    text(sl, x, 0.34, 3.3, 0.3, label, size=10, font=SB, color=MUTE, align=RIGHT, track=0.16)
+    text(sl, x, 0.56, 3.3, 0.5, [[('★' * n, {'color': GOLD}), ('★' * (total - n), {'color': '6A6E7A'})]],
+         size=24, font='Arial Unicode MS', align=RIGHT)
 
 def counter(sl, i, n):
-    text(sl, W - 1.6, H - 0.55, 1.15, 0.3, f'{i:02d} / {n:02d}', size=12, font=HUD, bold=True, color='BBBBBB',
-         align=RIGHT)
+    text(sl, W - 1.7, H - 0.55, 1.2, 0.3, f'{i:02d} / {n:02d}', size=10, font=SB, color='BBBBBB', align=RIGHT, track=0.16)
 
-def title(sl, x, y, w, t, size=60, color=WHITE, align=LEFT):
-    h = size / 72 * 1.12 * (t.count('\n') + 1)
-    return text(sl, x, y, w, h, t.split('\n'), size=size, font=HEAD, color=color, line=0.92, align=align)
-
-def bar(sl, x, y, w, value, total=5, color=GREEN, seg_h=0.2):
+def bar(sl, x, y, w, value, total=5, color=ACC, seg_h=0.16):
     gap = 0.06; sw = (w - gap * (total - 1)) / total
     for i in range(total):
-        rect(sl, x + i * (sw + gap), y, sw, seg_h, color if i < value else 'FFFFFF', None if i < value else 18)
-
-def checks(sl, x, y, w, items, mark='✓', color=GREEN, size=16):
-    text(sl, x, y, w, 0.5 * len(items), [[(mark + '  ', {'color': color, 'bold': True}), (t, {})] for t in items],
-         size=size, spacing=6, bold=True)
+        rect(sl, x + i * (sw + gap), y, sw, seg_h, color if i < value else IVORY, None if i < value else 18, r=seg_h / 2)
 
 def notes(sl, t): sl.pp.notes_slide.notes_text_frame.text = t
 
 # ---------------------------------------------------------------- slides
 def s_title(prs, p):
     sl = Slide(prs); scene(sl, 'title')
-    gradient(sl, 0, 0, W, H, [(0, INK, 70), (45, INK, 25), (70, INK, 0), (100, INK, 0)])
-    gradient(sl, 0, H * 0.6, W, H * 0.4, [(0, INK, 0), (100, INK, 70)], angle=90)
-    image(sl, LOGO, 0.8, 0.75, 1.15, 1.15)
-    title(sl, 0.8, 2.05, 8, 'BELVAL\nDIGITAL', size=100)
-    text(sl, 0.85, 5.2, 7, 0.5, 'Your business online.', size=26, bold=True)
-    text(sl, 0.85, 5.72, 7, 0.4, 'A digital agency in Technoport, Belval. Luxembourg.', size=16, color='DDDDDD')
-    rect(sl, 0.85, 6.4, 3.1, 0.55, WHITE, 92, shape=ROUND, radius=0.5)
-    text(sl, 0.85, 6.43, 3.1, 0.55, '▶  PRESS START', size=18, font=HUD, bold=True, color=INK, align=CENTER,
-         anchor=MIDDLE, shadow=False)
+    gradient(sl, 0, 0, W, H, [(0, NUIT, 72), (40, NUIT, 40), (68, NUIT, 0), (100, NUIT, 0)])
+    gradient(sl, 0, H * 0.55, W, H * 0.45, [(0, NUIT, 0), (100, NUIT, 65)], angle=90)
+    image(sl, LOGO, 0.85, 0.75, 0.85, 0.85)
+    kick(sl, 0.88, 1.95, 1, 'Pitch deck 2027')
+    h(sl, 0.82, 2.3, 9, 'Belval\nDigital.', size=96)
+    lead(sl, 0.88, 5.35, 6.5, 'Your business online. A digital agency in Technoport, Belval, Luxembourg.', 19, IVORY)
+    x = 0.88 + btn(sl, 0.88, 6.3, 'Press start') + 0.15
+    btn(sl, x, 6.3, 'Four missions', 'out')
     notes(sl, 'Welcome to Belval. This is not a normal agency deck. It is a game, and your business is the main character.')
     return sl
 
-def s_problem(prs, p):
-    sl = Slide(prs); scene(sl, 'problems'); shade_left(sl, 92, 75); brand(sl)
-    tag(sl, 0.8, 1.2, 'CHAPTER 1', PINK, WHITE)
-    title(sl, 0.8, 1.7, 8, 'THE CITY HAS\nA PROBLEM', size=64)
-    cards = [('17%', 'of small businesses still have no website.', 'Clutch, 2025'),
-             ('80%', 'of people search online for local businesses every week.', 'SOCi, 2024'),
-             ('€€€', 'Big agencies are made for big budgets. Owners have no time to learn tech.', 'What we hear in Belval')]
-    for i, (n, t, src) in enumerate(cards):
-        y = 3.75 + i * 1.12; c = [PINK, ORANGE, VIOLET][i]
-        rect(sl, 0.8, y, 6.6, 0.98, INK, 55, line='FFFFFF', lw=0.75)
-        rect(sl, 0.8, y, 0.09, 0.98, c)
-        text(sl, 1.08, y, 1.55, 0.98, n, size=38, font=HEAD, color=c, anchor=MIDDLE)
-        text(sl, 2.65, y + 0.14, 4.6, 0.6, t, size=15, bold=True)
-        text(sl, 2.65, y + 0.68, 4.6, 0.25, src, size=10, color='AAAAAA', shadow=False)
+def s_problem(prs, p, n=2):
+    sl = Slide(prs); scene(sl, 'problems'); shade_left(sl, 93, 80); brand(sl)
+    line_mark(sl, 0.62, 1.32, 3.45)
+    kick(sl, 0.88, 1.25, n, 'The problem')
+    h(sl, 0.85, 1.7, 8, 'The city has\na problem.', size=58)
+    cards = [('17%', 'still without', 'of small businesses still have no website.', 'Clutch, 2025'),
+             ('80%', 'every week', 'of people search online for local businesses.', 'SOCi, 2024'),
+             ('€€€', 'big quotes', 'Agency prices are made for big companies.', 'What we hear in Belval')]
+    for i, (num, unit, t, src) in enumerate(cards):
+        x = 0.88 + i * 2.5; y = 3.95
+        glass(sl, x, y, 2.35, 2.75)
+        text(sl, x + 0.28, y + 0.3, 2.0, 0.9, num, size=46, font=XB, color=IVORY, track=-0.035)
+        text(sl, x + 0.28, y + 1.12, 2.0, 0.3, unit.upper(), size=9, font=SB, color=[PINK, ORANGE, BLUE][i], track=0.16)
+        text(sl, x + 0.28, y + 1.42, 1.85, 1.0, t, size=12.5, font=MD, color=IVORY, line=1.2)
+        text(sl, x + 0.28, y + 2.38, 2.0, 0.25, src.upper(), size=8, font=SB, color='9AA0AE', shadow=False, track=0.12)
     notes(sl, 'Old websites, no websites, no time and no tech skills. Agencies quote prices made for big companies. Small businesses get lost.')
     return sl
 
-def s_select(prs, p):
+def s_select(prs, p, n=3):
     sl = Slide(prs); picture(sl, os.path.join(SC, 'title.jpg'), 0, 0, W, H)
-    rect(sl, 0, 0, W, H, INK, 80); brand(sl)
-    title(sl, 0, 0.95, W, 'CHOOSE YOUR CHARACTER', size=48, align=CENTER)
-    cw, chh, gap = 2.7, 4.05, 0.32
+    rect(sl, 0, 0, W, H, NUIT, 78); brand(sl)
+    kick(sl, 0, 0.98, n, 'Your client', align=CENTER, w=W)
+    h(sl, 0, 1.35, W, 'Choose your character.', size=48, align=CENTER)
+    cw, chh, gap = 2.7, 4.0, 0.3
     x0 = (W - 4 * cw - 3 * gap) / 2
     for i, k in enumerate(ORDER):
-        q = PERSONAS[k]; x = x0 + i * (cw + gap); y = 2.05; sel = q is p
-        picture(sl, os.path.join(SC, q['key'] + '-portrait.jpg'), x, y, cw, chh)
-        if not sel: rect(sl, x, y, cw, chh, INK, 62)
-        gradient(sl, x, y + chh * 0.55, cw, chh * 0.45, [(0, INK, 0), (100, INK, 92)], angle=90)
-        rect(sl, x, y, cw, chh, None, line=GREEN if sel else '666666', lw=4 if sel else 1)
-        text(sl, x + 0.18, y + chh - 0.85, cw - 0.3, 0.4, q['select_label'].upper(), size=20, font=HEAD,
-             color=WHITE if sel else 'AAAAAA')
-        text(sl, x + 0.18, y + chh - 0.45, cw - 0.3, 0.3, q['name'], size=13, color='DDDDDD' if sel else '888888')
-        if sel:
-            tag(sl, x + 0.18, y + 0.18, 'PLAYER 1', GREEN, INK, 12)
-            text(sl, x, y + chh + 0.14, cw, 0.4, '▲ SELECTED', size=16, font=HUD, bold=True, color=GREEN, align=CENTER)
+        q = PERSONAS[k]; x = x0 + i * (cw + gap); y = 2.45; sel = q is p
+        picture(sl, os.path.join(SC, q['key'] + '-portrait.jpg'), x, y, cw, chh, radius=0.28)
+        if not sel: rect(sl, x, y, cw, chh, NUIT, 62, r=0.28)
+        gradient(sl, x, y + chh * 0.55, cw, chh * 0.45, [(0, NUIT2, 0), (100, NUIT2, 92)], angle=90)
+        rect(sl, x, y, cw, chh, None, line=IVORY if sel else IVORY, line_alpha=100 if sel else 20, lw=3 if sel else 0.75, r=0.28)
+        text(sl, x + 0.25, y + chh - 0.88, cw - 0.4, 0.4, q['select_label'], size=19, font=XB,
+             color=IVORY if sel else '9AA0AE', track=-0.02)
+        text(sl, x + 0.25, y + chh - 0.46, cw - 0.4, 0.3, q['name'], size=12, font=MD, color=MUTE if sel else '7A7F8C')
+        if sel: chip(sl, x + 0.22, y + 0.22, 'Player 1', fill=IVORY)
     notes(sl, 'Every business is different. Today we play as ' + p['name'] + '.')
     return sl
 
-def s_profile(prs, p):
-    sl = Slide(prs); scene(sl, p['key'] + '-before'); shade_left(sl, 94, 70)
+def s_profile(prs, p, n=4):
+    sl = Slide(prs); scene(sl, p['key'] + '-before'); shade_left(sl, 94, 72)
     brand(sl); stars(sl, 1)
-    tag(sl, 0.8, 1.15, 'CHARACTER PROFILE', p['color'], INK)
-    title(sl, 0.8, 1.6, 7, p['name'].upper(), size=56)
-    text(sl, 0.82, 2.55, 7, 0.4, p['role'], size=18, bold=True, color=p['color'])
-    y = 3.15
+    line_mark(sl, 0.62, 1.32, 2.95)
+    kick(sl, 0.88, 1.25, n, 'Character profile')
+    h(sl, 0.85, 1.65, 7.5, p['name'] + '.', size=54)
+    text(sl, 0.88, 2.5, 7, 0.4, p['role'], size=17, font=SB, color=p['color'])
+    glass(sl, 0.88, 3.15, 6.55, 1.25, r=0.22)
+    y = 3.33
     for lab, v in p['stats']:
-        text(sl, 0.82, y, 1.7, 0.3, lab.upper(), size=13, font=HUD, bold=True, color='DDDDDD')
-        bar(sl, 2.55, y + 0.03, 2.0, v, color=GREEN if v >= 4 else ORANGE if v >= 2 else PINK)
-        y += 0.36
+        text(sl, 1.12, y - 0.02, 1.6, 0.3, lab.upper(), size=9, font=SB, color=MUTE, track=0.14)
+        bar(sl, 2.55, y + 0.02, 1.75, v, color=GREEN if v >= 4 else ORANGE if v >= 2 else PINK)
+        y += 0.33
     for i, (lab, v) in enumerate(p['facts']):
-        x = 4.9; yy = 3.1 + i * 0.56
-        text(sl, x, yy, 2.4, 0.25, lab.upper(), size=11, font=HUD, bold=True, color='AAAAAA')
-        text(sl, x, yy + 0.2, 2.8, 0.3, v, size=15, bold=True)
-    text(sl, 0.82, 4.4, 6.6, 0.3, 'PROBLEMS', size=13, font=HUD, bold=True, color=PINK)
-    checks(sl, 0.82, 4.72, 6.6, p['problems'], '✕', PINK, 15)
-    text(sl, 0.82, 6.6, 6.8, 0.4, p['quote'], size=16, bold=True, color=GOLD)
+        yy = 3.3 + i * 0.52
+        text(sl, 4.6, yy, 2.7, 0.25, lab.upper(), size=9, font=SB, color=MUTE, track=0.14)
+        text(sl, 4.6, yy + 0.18, 2.75, 0.3, v, size=14, font=BD, color=IVORY)
+    text(sl, 0.88, 4.62, 6.6, 0.3, 'PROBLEMS', size=10, font=SB, color=PINK, track=0.16)
+    checks(sl, 0.88, 4.92, 6.6, p['problems'], PINK, 13.5, '✕', 0.4)
+    text(sl, 0.88, 6.62, 6.8, 0.4, p['quote'], size=15, font=BD, color=GOLD)
     notes(sl, 'Meet ' + p['name'] + '. ' + ' '.join(p['problems']))
     return sl
 
-def s_loadout(prs, p):
-    sl = Slide(prs); picture(sl, os.path.join(SC, 'office.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, INK, 84)
+def s_loadout(prs, p, n=5):
+    sl = Slide(prs); picture(sl, os.path.join(SC, 'office.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 86)
     picture(sl, os.path.join(SC, p['key'] + '-portrait.jpg'), W - 4.6, 0, 4.6, H)
-    gradient(sl, W - 4.6, 0, 1.6, H, [(0, INK, 100), (100, INK, 0)])
+    gradient(sl, W - 4.6, 0, 1.8, H, [(0, NUIT, 100), (100, NUIT, 0)])
     brand(sl); stars(sl, 1)
-    tag(sl, 0.8, 1.15, 'CHAPTER 2', GREEN, INK)
-    title(sl, 0.8, 1.6, 8, 'THE LOADOUT', size=56)
-    text(sl, 0.82, 2.5, 8, 0.4, [[('Ready package: ', {'color': 'CCCCCC'}), (p['package'], {'color': GREEN, 'bold': True}),
-                                  ('  ' + p['package_note'], {'color': 'CCCCCC'})]], size=17)
-    cw, ch = 2.6, 1.25
+    line_mark(sl, 0.62, 1.32, 2.4)
+    kick(sl, 0.88, 1.25, n, 'The loadout')
+    h(sl, 0.85, 1.65, 8, 'Ready to play.', size=54)
+    x = 0.88
+    text(sl, x, 2.62, 1.6, 0.32, 'READY PACKAGE', size=10, font=SB, color=MUTE, track=0.16, anchor=MIDDLE)
+    x += 1.6; x += chip(sl, x, 2.62, p['package'], fill=IVORY) + 0.1
+    chip(sl, x, 2.62, p['package_note'])
+    cw, ch = 2.62, 1.3
     for i, (ic, t, who) in enumerate(p['loadout']):
-        x = 0.8 + (i % 3) * (cw + 0.15); y = 3.15 + (i // 3) * (ch + 0.15)
-        rect(sl, x, y, cw, ch, '17151F', 92, line='3A3650', lw=1)
-        rect(sl, x, y, cw, 0.06, [GREEN, VIOLET, BLUE, PINK, ORANGE, GOLD][i])
-        icon(sl, ic, x + 0.17, y + 0.22, 0.42)
-        text(sl, x + 0.75, y + 0.2, cw - 0.85, 0.65, t, size=14, bold=True, shadow=False)
-        text(sl, x + 0.75, y + 0.86, cw - 0.85, 0.3, 'by ' + who, size=11, color='AAAAAA', shadow=False)
-    text(sl, 0.82, 6.2, 8.2, 0.5, [[('✓ ', {'color': GREEN}), ('Fits the budget: ' + p['facts'][0][1], {}),
-                                     ('      ✓ ', {'color': GREEN}), ('Website live in about one week', {})]],
-         size=15, bold=True)
+        x = 0.88 + (i % 3) * (cw + 0.14); y = 3.22 + (i // 3) * (ch + 0.14)
+        glass(sl, x, y, cw, ch, r=0.22, alpha=9)
+        icon(sl, ic, x + 0.22, y + 0.26, 0.4)
+        text(sl, x + 0.8, y + 0.24, cw - 0.95, 0.65, t, size=13, font=BD, color=IVORY, shadow=False, line=1.1)
+        text(sl, x + 0.8, y + 0.9, cw - 0.95, 0.3, 'by ' + who, size=10.5, font=MD, color=MUTE, shadow=False)
+    ck(sl, 0.88, 6.32, GREEN); text(sl, 1.24, 6.29, 3.5, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13.5, font=SB)
+    ck(sl, 4.55, 6.32, GREEN); text(sl, 4.91, 6.29, 3.5, 0.3, 'Website live in about one week', size=13.5, font=SB)
     notes(sl, 'Here is what ' + p['name'] + ' gets. One package, one team, one contact. Photos by our photographer Jean-Paul Kieffer, 30+ years of experience.')
     return sl
 
-def s_office(prs, p):
-    sl = Slide(prs); scene(sl, 'office'); shade_bottom(sl, 92); brand(sl)
-    tag(sl, 0.8, 5.0, 'CHAPTER 3', VIOLET, WHITE)
-    title(sl, 0.8, 5.45, 11, 'MEET YOUR CREW', size=60)
-    text(sl, 0.82, 6.5, 11, 0.4, 'Technoport, Belval. Four people, one team, one contact for you.', size=18, bold=True)
+def s_office(prs, p, n=6):
+    sl = Slide(prs); scene(sl, 'office'); shade_bottom(sl, 94); brand(sl)
+    line_mark(sl, 0.62, 4.92, 6.25)
+    kick(sl, 0.88, 4.85, n, 'Technoport, Belval')
+    h(sl, 0.85, 5.25, 11, 'Meet your crew.', size=58)
+    lead(sl, 0.88, 6.35, 11, 'Four people, one team, one contact for you.', 18, IVORY)
     notes(sl, 'Our office is in Technoport, right next to the blast furnaces. This is the crew that will do the job.')
     return sl
 
-def s_crew(prs, p):
-    sl = Slide(prs); picture(sl, os.path.join(SC, 'office.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, INK, 86); brand(sl)
-    title(sl, 0.8, 1.0, 11, 'THE CREW', size=48)
-    cw, chh, gap = 2.85, 3.3, 0.2
-    for i, (k, n, role, ab, col) in enumerate(CREW):
-        x = 0.8 + i * (cw + gap); y = 1.95
-        picture(sl, os.path.join(SC, 'crew-' + k + '.jpg'), x, y, cw, chh)
-        gradient(sl, x, y + chh * 0.6, cw, chh * 0.4, [(0, INK, 0), (100, INK, 85)], angle=90)
-        rect(sl, x, y, cw, chh, None, line=col, lw=2.5)
-        text(sl, x + 0.15, y + chh - 0.6, cw - 0.3, 0.45, n.upper(), size=26, font=HEAD)
-        text(sl, x, y + chh + 0.17, cw, 0.3, role.upper(), size=14, font=HUD, bold=True, color=col)
-        text(sl, x, y + chh + 0.5, cw, 1.0, ab, size=13, color='DDDDDD', shadow=False)
+def s_crew(prs, p, n=7):
+    sl = Slide(prs); picture(sl, os.path.join(SC, 'office.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 87); brand(sl)
+    kick(sl, 0.88, 1.0, n, 'The crew')
+    h(sl, 0.85, 1.35, 11, 'Who does what.', size=44)
+    cw, chh, gap = 2.8, 3.25, 0.22
+    for i, (k, nm, role, ab, col) in enumerate(CREW):
+        x = 0.88 + i * (cw + gap); y = 2.3
+        picture(sl, os.path.join(SC, 'crew-' + k + '.jpg'), x, y, cw, chh, radius=0.28)
+        gradient(sl, x, y + chh * 0.6, cw, chh * 0.4, [(0, NUIT2, 0), (100, NUIT2, 88)], angle=90)
+        rect(sl, x, y, cw, chh, None, line=IVORY, line_alpha=22, lw=0.75, r=0.28)
+        text(sl, x + 0.25, y + chh - 0.62, cw - 0.4, 0.45, nm, size=24, font=XB, color=IVORY, track=-0.03)
+        chip(sl, x, y + chh + 0.18, role, col)
+        text(sl, x, y + chh + 0.62, cw, 1.0, ab, size=12.5, font=MD, color=MUTE, shadow=False, line=1.2)
     notes(sl, 'Ekaterina designs the website. Denis creates the logo and brand. Dan sets up domain and hosting. Ashton brings people through Google and ads.')
     return sl
 
-def s_mission(prs, p, n, name, bg, body, star):
-    sl = Slide(prs); scene(sl, bg); shade_left(sl, 93, 70)
+def s_mission(prs, p, n, m, name, bg, body, star):
+    sl = Slide(prs); scene(sl, bg); shade_left(sl, 94, 72)
     brand(sl); stars(sl, star)
-    tag(sl, 0.8, 1.15, f'MISSION {n} / 4', GREEN, INK)
-    title(sl, 0.8, 1.6, 6.6, name, size=54)
-    text(sl, 0.82, 3.4, 5.6, 1.0, body, size=17, bold=True)
+    line_mark(sl, 0.62, 1.32, 3.0)
+    kick(sl, 0.88, 1.25, n, f'Mission {m} of 4')
+    h(sl, 0.85, 1.65, 6.6, name, size=52)
+    lead(sl, 0.88, 3.35, 5.8, body, 16, IVORY)
     return sl
 
-def s_m1(prs, p):
-    sl = s_mission(prs, p, 1, 'BUILD THE\nWEBSITE', p['key'] + '-laptop', p['m1'], 2)
-    checks(sl, 0.82, 4.65, 5.6, p['m1_list'])
-    text(sl, 0.82, 6.4, 6, 0.4, 'TARGET: ABOUT ONE WEEK', size=18, font=HUD, bold=True, color=GOLD)
+def s_m1(prs, p, n=8):
+    sl = s_mission(prs, p, n, 1, 'Build the\nwebsite.', p['key'] + '-laptop', p['m1'], 2)
+    checks(sl, 0.88, 4.55, 5.8, p['m1_list'])
+    chip(sl, 0.88, 6.2, 'Target: about one week', GOLD)
     notes(sl, 'Zoom into the laptop: this is the first sketch of the new website.')
     return sl
 
-def s_m2(prs, p):
-    sl = s_mission(prs, p, 2, 'GET FOUND\nON GOOGLE', p['key'] + '-google',
+def s_m2(prs, p, n=9):
+    sl = s_mission(prs, p, n, 2, 'Get found\non Google.', p['key'] + '-google',
                    'Ashton sets up SEO, Google Business Profile and Google Ads. People search, and find you first.', 3)
-    x, y, w = 0.8, 4.6, 6.0
-    rect(sl, x, y, w, 2.25, WHITE, shape=ROUND, radius=0.06)
-    rect(sl, x + 0.25, y + 0.22, w - 0.5, 0.46, 'F1F3F4', line='DADCE0', lw=0.75, shape=ROUND, radius=0.5)
-    icon(sl, '🔍', x + 0.42, y + 0.3, 0.26)
-    text(sl, x + 0.85, y + 0.22, w - 1.2, 0.46, p['query'], size=14, color='202124', anchor=MIDDLE, shadow=False)
-    rect(sl, x + 0.25, y + 0.92, 0.46, 0.46, GREEN, shape=OVAL)
-    text(sl, x + 0.25, y + 0.95, 0.46, 0.46, '#1', size=14, font=HUD, bold=True, color=INK, align=CENTER,
-         anchor=MIDDLE, shadow=False)
-    text(sl, x + 0.9, y + 0.86, w - 1.1, 0.25, p['domain'], size=11, color='4D5156', shadow=False)
-    text(sl, x + 0.9, y + 1.1, w - 1.1, 0.35, p['result_title'], size=13, color='1A0DAB', bold=True, shadow=False)
-    text(sl, x + 0.9, y + 1.5, w - 1.1, 0.6, p['result_text'], size=12, color='4D5156', shadow=False)
+    x, y, w = 0.88, 4.55, 6.0
+    rect(sl, x, y, w, 2.25, WHITE, r=0.28)
+    rect(sl, x + 0.25, y + 0.24, w - 0.5, 0.46, 'F1F3F4', line='DADCE0', lw=0.75, r=0.23)
+    icon(sl, '🔍', x + 0.42, y + 0.32, 0.26)
+    text(sl, x + 0.85, y + 0.24, w - 1.2, 0.46, p['query'], size=13, font=MD, color='202124', anchor=MIDDLE, shadow=False)
+    rect(sl, x + 0.25, y + 0.95, 0.46, 0.46, BLEU, shape=OVAL)
+    text(sl, x + 0.25, y + 0.97, 0.46, 0.46, '#1', size=12, font=BD, color=WHITE, align=CENTER, anchor=MIDDLE, shadow=False)
+    text(sl, x + 0.9, y + 0.88, w - 1.1, 0.25, p['domain'], size=10.5, font=MD, color='4D5156', shadow=False)
+    text(sl, x + 0.9, y + 1.12, w - 1.1, 0.35, p['result_title'], size=13, font=BD, color='1A0DAB', shadow=False)
+    text(sl, x + 0.9, y + 1.5, w - 1.1, 0.6, p['result_text'], size=11.5, font=MD, color='4D5156', shadow=False)
     notes(sl, 'Someone searches "' + p['query'] + '". ' + p['name'] + ' is the first result.')
     return sl
 
-def s_m3(prs, p):
-    sl = s_mission(prs, p, 3, 'FILL THE\nCALENDAR', p['key'] + '-growth',
+def s_m3(prs, p, n=10):
+    sl = s_mission(prs, p, n, 3, 'Fill the\ncalendar.', p['key'] + '-growth',
                    'New photos, a clear site and ads bring new people every week.', 4)
-    y = 4.3
+    glass(sl, 0.88, 4.3, 6.4, 2.45, r=0.28)
+    y = 4.5
     for lab, a, b in p['m3']:
-        text(sl, 0.82, y, 6, 0.3, lab.upper(), size=14, font=HUD, bold=True, color='DDDDDD')
+        text(sl, 1.15, y, 5, 0.3, lab.upper(), size=9.5, font=SB, color=MUTE, track=0.14)
         mx = max(a, b) or 1
-        rect(sl, 0.82, y + 0.36, 5.4, 0.26, 'FFFFFF', 15)
-        rect(sl, 0.82, y + 0.36, max(0.04, 5.4 * a / mx), 0.26, '9A9A9A')
-        text(sl, 6.35, y + 0.33, 1.3, 0.35, f'{a:,}', size=16, font=HUD, bold=True, color='BBBBBB')
-        rect(sl, 0.82, y + 0.7, 5.4, 0.26, 'FFFFFF', 15)
-        rect(sl, 0.82, y + 0.7, max(0.04, 5.4 * b / mx), 0.26, GREEN)
-        text(sl, 6.35, y + 0.67, 1.3, 0.35, f'{b:,}', size=16, font=HUD, bold=True, color=GREEN)
-        y += 1.15
-    text(sl, 0.82, 6.75, 6.5, 0.3, 'Grey: before.  Green: example goal after six months.', size=11, color='BBBBBB')
+        for j, (v, c, tc) in enumerate([(a, '9AA0AE', 'BBBBBB'), (b, GREEN, GREEN)]):
+            yy = y + 0.32 + j * 0.3
+            rect(sl, 1.15, yy, 4.9, 0.2, IVORY, 14, r=0.1)
+            rect(sl, 1.15, yy, max(0.2, 4.9 * v / mx), 0.2, c, r=0.1)
+            text(sl, 6.2, yy - 0.06, 0.95, 0.3, f'{v:,}', size=13, font=BD, color=tc)
+        y += 1.0
+    text(sl, 1.15, 6.43, 6, 0.25, 'Grey: before.  Green: example goal after six months.', size=9.5, font=MD, color='BBBBBB', shadow=False)
     notes(sl, 'These are example goals we plan together, not promises. We track them with analytics.')
     return sl
 
-def s_m4(prs, p):
-    sl = s_mission(prs, p, 4, 'OWN THE\nCITY', p['key'] + '-brand',
+def s_m4(prs, p, n=11):
+    sl = s_mission(prs, p, n, 4, 'Own the\ncity.', p['key'] + '-brand',
                    'Denis gives the brand one look everywhere. Dan connects a short, clear domain.', 5)
-    rect(sl, 0.8, 4.45, 6.2, 0.9, INK, 55, line=GREEN, lw=2, shape=ROUND, radius=0.2)
-    icon(sl, '🌐', 1.1, 4.67, 0.44)
-    text(sl, 1.75, 4.45, 5.1, 0.9, p['domain'], size=26, font=BODY, bold=True, anchor=MIDDLE)
-    checks(sl, 0.82, 5.6, 6, p['m4_list'])
+    rect(sl, 0.88, 4.5, 6.0, 0.8, IVORY, 10, line=IVORY, line_alpha=50, lw=1, r=0.4)
+    icon(sl, '🌐', 1.15, 4.69, 0.42)
+    text(sl, 1.75, 4.5, 5.0, 0.8, p['domain'], size=24, font=XB, color=IVORY, anchor=MIDDLE, track=-0.02)
+    checks(sl, 0.88, 5.6, 6, p['m4_list'])
     notes(sl, 'Now the brand is on the street, on the phone and in Google. And the domain is easy to remember.')
     return sl
 
-def s_complete(prs, p):
-    sl = Slide(prs); scene(sl, p['key'] + '-happy'); shade_left(sl, 88, 60)
+def s_complete(prs, p, n=12):
+    sl = Slide(prs); scene(sl, p['key'] + '-happy'); shade_left(sl, 90, 64)
     brand(sl); stars(sl, 5)
-    title(sl, 0.8, 1.1, 7, 'MISSION\nCOMPLETE', size=72, color=GOLD)
-    text(sl, 0.82, 3.6, 6, 0.4, p['name'] + ' is online. And happy.', size=20, bold=True)
-    y = 4.3
+    line_mark(sl, 0.62, 1.32, 3.6)
+    kick(sl, 0.88, 1.25, n, 'Mission complete', GOLD)
+    h(sl, 0.85, 1.65, 7, 'Mission\ncomplete.', size=70, color=GOLD)
+    lead(sl, 0.88, 3.85, 6, p['name'] + ' is online. And happy.', 19, IVORY)
+    x, y = 0.88, 4.5
     for r in p['rewards']:
-        text(sl, 0.82, y, 6, 0.42, [[('+  ', {'color': GREEN}), (r.upper(), {})]], size=22, font=HUD, bold=True)
-        y += 0.46
-    text(sl, 0.82, 6.25, 6, 0.4, 'REPUTATION  +100', size=24, font=HUD, bold=True, color=GOLD)
+        w = 0.4 + (len(r) + 2) * 12 * 0.0122
+        if x + w > 6.0: x, y = 0.88, y + 0.45
+        chip(sl, x, y, '+ ' + r, IVORY, 12)
+        x += w + 0.12
+    text(sl, 0.88, 5.75, 3, 0.3, 'REPUTATION', size=10, font=SB, color=MUTE, track=0.16)
+    text(sl, 0.88, 6.0, 4, 0.8, '+100', size=48, font=XB, color=GOLD, track=-0.035)
     notes(sl, 'Ready-made package, one team, one week for the website. ' + p['name'] + ' now gets clients online.')
     return sl
 
-def s_why(prs, p):
-    sl = Slide(prs); scene(sl, 'strengths'); shade_left(sl, 90, 72); brand(sl)
-    tag(sl, 0.8, 1.15, 'WHY BELVAL DIGITAL', GREEN, INK)
-    title(sl, 0.8, 1.6, 8, 'OUR POWER-UPS', size=56)
-    items = [('FAST', 'A standard website in about one week.', GREEN),
-             ('CREATIVE', 'Brand, photo and video by one team, in our own studio.', VIOLET),
-             ('VISIBLE', 'Google, Google Maps, AI search, social ads and local press.', PINK),
-             ('READY', 'Four ready packages. Clear price and date before we start.', ORANGE)]
-    for i, (h, t, c) in enumerate(items):
-        y = 2.85 + i * 1.0
-        rect(sl, 0.8, y, 0.12, 0.8, c)
-        text(sl, 1.1, y - 0.04, 3, 0.5, h, size=30, font=HEAD, color=c)
-        text(sl, 1.1, y + 0.45, 7.2, 0.4, t, size=15, bold=True)
+def s_why(prs, p, n=13):
+    sl = Slide(prs); scene(sl, 'strengths'); shade_left(sl, 93, 78); brand(sl)
+    line_mark(sl, 0.62, 1.32, 2.4)
+    kick(sl, 0.88, 1.25, n, 'Why Belval Digital')
+    h(sl, 0.85, 1.65, 8, 'Our power-ups.', size=54)
+    items = [('Fast', 'A standard website in about one week.', GREEN),
+             ('Creative', 'Brand, photo and video by one team, in our own studio.', VIOLET),
+             ('Visible', 'Google, Maps, AI search, social ads and local press.', PINK),
+             ('Ready', 'Four ready packages. Clear price and date before we start.', ORANGE)]
+    for i, (t, d, c) in enumerate(items):
+        x = 0.88 + (i % 2) * 3.3; y = 2.85 + (i // 2) * 2.0
+        glass(sl, x, y, 3.15, 1.85)
+        rect(sl, x + 0.3, y + 0.32, 0.12, 0.12, c, shape=OVAL)
+        text(sl, x + 0.3, y + 0.5, 2.7, 0.6, t, size=32, font=XB, color=IVORY, track=-0.035)
+        text(sl, x + 0.3, y + 1.12, 2.6, 0.7, d, size=12.5, font=MD, color=MUTE, line=1.2)
     notes(sl, 'Fast, creative, visible. And ready-made packages, so you know the price and the date up front.')
     return sl
 
-def s_end(prs, p):
+def s_end(prs, p, n=14):
     sl = Slide(prs); scene(sl, 'title')
-    rect(sl, 0, 0, W, H, INK, 55)
-    image(sl, LOGO, W / 2 - 0.55, 0.9, 1.1, 1.1)
-    title(sl, 0, 2.15, W, 'YOUR MISSION\nSTARTS NOW', size=72, align=CENTER)
-    bw = 4.2
-    rect(sl, (W - bw) / 2, 4.45, bw, 0.7, GREEN, shape=ROUND, radius=0.5)
-    text(sl, (W - bw) / 2, 4.48, bw, 0.7, '▶  BOOK A DISCOVERY CALL', size=20, font=HUD, bold=True, color=INK,
-         align=CENTER, anchor=MIDDLE, shadow=False)
-    text(sl, 0, 5.45, W, 0.4, 'belval-digital.vercel.app', size=20, bold=True, align=CENTER)
-    text(sl, 0, 5.95, W, 0.4, 'Technoport, 9 avenue des Hauts-Fourneaux, L-4362 Esch-sur-Alzette', size=15,
-         color='DDDDDD', align=CENTER)
+    rect(sl, 0, 0, W, H, NUIT, 58)
+    image(sl, LOGO, W / 2 - 0.5, 0.85, 1.0, 1.0)
+    kick(sl, 0, 2.15, n, 'Start', align=CENTER, w=W)
+    h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER)
+    bw = 3.6; gap = 0.15; ow = 3.2
+    x = (W - bw - gap - ow) / 2
+    btn(sl, x, 4.95, 'Book a Discovery Call', w=bw)
+    btn(sl, x + bw + gap, 4.95, 'belval-digital.vercel.app', 'out', w=ow, size=13)
+    text(sl, 0, 5.95, W, 0.3, 'TECHNOPORT  /  9 AVENUE DES HAUTS-FOURNEAUX  /  L-4362 ESCH-SUR-ALZETTE', size=10.5,
+         font=SB, color=MUTE, align=CENTER, track=0.16)
     notes(sl, 'Tell us what you need. We send a clear scope, price and date.')
     return sl
 

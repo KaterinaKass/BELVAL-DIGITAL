@@ -20,14 +20,19 @@ TOP, MIDDLE = MSO_ANCHOR.TOP, MSO_ANCHOR.MIDDLE
 RECT, ROUND, OVAL = MSO_SHAPE.RECTANGLE, MSO_SHAPE.ROUNDED_RECTANGLE, MSO_SHAPE.OVAL
 
 SUP = '/System/Library/Fonts/Supplemental/'
+MAN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Manrope-')
 FONT_FILES = {
+    ('Manrope Medium', False): (MAN + 'Medium.ttf', 0), ('Manrope Medium', True): (MAN + 'Bold.ttf', 0),
+    ('Manrope SemiBold', False): (MAN + 'SemiBold.ttf', 0), ('Manrope SemiBold', True): (MAN + 'Bold.ttf', 0),
+    ('Manrope', False): (MAN + 'Medium.ttf', 0), ('Manrope', True): (MAN + 'Bold.ttf', 0),
+    ('Manrope ExtraBold', False): (MAN + 'ExtraBold.ttf', 0), ('Manrope ExtraBold', True): (MAN + 'ExtraBold.ttf', 0),
     ('Impact', False): (SUP + 'Impact.ttf', 0), ('Impact', True): (SUP + 'Impact.ttf', 0),
     ('DIN Condensed', False): (SUP + 'DIN Condensed Bold.ttf', 0), ('DIN Condensed', True): (SUP + 'DIN Condensed Bold.ttf', 0),
     ('Avenir Next', False): ('/System/Library/Fonts/Avenir Next.ttc', 5),   # Medium
     ('Avenir Next', True): ('/System/Library/Fonts/Avenir Next.ttc', 0),    # Bold
     ('Arial Unicode MS', False): (SUP + 'Arial Unicode.ttf', 0), ('Arial Unicode MS', True): (SUP + 'Arial Unicode.ttf', 0),
 }
-SYMBOLS = set('★✓✕▶▲')
+SYMBOLS = set('★✓✕▶▲→')
 EMOJI = '/System/Library/Fonts/Apple Color Emoji.ttc'
 _fc = {}
 
@@ -58,7 +63,8 @@ def _clear_fill(spPr):
         for e in spPr.findall(qn(tag)): spPr.remove(e)
 
 
-def rect(s, x, y, w, h, color='000000', alpha=None, line=None, lw=1.5, shape=RECT, radius=None):
+def rect(s, x, y, w, h, color='000000', alpha=None, line=None, lw=1.5, shape=RECT, radius=None, r=None, line_alpha=None):
+    if r is not None: shape = ROUND
     sp = s.pp.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h))
     if color is None: sp.fill.background()
     else:
@@ -66,15 +72,20 @@ def rect(s, x, y, w, h, color='000000', alpha=None, line=None, lw=1.5, shape=REC
         if alpha is not None:
             clr = sp.fill._xPr.find(qn('a:solidFill'))[0]
             etree.SubElement(clr, qn('a:alpha')).set('val', str(int(alpha * 1000)))
-    if line: sp.line.color.rgb = rgb(line); sp.line.width = Pt(lw)
+    if line:
+        sp.line.color.rgb = rgb(line); sp.line.width = Pt(lw)
+        if line_alpha is not None:
+            clr = sp.line._ln.find(qn('a:solidFill'))[0]
+            etree.SubElement(clr, qn('a:alpha')).set('val', str(int(line_alpha * 1000)))
     else: sp.line.fill.background()
-    if radius is not None and shape == ROUND: sp.adjustments[0] = radius
+    if r is not None: shape, radius = shape, min(0.5, r / min(w, h))   # r: corner radius in inches
+    if shape == ROUND and radius is not None: sp.adjustments[0] = radius
     sp.shadow.inherit = False
     # pixels
     bw, bh = max(1, px(w)), max(1, px(h))
     img = Image.new('RGBA', (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     fill = None if color is None else rgba(color, 100 if alpha is None else alpha)
-    out = rgba(line) if line else None
+    out = rgba(line, 100 if line_alpha is None else line_alpha) if line else None
     lwp = max(1, round(ptpx(lw))) if line else 0
     box = [0, 0, bw - 1, bh - 1]
     if shape == OVAL: d.ellipse(box, fill=fill, outline=out, width=lwp)
@@ -115,10 +126,16 @@ def gradient(s, x, y, w, h, stops, angle=0):
     return sp
 
 
-def picture(s, path, x, y, w, h):
-    """Covers the box with the image (centre crop, a little higher than centre for tall images)."""
+def picture(s, path, x, y, w, h, radius=None):
+    """Covers the box with the image (centre crop, a little higher than centre for tall images).
+    radius: corner radius in inches."""
     im = Image.open(path).convert('RGBA'); iw, ih = im.size
     p = s.pp.shapes.add_picture(path, Inches(x), Inches(y), Inches(w), Inches(h))
+    if radius:
+        geom = p._element.spPr.find(qn('a:prstGeom')); geom.set('prst', 'roundRect')
+        av = geom.find(qn('a:avLst'))
+        if av is None: av = etree.SubElement(geom, qn('a:avLst'))
+        gd = etree.SubElement(av, qn('a:gd')); gd.set('name', 'adj'); gd.set('fmla', f'val {int(radius / min(w, h) * 100000)}')
     box, ratio = w / h, iw / ih
     cl = cr = ct = cb = 0
     if ratio > box: cl = cr = (1 - box / ratio) / 2
@@ -126,7 +143,12 @@ def picture(s, path, x, y, w, h):
         c = 1 - ratio / box; ct, cb = c * 0.2, c * 0.8
     p.crop_left, p.crop_right, p.crop_top, p.crop_bottom = cl, cr, ct, cb
     crop = im.crop((round(iw * cl), round(ih * ct), round(iw * (1 - cr)), round(ih * (1 - cb))))
-    s.layer(crop.resize((px(w), px(h)), Image.LANCZOS), x, y)
+    img = crop.resize((px(w), px(h)), Image.LANCZOS)
+    if radius:
+        m = Image.new('L', img.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, img.size[0] - 1, img.size[1] - 1], radius=px(radius), fill=255)
+        img.putalpha(m)
+    s.layer(img, x, y)
     return p
 
 
@@ -165,8 +187,8 @@ def _shadow_xml(r):
 
 
 def text(s, x, y, w, h, runs, size=18, color='FFFFFF', font='Avenir Next', bold=False, align=LEFT,
-         anchor=TOP, shadow=True, spacing=None, line=None):
-    """runs: a string, or a list of paragraphs; a paragraph is a string or a list of (text, overrides)."""
+         anchor=TOP, shadow=True, spacing=None, line=None, track=0):
+    """track: letter spacing in em. runs: a string, or a list of paragraphs; a paragraph is a string or a list of (text, overrides)."""
     paras = runs if isinstance(runs, list) else [runs]
     paras = [[(p, {})] if isinstance(p, str) else p for p in paras]
     tb = s.pp.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
@@ -180,22 +202,24 @@ def text(s, x, y, w, h, runs, size=18, color='FFFFFF', font='Avenir Next', bold=
         for t, o in p:
             r = para.add_run(); r.text = t
             f = r.font; f.size = Pt(o.get('size', size)); f.name = o.get('font', font)
-            f.bold = o.get('bold', bold); f.color.rgb = rgb(o.get('color', color))
+            f.bold = o.get('bold', bold) or o.get('font', font) == 'Manrope'; f.color.rgb = rgb(o.get('color', color))
+            tr = o.get('track', track)
+            if tr: r._r.get_or_add_rPr().set('spc', str(int(tr * o.get('size', size) * 100)))
             if o.get('shadow', shadow): _shadow_xml(r)
-    _draw_text(s, x, y, w, h, paras, size, color, font, bold, align, anchor, shadow, spacing, line)
+    _draw_text(s, x, y, w, h, paras, size, color, font, bold, align, anchor, shadow, spacing, line, track)
     return tb
 
 
-def _draw_text(s, x, y, w, h, paras, size, color, font, bold, align, anchor, shadow, spacing, line):
+def _draw_text(s, x, y, w, h, paras, size, color, font, bold, align, anchor, shadow, spacing, line, track=0):
     bw = px(w); lm = line or 1.0
     lines = []   # (pieces[(text, font, colour, width)], line_height, ascent, para_end)
     for p in paras:
         toks = []
         for t, o in p:
-            sz = round(ptpx(o.get('size', size))); fn = o.get('font', font); b = o.get('bold', bold)
-            col = o.get('color', color)
+            sz = round(ptpx(o.get('size', size))); fn = o.get('font', font); b = o.get('bold', bold) or fn == 'Manrope'
+            col = o.get('color', color); tr = o.get('track', track) * sz
             for part in _split_words(t):
-                toks.append((part, fn, b, sz, col))
+                toks.append((part, fn, b, sz, col, tr))
         cur, cw = [], 0
         def flush(end):
             nonlocal cur, cw
@@ -221,8 +245,11 @@ def _draw_text(s, x, y, w, h, paras, size, color, font, bold, align, anchor, sha
         base = ty + lh * 0.5 + hmax * 0.36
         for t in pieces:
             f = _pick(t)
-            d.text((tx, base), t[0], font=f, fill=rgba(t[4]), anchor='ls')
-            tx += _measure(t)
+            if t[5]:
+                for ch in t[0]:
+                    d.text((tx, base), ch, font=f, fill=rgba(t[4]), anchor='ls'); tx += f.getlength(ch) + t[5]
+            else:
+                d.text((tx, base), t[0], font=f, fill=rgba(t[4]), anchor='ls'); tx += _measure(t)
         ty += lh + (sp if end else 0)
     if shadow:
         a = lay.getchannel('A').point(lambda v: v * 0.85)
@@ -253,9 +280,9 @@ def _split_words(t):
 
 
 def _pick(tok):
-    t, fn, b, sz, _ = tok
+    t, fn, b, sz = tok[:4]
     if t and t[0] in SYMBOLS: return _font('Arial Unicode MS', False, sz)
     return _font(fn, b, sz)
 
 
-def _measure(tok): return _pick(tok).getlength(tok[0])
+def _measure(tok): return _pick(tok).getlength(tok[0]) + tok[5] * len(tok[0])
