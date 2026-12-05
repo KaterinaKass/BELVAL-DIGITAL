@@ -257,8 +257,8 @@ def notes(sl, t): sl.pp.notes_slide.notes_text_frame.text = t
 # ---------------------------------------------------------------- slides
 def s_title(prs, p):
     sl = Slide(prs); scene(sl, 'title')
-    gradient(sl, 0, 0, W, H, [(0, '2A1206', 55), (38, '2A1206', 25), (62, '2A1206', 0), (100, '2A1206', 0)])
-    gradient(sl, 0, H * 0.6, W, H * 0.4, [(0, '2A1206', 0), (100, '2A1206', 45)], angle=90)
+    gradient(sl, 0, 0, W, H, [(0, '2A1206', 62), (40, '2A1206', 30), (64, '2A1206', 0), (100, '2A1206', 0)])
+    gradient(sl, 0, H * 0.55, W, H * 0.45, [(0, '2A1206', 0), (100, '2A1206', 55)], angle=90)
     image(sl, LOGO, 0.85, 0.75, 0.85, 0.85)
     kick(sl, 0.88, 1.95, 1, 'Pitch deck 2027')
     h(sl, 0.82, 2.3, 9, 'Belval\nDigital.', size=96)
@@ -475,8 +475,8 @@ def s_why(prs, p, n=13):
     return sl
 
 def s_end(prs, p, n=14):
-    sl = Slide(prs); scene(sl, 'title')
-    rect(sl, 0, 0, W, H, NUIT, 58)
+    sl = Slide(prs); scene(sl, 'technoport')
+    rect(sl, 0, 0, W, H, NUIT2, 50)
     image(sl, LOGO, W / 2 - 0.5, 0.85, 1.0, 1.0)
     kick(sl, 0, 2.15, n, 'Start', align=CENTER, w=W)
     h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER)
@@ -486,6 +486,7 @@ def s_end(prs, p, n=14):
     btn(sl, x + bw + gap, 4.95, 'belval-digital.vercel.app', 'out', w=ow, size=13)
     text(sl, 0, 5.95, W, 0.3, 'TECHNOPORT  /  9 AVENUE DES HAUTS-FOURNEAUX  /  L-4362 ESCH-SUR-ALZETTE', size=10.5,
          font=SB, color=MUTE, align=CENTER, track=0.16)
+    text(sl, 0, 6.35, W, 0.3, 'OUR BASE: TECHNOPORT BELVAL', size=10, font=SB, color=MUTE, align=CENTER, track=0.16)
     notes(sl, 'Tell us what you need. We send a clear scope, price and date.')
     return sl
 
