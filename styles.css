@@ -390,3 +390,10 @@ form .btn.bl{color:#fff!important}
 .how .nd:before{display:none}
 .how li:hover .nd{transform:none;box-shadow:none!important}
 @media(max-width:760px){.cmp{padding-left:22px!important;padding-right:22px!important}}
+/* hero labels: thinner top edge */
+.gcard .tag,.gcard .stat{border-width:1px!important;border-color:#ffffff4d!important;box-shadow:inset 0 0 18px #ffffff14,0 0 24px -6px #ffffff33!important}
+/* How it works: dotted connector */
+.how li:not(:last-child):after{height:4px;top:27px;left:66px;right:8px;border-radius:0;
+ -webkit-mask:radial-gradient(circle,#000 1.4px,transparent 1.9px) 0 50%/9px 4px repeat-x;mask:radial-gradient(circle,#000 1.4px,transparent 1.9px) 0 50%/9px 4px repeat-x}
+@media(max-width:760px){.how li:not(:last-child):after{top:54px;bottom:6px;left:22px;right:auto;width:4px;height:auto;
+ -webkit-mask:radial-gradient(circle,#000 1.4px,transparent 1.9px) 50% 0/4px 9px repeat-y;mask:radial-gradient(circle,#000 1.4px,transparent 1.9px) 50% 0/4px 9px repeat-y}}
