@@ -63,7 +63,8 @@ PERSONAS = {
     m3=[('Website visits a month', 120, 640), ('Booking requests a month', 6, 22)],
     domain='sophieweber-therapy.lu',
     m4_list=['New logo and brand book', 'Google Business Profile', 'Instagram page with her new photos'],
-    rewards=['New brand', 'New website', 'Page one on Google', 'Fresh photos']),
+    rewards=['New brand', 'New website', 'Page one on Google', 'Fresh photos', 'New Instagram page',
+             'LinkedIn company page', '+300 Google Maps reviews', 'Online booking']),
  'cafe': dict(
     key='cafe', name='Marco Ferreira', role='Owner, Furnace Coffee, Belval', color='E07A2E',
     select_label='Coffee shop',
@@ -547,15 +548,15 @@ def s_complete(prs, p, n=12):
     h(sl, 0.85, 1.65, 7, 'Mission\ncomplete', size=70, color=GOLD)
     lead(sl, 0.88, 3.85, 6, p['name'] + ' is online. And happy.', 19, IVORY)
     # rewards: a 2-column grid of equal pills, text left-aligned and vertically centred, no plus signs
-    pw, ph, gx, gy = 2.55, 0.46, 0.14, 0.14
+    pw, ph, gx, gy = 2.7, 0.46, 0.14, 0.13
+    fs = 11.5   # one size for all labels: the largest at which the longest still fits on one line (letter-spacing incl.)
+    while fs > 9 and max(_tw(r.upper(), fs, 'Manrope-SemiBold.ttf') + len(r) * fs * 0.1 / 72 for r in p['rewards']) > pw - 0.48:
+        fs -= 0.5
     for i, r in enumerate(p['rewards']):
         x = 0.88 + (i % 2) * (pw + gx); y = 4.5 + (i // 2) * (ph + gy)
         rect(sl, x, y, pw, ph, IVORY, 8, line=IVORY, line_alpha=60, lw=1, r=ph / 2)
-        text(sl, x + 0.24, y, pw - 0.3, ph, r.upper(), size=11.5, font=SB, color=IVORY, anchor=MIDDLE,
+        text(sl, x + 0.24, y, pw - 0.3, ph, r.upper(), size=fs, font=SB, color=IVORY, anchor=MIDDLE,
              track=0.1, shadow=False)
-    ry = max(5.75, y + 0.65)          # below the last row of reward chips
-    text(sl, 0.88, ry, 3, 0.3, 'REPUTATION', size=10, font=SB, color=MUTE, track=0.16)
-    text(sl, 0.88, ry + 0.25, 4, 0.8, '+100', size=48, font=XB, color=GOLD, track=-0.035)
     notes(sl, 'Ready-made package, one team, one week for the website. ' + p['name'] + ' now gets clients online.')
     return sl
 
