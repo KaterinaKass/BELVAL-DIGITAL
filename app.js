@@ -52,7 +52,7 @@ const draw=t=>{x.clearRect(0,0,c.width,c.height);for(const s of S){x.globalAlpha
 const loop=t=>{raf=0;if(t-last>45){last=t;draw(t)}if(on)raf=requestAnimationFrame(loop)};new ResizeObserver(size).observe(c);if(!calm)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(c)};
 // numbers count up
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const b=e.target,n=+b.dataset.n;if(calm||n<5)return;const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});q('[data-n]').forEach(b=>cnt.observe(b));
-q('a[href="#compare"]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.cmp').open=true}));
+
 const far=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$('studio').classList.add('near');q('.pn').forEach(p=>p.src=p.dataset.src);sky();import(new URL(me.dataset.cam,location.href));far.disconnect()}}),{rootMargin:'700px 0px'});far.observe($('studio'));
 // show blocks as they scroll in
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});

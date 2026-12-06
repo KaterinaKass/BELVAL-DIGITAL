@@ -143,3 +143,52 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 #work.ivory{background:#e7edf3}
 #faq.ivory{background:#eeedf6}
 @media(max-width:600px){.ln{display:none}}
+/* package visuals: moving colour light, one palette per package */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pv{position:relative;overflow:hidden;background:#100c22;isolation:isolate}
+.pv i{position:absolute;width:75%;aspect-ratio:1;border-radius:50%;filter:blur(26px);mix-blend-mode:screen;opacity:.95;animation:pvA 9s ease-in-out infinite alternate}
+.pv i:nth-child(1){left:-18%;top:-40%;background:var(--a)}
+.pv i:nth-child(2){right:-20%;top:-10%;background:var(--b);animation-name:pvB;animation-duration:11s}
+.pv i:nth-child(3){left:15%;bottom:-55%;background:var(--c);animation-name:pvC;animation-duration:13s}
+.pv i:nth-child(4){inset:-60%;width:auto;border-radius:0;filter:none;opacity:.35;background:conic-gradient(from 0deg,transparent,#fff6 8%,transparent 16%,transparent 50%,#fff4 58%,transparent 66%);animation:pvR 14s linear infinite}
+.pv:after{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff14 1px,transparent 1.4px) 0 0/6px 6px;z-index:1}
+.pv b{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(150deg,#ffffff40,#ffffff12);border:1px solid #ffffff59;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px #0004,inset 0 1px 0 #fff8;z-index:2;animation:pvF 5s ease-in-out infinite}
+.pv svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pvn{position:absolute;left:16px;top:14px;z-index:2;font:600 12px/1 var(--f,inherit);letter-spacing:.14em;color:#fff;padding:7px 10px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff40;backdrop-filter:blur(8px)}
+.pv1{--a:#7a35ff;--b:#ff3fa4;--c:#c13cff}
+.pv2{--a:#2a8cff;--b:#ffab4a;--c:#3d5bff}
+.pv3{--a:#00c9a7;--b:#3d7bff;--c:#7cf29a}
+.pv4{--a:#ff2a6d;--b:#ffb84a;--c:#8a3dff}
+@keyframes pvA{to{transform:translate(38%,30%) scale(1.15)}}
+@keyframes pvB{to{transform:translate(-40%,25%) scale(.85)}}
+@keyframes pvC{to{transform:translate(30%,-35%) scale(1.2)}}
+@keyframes pvR{to{transform:rotate(1turn)}}
+@keyframes pvF{50%{transform:translateY(-8px) rotate(-4deg)}}
+.pack:hover .pv i{animation-duration:4s}
+@media(prefers-reduced-motion:reduce){.pv i,.pv b{animation:none!important}}
+/* compare table */
+.cmp{padding:28px 28px 20px}
+.cmph{font-size:clamp(20px,2vw,26px);margin-bottom:14px}
+.cmp table{min-width:0}
+.cmp thead th{font-weight:600;vertical-align:bottom;padding-bottom:14px}
+.cmp thead th:before{content:"";display:block;width:28px;height:6px;border-radius:9px;margin:0 auto 10px;background:linear-gradient(90deg,var(--a),var(--b))}
+.cmp .c1{--a:#7a35ff;--b:#ff3fa4}.cmp .c2{--a:#2a8cff;--b:#ffab4a}.cmp .c3{--a:#00c9a7;--b:#3d7bff}.cmp .c4{--a:#ff2a6d;--b:#ffb84a}
+.cmp td .ck{width:22px;height:22px;vertical-align:middle;color:#8fb0ff;--on:#1b2028}
+.cmp .no{color:#f4f0e855}
+.cmp .tx{font-size:14px;color:#dfe5ff}
+.cmp thead .s{display:none}
+@media(max-width:760px){
+ .cmp{padding:20px 14px 10px}
+ .cmp table,.cmp tbody{display:block}
+ .cmp thead{display:block;position:sticky;top:82px;z-index:3;background:#2f418f;border-radius:14px;margin:0 -4px 6px;box-shadow:0 8px 20px #0003}
+ .cmp tr{display:grid;grid-template-columns:repeat(4,1fr)}
+ .cmp thead td{display:none}
+ .cmp thead th{border:0;padding:10px 2px;font-size:12px}
+ .cmp thead th:before{width:20px;height:5px;margin-bottom:6px}
+ .cmp thead .f{display:none}.cmp thead .s{display:block}
+ .cmp tbody tr{border-top:1px solid #f4f0e833;padding:12px 0 10px}
+ .cmp tbody th{grid-column:1/-1;position:static;background:none;border:0;padding:0 2px 8px;font-size:14px;color:#f4f0e8cc}
+ .cmp tbody td{border:0;padding:2px;display:grid;place-items:center;min-height:30px}
+ .cmp tbody tr:hover{background:none}
+ .cmp .tx{font-size:12px;line-height:1.2}
+}
