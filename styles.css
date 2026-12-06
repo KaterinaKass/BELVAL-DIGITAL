@@ -335,3 +335,8 @@ form .btn.bl{color:#fff!important}
 @media(max-width:760px){#work .pj{justify-content:flex-end}}
 .cmp summary .cmph{white-space:nowrap;font-size:clamp(18px,4.6vw,26px)}
 @media(max-width:760px){.cmp summary{padding:16px 0;gap:10px}.cmp:not([open]) summary{padding-bottom:16px}.cmp summary:after{width:30px;height:30px}.cmp{padding-top:0!important}}
+/* feature tags read as plain text, not buttons */
+.chips{gap:6px 16px}
+.chips li{border:0!important;border-radius:0;padding:0!important;background:none!important;opacity:.82;display:flex;align-items:center;gap:7px}
+.chips li:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7;flex:none}
+.site .ci .add,.site .ci .btn{width:100%;justify-content:center}
