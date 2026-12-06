@@ -1,7 +1,9 @@
-(()=>{const me=document.currentScript,q=(s,r=document)=>[...r.querySelectorAll(s)],$=i=>document.getElementById(i),set=new Set(),bar=$('bar'),h=document.querySelector('header'),nav=$('nav'),bg=document.querySelector('.burger');let seen=false;
+const TH=(()=>{try{return JSON.parse(document.getElementById('thumbs').textContent)}catch(e){return{t:{},p:{}}}})();
+const thumb=k=>{const v=TH.t[k],s=document.createElement('span');s.className='oth';s.setAttribute('aria-hidden','true');if(!v)return s;if(v.startsWith('pk')){s.classList.add(v);s.innerHTML='<svg viewBox="0 0 24 24">'+TH.p[v]+'</svg>'}else{const i=new Image();i.src=v;i.alt='';i.loading='lazy';s.append(i)}return s};
+(()=>{const me=document.currentScript,q=(s,r=document)=>[...r.querySelectorAll(s)],$=i=>document.getElementById(i),set=new Set((()=>{try{return JSON.parse(localStorage.getItem('bdOrder')||'[]')}catch(e){return[]}})()),bar=$('bar'),h=document.querySelector('header'),nav=$('nav'),bg=document.querySelector('.burger');let seen=false;
 const draw=()=>{q('.add').forEach(b=>{const on=set.has(b.dataset.k);b.setAttribute('aria-pressed',on);b.textContent=on?'Added ✓':b.dataset.label});
-$('picked').replaceChildren(...(set.size?[...set].map(k=>{const b=document.createElement('button');b.type='button';b.textContent=k+' ×';b.setAttribute('aria-label','Remove '+k);b.onclick=()=>{set.delete(k);draw()};return b}):[Object.assign(document.createElement('span'),{textContent:'Nothing added yet. You can still write to us.'})]));
-$('n').textContent=set.size+(set.size==1?' item':' items');bar.classList.toggle('on',set.size>0&&!seen)};
+$('picked').replaceChildren(...(set.size?[...set].map(k=>{const b=document.createElement('button');b.type='button';{const n=document.createElement('span');n.className='pnm';n.textContent=k;const x=document.createElement('span');x.className='px';x.textContent='×';b.append(thumb(k),n,x)}b.setAttribute('aria-label','Remove '+k);b.onclick=()=>{set.delete(k);draw()};return b}):[Object.assign(document.createElement('span'),{textContent:'Nothing added yet. You can still write to us.'})]));
+$('n').textContent=set.size+(set.size==1?' item':' items');try{localStorage.setItem('bdOrder',JSON.stringify([...set]))}catch(e){}{const c=$('cn');c.textContent=set.size;c.hidden=!set.size;$('cart').setAttribute('aria-label','Your order, '+set.size+(set.size==1?' item':' items'));c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}bar.classList.toggle('on',set.size>0&&!seen)};
 q('.add').forEach(b=>b.onclick=()=>{set.has(b.dataset.k)?set.delete(b.dataset.k):set.add(b.dataset.k);draw()});
 q('[data-pick]').forEach(a=>a.addEventListener('click',()=>{set.add(a.dataset.pick);draw()}));
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;draw()}).observe($('order'));
@@ -44,7 +46,6 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserv
 if(calm){P[1].classList.add('won');return}
 const T=[2400,3600,1100,1100,1100,1100];let n=0;const show=()=>P[n].classList.add('won'),next=()=>{if(!document.hidden){const o=P[n];o.classList.remove('won');o.classList.add('woff');setTimeout(()=>{o.style.display='none';o.classList.remove('woff');o.offsetWidth;o.style.display=''},720);n=(n+1)%P.length;setTimeout(show,180)}setTimeout(next,T[n])};setTimeout(show,450);setTimeout(next,T[0]+900)})();
 // glass card video: plays only while it is on screen
-(()=>{const v=$('gv');if(calm||navigator.connection&&navigator.connection.saveData)return;new IntersectionObserver(([e])=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}).observe(v)})();
 // portfolio: cards slide over each other
 const pj=q('.pj');if(!calm){const st=()=>{if(innerWidth<861)return;pj.forEach((p,i)=>{const n=pj[i+1];if(!n)return;const h=p.offsetHeight,k=Math.max(0,Math.min(1,1-(n.getBoundingClientRect().top-parseFloat(getComputedStyle(n).top))/h));p.style.scale=1-k*.07;p.style.setProperty('--d',k*.55)})};addEventListener('scroll',st,{passive:true});st()}
 // studio: stars that twinkle slowly
@@ -53,19 +54,37 @@ const draw=t=>{x.clearRect(0,0,c.width,c.height);for(const s of S){x.globalAlpha
 const loop=t=>{raf=0;if(t-last>45){last=t;draw(t)}if(on)raf=requestAnimationFrame(loop)};new ResizeObserver(size).observe(c);if(!calm)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(c)};
 // numbers count up
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const b=e.target,n=+b.dataset.n;if(calm||n<5)return;const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});q('[data-n]').forEach(b=>cnt.observe(b));
-q('a[href="#compare"]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.cmp').open=true}));
+
 const far=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$('studio').classList.add('near');q('.pn').forEach(p=>p.src=p.dataset.src);sky();import(new URL(me.dataset.cam,location.href));far.disconnect()}}),{rootMargin:'700px 0px'});far.observe($('studio'));
 // show blocks as they scroll in
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 q('.rv,.ph').forEach(x=>{x.classList.add('rv');const i=[...x.parentNode.children].indexOf(x);x.style.setProperty('--dl',(i%4)*80+'ms');rv.observe(x)});
 // visibility: the picture follows the row
-const rows=q('.vrow'),panes=q('.pane'),pick=i=>{rows.forEach((r,j)=>r.classList.toggle('on',i==j));panes.forEach((p,j)=>p.classList.toggle('on',i==j))};
-rows.forEach((r,i)=>{r.addEventListener('pointerenter',()=>pick(i));r.addEventListener('focusin',()=>pick(i))});
+{const b=$('vmore');if(b)b.addEventListener('click',()=>{$('vcards').classList.add('all');b.parentNode.remove();const f=document.querySelector('.vmore');if(f)f.querySelector('button').focus({preventScroll:true})})}
 // photo strips: first one open
 const st=q('.strip'),open=s=>st.forEach(x=>x.classList.toggle('on',x==s));st.forEach(s=>{s.addEventListener('pointerenter',()=>open(s));s.addEventListener('focusin',()=>open(s));s.addEventListener('click',()=>open(s))});open(st[0]);
+// photo packages: click a card to open its gallery below
+const pg=$('pgal'),gals=q('.gal'),gcap=$('gcap');let cg=null;
+const showGal=k=>{gals.forEach(g=>g.hidden=g.dataset.g!=k);cg=gals.find(g=>!g.hidden);q('img[data-src]',cg).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});gcap.textContent=cg.dataset.t+' / Jean-Paul Kieffer';cg.scrollLeft=0;st.forEach(x=>x.classList.toggle('sel',x.dataset.g==k));if(pg.hidden){pg.hidden=false;pg.classList.remove('show');void pg.offsetWidth;pg.classList.add('show')}if(!fine)setTimeout(()=>pg.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'}),60)};
+st.forEach(s=>{s.addEventListener('click',e=>{if(!e.target.closest('.add'))showGal(s.dataset.g)});s.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target==s)showGal(s.dataset.g)})});
+q('.gnav button').forEach(b=>b.onclick=()=>cg&&cg.scrollBy({left:(b.classList.contains('gp')?-1:1)*cg.clientWidth*.8,behavior:calm?'auto':'smooth'}));
+const lb=$('lb'),li=lb.querySelector('img');let its=[],ix=0;const lshow=i=>{ix=(i+its.length)%its.length;const b=its[ix];li.src=b.dataset.l;li.width=b.dataset.w;li.height=b.dataset.h;li.alt=b.querySelector('img').alt};
+q('.gi').forEach(b=>b.onclick=()=>{its=q('.gi',b.parentNode);lshow(its.indexOf(b));lb.showModal()});
+lb.querySelector('.lx').onclick=()=>lb.close();lb.querySelector('.lp').onclick=()=>lshow(ix-1);lb.querySelector('.ln2').onclick=()=>lshow(ix+1);
+lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')lshow(ix-1);if(e.key=='ArrowRight')lshow(ix+1)});
+// studio videos play only while visible
+if(!calm&&!(navigator.connection&&navigator.connection.saveData))q('.ph video').forEach(v=>new IntersectionObserver(([e])=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()},{threshold:.25}).observe(v));
 // drag the video row
 const rl=document.querySelector('.reels');if(fine){let x0=null,l0,mv=0;rl.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;x0=e.clientX;l0=rl.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;rl.classList.add('drag');rl.scrollLeft=l0-mv});addEventListener('pointerup',()=>{x0=null;rl.classList.remove('drag')})}
 if(!fine||calm)return;
-const gc=$('gcard');$('hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gc.style.transform=`perspective(1000px) rotateY(${x*16-5}deg) rotateX(${-y*12}deg)`;silk.m=[x,y]});
-q('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.28}px`});b.addEventListener('pointerleave',()=>b.style.translate='0px')});
+// packages number tiles: tilt + glare under the pointer, shared edge spotlight across the grid
+{const g=document.querySelector('.nums'),cs=q('.num',g);g.classList.add('nfx');cs.forEach(c=>c.append(Object.assign(document.createElement('i'),{className:'nglare'})));
+g.addEventListener('pointermove',e=>{cs.forEach(c=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,on=x>=0&&y>=0&&x<=r.width&&y<=r.height;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');c.style.setProperty('--rx',on?((y/r.height-.5)*-8).toFixed(2)+'deg':'0deg');c.style.setProperty('--ry',on?((x/r.width-.5)*10).toFixed(2)+'deg':'0deg');c.classList.toggle('hot',on)});g.classList.add('trk')});
+g.addEventListener('pointerleave',()=>{g.classList.remove('trk');cs.forEach(c=>{c.classList.remove('hot');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})}
+$('hero').addEventListener('pointermove',e=>{silk.m=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]});
 })();
+{const st=document.querySelector('#work .stack');if(st){const cs=[...st.children],d=document.createElement('div');d.className='wdots';d.setAttribute('aria-label','Projects');
+cs.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Project '+(i+1));b.onclick=()=>st.scrollTo({left:c.offsetLeft-20,behavior:'smooth'});d.append(b)});st.after(d);
+const upd=()=>{const x=st.scrollLeft+st.clientWidth/2;let k=0;cs.forEach((c,i)=>{if(c.offsetLeft<=x)k=i});[...d.children].forEach((b,i)=>b.setAttribute('aria-current',i==k))};st.addEventListener('scroll',upd,{passive:true});upd()}}
+{const c=document.querySelector('#compare details');if(c){const op=()=>{if(location.hash=='#compare')c.open=true};document.querySelectorAll('a[href="#compare"]').forEach(a=>a.addEventListener('click',()=>c.open=true));addEventListener('hashchange',op);op()}}
+document.querySelectorAll('form textarea').forEach(t=>{if(CSS.supports('field-sizing','content'))return;const f=()=>{t.style.height='auto';t.style.height=Math.min(320,t.scrollHeight+2)+'px'};t.addEventListener('input',f)});

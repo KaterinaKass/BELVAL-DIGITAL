@@ -64,7 +64,7 @@ spot(hl(.5,.08,20,6,.35),.5,.08,.32,.5,.5);}                       // faint seco
 
 G.rotation.set(.1,-.62,.02);
 let zt=1,z=1,tx=0,ty=0,cx=0,cy=0,vis=false,raf=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.z=C.aspect<1.15?14.2*1.15/C.aspect:13.6;C.updateProjectionMatrix();if(still)R.render(S,C)}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;{const k=innerWidth>1000?.95:1.15;C.position.z=(C.aspect<k?14.2*k/C.aspect:13.6)*(innerWidth<761?.87:1)}C.updateProjectionMatrix();if(still)R.render(S,C)}
 function loop(t){raf=0;cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;G.rotation.y=-.66+cx*.55;G.rotation.x=.12+cy*.32;G.rotation.z=.02-cx*.04;G.position.set(C.aspect>1?.6:.1,Math.sin(t/1100)*.16,0);z+=(zt-z)*.05;G.scale.setScalar(z);R.render(S,C);if(vis)raf=requestAnimationFrame(loop)}
 host.addEventListener('pointermove',e=>{const b=host.getBoundingClientRect(),c=cv.getBoundingClientRect();tx=(e.clientX-(c.left+c.width/2))/(b.width*.6);ty=(e.clientY-(b.top+b.height/2))/(b.height*.6);tx=Math.max(-1,Math.min(1,tx));ty=Math.max(-1,Math.min(1,ty))});
 const bgd=host.querySelector('.sbg'),calm=still;
