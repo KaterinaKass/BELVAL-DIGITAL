@@ -212,3 +212,4 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 .omap{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 22px 22px;min-height:48px;border-radius:99px;border:1px solid #f4f0e859;background:#f4f0e814;font-weight:600;font-size:15px;transition:background .3s}
 .omap:hover{background:#f4f0e833}
 @media(max-width:760px){.office{max-width:none;margin-top:32px}.ofig{aspect-ratio:16/9}.ofig .caps{left:18px;bottom:12px}.obody{padding:18px 18px 0}.omap{margin:16px 18px 18px}}
+#gl3{filter:drop-shadow(0 0 14px #bfe4ff59) drop-shadow(0 0 2px #ffffff80)}

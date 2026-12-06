@@ -20,14 +20,17 @@ const sh=new T.Shape(out.reverse());
 const h1=[P(15,12)];arc(h1,26,15.5,3.5,-90,90,24);h1.push(P(15,19));
 const h2=[P(15,27)];arc(h2,28.5,31.5,4.5,-90,90,24);h2.push(P(15,36));
 sh.holes.push(new T.Path(h1.reverse()),new T.Path(h2.reverse()));
-const D=.95,bv=.16;
-const g=new T.ExtrudeGeometry(sh,{depth:D-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:.13,bevelSegments:12,curveSegments:48});
+const D=1.1,bv=.3;
+const g=new T.ExtrudeGeometry(sh,{depth:D-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:.24,bevelSegments:14,curveSegments:48});
 g.computeBoundingBox();const bb=g.boundingBox,cx=(bb.min.x+bb.max.x)/2,cy=(bb.min.y+bb.max.y)/2;g.translate(-cx,-cy,-(D-2*bv)/2);g.computeVertexNormals();
 const W=bb.max.x-bb.min.x,H=bb.max.y-bb.min.y;
 // logo colours, painted per pixel: blue-violet stem, violet-pink top stroke, red-orange bottom stroke, bright seams between them
 const GL=`
 uniform vec3 uC[6];uniform vec3 uO;varying vec3 vP;
 float sst(float a,float b,float x){return smoothstep(a,b,x);}
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 vec3 logoCol(out float seam){float lx=(vP.x+uO.x)/uO.z+24.0,ly=24.0-(vP.y+uO.y)/uO.z;
  vec3 stem=mix(uC[0],uC[1],sst(4.0,44.0,ly)),top=mix(uC[2],uC[3],sst(12.0,38.0,lx)),bot=mix(uC[4],uC[5],sst(12.0,40.0,lx));
  float isBot=sst(23.2,23.8,ly),isBowl=sst(14.8,15.4,lx);
@@ -35,15 +38,15 @@ vec3 logoCol(out float seam){float lx=(vP.x+uO.x)/uO.z+24.0,ly=24.0-(vP.y+uO.y)/
  return mix(stem,mix(top,bot,isBot),isBowl);}
 `;
 const U={uC:{value:['#2a8cff','#7a35ff','#7a35ff','#ff3fa4','#ff2a6d','#ff8a3a'].map(c=>new T.Color(c))},uO:{value:new T.Vector3(cx,cy,s)}};
-const mat=(side,op,rough)=>{const m=new T.MeshPhysicalMaterial({side,transparent:true,opacity:op,depthWrite:false,roughness:rough,metalness:0,clearcoat:1,clearcoatRoughness:.02,iridescence:.45,iridescenceIOR:1.25,envMapIntensity:2.2,specularIntensity:1,ior:1.5});
+const mat=(side,op,rough)=>{const m=new T.MeshPhysicalMaterial({side,transparent:true,opacity:op,depthWrite:false,roughness:rough,metalness:0,clearcoat:1,clearcoatRoughness:.02,iridescence:.8,iridescenceIOR:1.25,envMapIntensity:2.8,specularIntensity:1,ior:1.5});
  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
   sh.vertexShader='varying vec3 vP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
-  sh.fragmentShader=GL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat seam;vec3 lc=logoCol(seam);diffuseColor.rgb*=lc;')
-   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=lc*1.05+vec3(seam*.55);')
-   .replace('#include <opaque_fragment>','float fr=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.2);\noutgoingLight=mix(outgoingLight,vec3(1.0),fr*.1)+lc*fr*.7;\ndiffuseColor.a=mix(diffuseColor.a,.96,max(fr,seam*.7));\n#include <opaque_fragment>')};return m};
+  sh.fragmentShader=GL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat seam;vec3 lc=logoCol(seam);diffuseColor.rgb*=mix(vec3(1.0),lc,.5);')
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat frost=vn(vP*7.0)*.6+vn(vP*19.0)*.4;float spk=step(.955,h3(floor(vP*110.0)))*sst(.55,.9,vn(vP*3.0+5.0));float crk=0.0;\ntotalEmissiveRadiance+=lc*(.06+frost*.1)+vec3(.7,.85,1.0)*(spk*1.6+crk*.18)+vec3(seam*.9);')
+   .replace('#include <opaque_fragment>','float fr=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),3.0);\noutgoingLight=outgoingLight*(.22+.9*fr)+mix(vec3(.85,.95,1.0),lc,.55)*fr*1.8;\ndiffuseColor.a=clamp(diffuseColor.a+frost*.04+spk*.7+fr*.9+seam*.5,0.0,1.0);\n#include <opaque_fragment>')};return m};
 const G=new T.Group();S.add(G);
-const back=new T.Mesh(g,mat(T.BackSide,.4,.18));back.renderOrder=1;G.add(back);
-const front=new T.Mesh(g,mat(T.FrontSide,.36,.02));front.renderOrder=2;G.add(front);
+const back=new T.Mesh(g,mat(T.BackSide,.05,.3));back.renderOrder=1;G.add(back);
+const front=new T.Mesh(g,mat(T.FrontSide,.05,.02));front.renderOrder=2;G.add(front);
 S.add(new T.AmbientLight(0xffffff,.35));const dl=new T.DirectionalLight(0xffffff,2);dl.position.set(-3,4,6);S.add(dl);
 
 // size
