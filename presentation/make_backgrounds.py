@@ -69,8 +69,8 @@ def night(im):
 sq = src('problems-square.jpg'); sq = sq.crop((0, 0, sq.width, round(sq.width * 9 / 16)))
 save(soften(cover(night(sq)), 1.6, 1.15, 1.05), 'problems')
 
-# slide 6: the Technoport entrance sign (user photo)
-save(soften(cover(src('technoport-sign.jpg')), 0.6, 1.05, 1.0), 'office-sign')
+# slide 6: the Technoport entrance sign with BELVAL DIGITAL in the company list (user photo)
+save(soften(cover(src('technoport-sign-belval-digital.jpg')), 0.4, 1.05, 1.0), 'office-sign')
 
 # slide 7 (crew): Luxembourg Learning Centre with the blast furnaces (user photo), softened behind the cards
 save(soften(cover(src('belval-learning-centre.jpg')), 3, 1.1, 1.0, 0.9), 'crew-bg')
