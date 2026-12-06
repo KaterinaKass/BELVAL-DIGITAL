@@ -25,7 +25,7 @@ BR=[('Logo','A mark people recognise, in every format you need.'),('Brand identi
 PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Movie photography','Still photos on a film set.'),('Advertising photography','Images for campaigns, products and brands.')]
 
 WK='redesign2 lang3 booking3 analytics3 hosting3 cyber3 logo3 identity3 print3'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
-VK='seo local geo2 gads2 meta2 linkedin2 tiktok2 email2 press'.split();DK='film evideo socialc reel motion shoot studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
+VK='seo local geo2 gads2 meta2 linkedin2 tiktok2 email2 press'.split();DK='film evideo social3 reel motion shoot studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(6,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
 def im(k,alt='',w=900,h=675,cls='',eager=False): return f'<img class="{cls}" src="assets/img/p/{k}.webp" alt="{e(alt,True)}" width="{w}" height="{h}" '+('fetchpriority="high">' if eager else 'loading="lazy" decoding="async">')
