@@ -192,3 +192,16 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
  .cmp tbody tr:hover{background:none}
  .cmp .tx{font-size:12px;line-height:1.2}
 }
+/* office card with the Technoport photo */
+.office{padding:0!important;overflow:hidden;max-width:460px}
+.ofig{position:relative;aspect-ratio:16/10;margin:0}
+.ofig img{width:100%;height:100%;object-fit:cover;display:block}
+.ofig:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#1d2a6ecc)}
+.ofig .caps{position:absolute;left:22px;bottom:14px;z-index:1;color:#fff;margin:0}
+.opin{position:absolute;left:79.5%;top:56%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ff3fa4;box-shadow:0 0 0 4px #ff3fa455;z-index:1;animation:opin 2s ease-out infinite}
+@keyframes opin{70%{box-shadow:0 0 0 14px #ff3fa400}100%{box-shadow:0 0 0 0 #ff3fa400}}
+.obody{display:flex;gap:14px;align-items:flex-start;padding:20px 22px 4px}
+.opi{width:22px;height:22px;flex:none;margin-top:3px;fill:none;stroke:#ffab4a;stroke-width:1.8}
+.office address{margin-top:0;font-size:1.05rem;line-height:1.5}
+.office .tl{padding:6px 22px 20px 58px!important;display:inline-flex}
+@media(prefers-reduced-motion:reduce){.opin{animation:none}}
