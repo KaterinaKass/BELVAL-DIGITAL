@@ -272,3 +272,31 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 .gcard .tag,.gcard .stat{transform:none!important;background:linear-gradient(160deg,#ffffff38,#ffffff12 60%,#ffffff1f)!important;border:1px solid #ffffff66!important;
  box-shadow:inset 0 1.5px 0 #ffffffcc,inset 0 -1px 0 #ffffff33,inset 0 0 18px #ffffff1a,0 0 24px -6px #ffffff40!important}
 .gcard .tag{text-shadow:none}
+/* header cart */
+.cart{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin-left:auto;margin-right:10px;color:inherit;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);transition:background .3s,box-shadow .3s}
+.cart:hover{background:color-mix(in srgb,currentColor 10%,transparent);box-shadow:0 0 18px -4px #7a5cff99}
+.cart svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cn{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:linear-gradient(135deg,#ff3fa4,#7a35ff);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.cn.pop{animation:cpop .45s var(--ease)}
+@keyframes cpop{40%{transform:scale(1.35)}}
+header .btn.hc{margin-left:0}
+@media(max-width:1000px){.cart{margin-right:6px;width:42px;height:42px}}
+/* order page */
+.opage .osec{padding:clamp(130px,14vw,180px) 0 clamp(70px,8vw,110px);min-height:100vh}
+.ohead{max-width:720px}.ohead h1{font-size:clamp(2.6rem,1.6rem + 4vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:14px 0 18px}
+.ogrid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:44px;align-items:start}
+.ocard{background:linear-gradient(160deg,#f4f0e826,#f4f0e80d);border:1px solid #f4f0e838;border-radius:var(--r);padding:28px}
+.otop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}.otop span{color:#f4f0e8b3;font-size:14px}
+.olist{list-style:none;padding:0;margin:0}
+.olist li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"c b" "n b";gap:2px 16px;align-items:center;padding:14px 0;border-top:1px solid #f4f0e826}
+.oc{grid-area:c;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f4f0e899}.on{grid-area:n;font-weight:600;font-size:17px}
+.orm{grid-area:b;background:none;border:1px solid #f4f0e84d;color:inherit;border-radius:99px;padding:8px 14px;font-size:13.5px;cursor:pointer;transition:background .25s}.orm:hover{background:#f4f0e81f}
+.oempty p{margin-bottom:16px;color:#f4f0e8cc}.omore{display:inline-flex;margin-top:18px}
+.oform{display:grid;gap:14px}.oform label{display:grid;gap:6px;font-size:14px}.oform em{font-style:normal;color:#f4f0e899}
+.oform input,.oform textarea{width:100%;border-radius:14px;border:1px solid transparent;background:var(--ivoire);color:var(--ink);padding:13px 15px;font:inherit}
+.oform textarea{min-height:110px;resize:vertical}.oform small{color:#f4f0e8b3;line-height:1.45}.oform .btn{width:100%}
+.osteps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.osteps li{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:18px;background:#f4f0e812;border:1px solid #f4f0e826;font-size:14.5px}.osteps b{color:#ffab4a}
+@media(max-width:860px){.ogrid{grid-template-columns:1fr}.osteps{grid-template-columns:1fr 1fr}.ocard{padding:22px 18px}}
+@media(max-width:420px){.osteps{grid-template-columns:1fr}}
+form .btn.bl{color:#fff!important}

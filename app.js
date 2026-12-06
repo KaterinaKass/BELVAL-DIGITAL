@@ -1,7 +1,7 @@
-(()=>{const me=document.currentScript,q=(s,r=document)=>[...r.querySelectorAll(s)],$=i=>document.getElementById(i),set=new Set(),bar=$('bar'),h=document.querySelector('header'),nav=$('nav'),bg=document.querySelector('.burger');let seen=false;
+(()=>{const me=document.currentScript,q=(s,r=document)=>[...r.querySelectorAll(s)],$=i=>document.getElementById(i),set=new Set((()=>{try{return JSON.parse(localStorage.getItem('bdOrder')||'[]')}catch(e){return[]}})()),bar=$('bar'),h=document.querySelector('header'),nav=$('nav'),bg=document.querySelector('.burger');let seen=false;
 const draw=()=>{q('.add').forEach(b=>{const on=set.has(b.dataset.k);b.setAttribute('aria-pressed',on);b.textContent=on?'Added ✓':b.dataset.label});
 $('picked').replaceChildren(...(set.size?[...set].map(k=>{const b=document.createElement('button');b.type='button';b.textContent=k+' ×';b.setAttribute('aria-label','Remove '+k);b.onclick=()=>{set.delete(k);draw()};return b}):[Object.assign(document.createElement('span'),{textContent:'Nothing added yet. You can still write to us.'})]));
-$('n').textContent=set.size+(set.size==1?' item':' items');bar.classList.toggle('on',set.size>0&&!seen)};
+$('n').textContent=set.size+(set.size==1?' item':' items');try{localStorage.setItem('bdOrder',JSON.stringify([...set]))}catch(e){}{const c=$('cn');c.textContent=set.size;c.hidden=!set.size;$('cart').setAttribute('aria-label','Your order, '+set.size+(set.size==1?' item':' items'));c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}bar.classList.toggle('on',set.size>0&&!seen)};
 q('.add').forEach(b=>b.onclick=()=>{set.has(b.dataset.k)?set.delete(b.dataset.k):set.add(b.dataset.k);draw()});
 q('[data-pick]').forEach(a=>a.addEventListener('click',()=>{set.add(a.dataset.pick);draw()}));
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;draw()}).observe($('order'));
