@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEAM = os.path.join(HERE, 'scenes', 'src', 'team')
 MARKS = os.path.join(HERE, 'tools', 'facemarks')
 W, H = 1032, 1200            # crew card, 2.8 x 3.25 in
-EYE_CHIN, EYE_Y = 301, 420   # eyes to chin this many px, eyes at this height on the card
+EYE_CHIN, EYE_Y = 282, 420   # eyes to chin this many px, eyes at this height on the card
 
 PEOPLE = {'ekaterina': 'ekaterina.jpg', 'jeanpaul': 'jeanpaul.jpg', 'denis': 'denis.jpg', 'anastasia': 'anastasia.jpg'}
 

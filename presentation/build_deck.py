@@ -429,8 +429,8 @@ def s_loadout(prs, p, n=5):
     text(sl, x, 2.55, 1.35, 0.28, 'READY PACKAGE', size=9, font=SB, color=MUTE, track=0.16, anchor=MIDDLE)
     x += 1.35; x += chip(sl, x, 2.53, p['package'], fill=IVORY, size=9.5) + 0.1
     chip(sl, x, 2.53, p['package_note'], size=9.5)
-    ck(sl, 0.88, 2.98, GREEN, size=0.21); text(sl, 1.17, 2.95, 3.6, 0.28, 'Fits the budget: ' + p['facts'][0][1], size=12, font=SB)
-    ck(sl, 4.45, 2.98, GREEN, size=0.21); text(sl, 4.74, 2.95, 3.6, 0.28, 'Website live in about one week', size=12, font=SB)
+    ck(sl, 0.88, 2.98, GREEN, size=0.21); text(sl, 1.17, 2.945, 3.6, 0.28, 'Fits the budget: ' + p['facts'][0][1], size=12, font=SB, anchor=MIDDLE)
+    ck(sl, 4.45, 2.98, GREEN, size=0.21); text(sl, 4.74, 2.945, 3.6, 0.28, 'Website live in about one week', size=12, font=SB, anchor=MIDDLE)
     # service cards: big photo, one-line title (shrunk to fit), credit underneath
     cw, ch, gap, gy = 2.62, 1.72, 0.12, 0.14
     for i, (ic, t, who) in enumerate(p['loadout']):
