@@ -425,3 +425,13 @@ form .btn.bl{color:#fff!important}
 .office .obody{padding:22px 26px 2px!important}
 .office .omap{margin-left:26px!important;padding-left:0!important}
 @media(min-width:761px){.office .ofig{aspect-ratio:16/8.4!important}.office .ofig img{object-position:50% 55%}.office .obody{padding:18px 24px 0!important}.office .omap{margin:14px 24px 20px!important}}
+/* contact: compact map link, columns of equal height */
+.office .omap{display:inline-flex!important;align-self:flex-start;min-height:40px;padding:0 18px!important;margin:16px 20px 18px!important;font-size:14px;gap:8px}
+.office{display:flex;flex-direction:column}
+@media(min-width:761px){
+ #order .two.top{align-items:stretch}
+ #order .two>.rv:first-child{display:flex;flex-direction:column}
+ #order .office{flex:1;max-width:none}
+ #order .office .ofig{flex:1;aspect-ratio:auto!important;min-height:220px}
+ #order .office .ofig img{position:absolute;inset:0}
+}
