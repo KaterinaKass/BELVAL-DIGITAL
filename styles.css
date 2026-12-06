@@ -418,3 +418,9 @@ form .btn.bl{color:#fff!important}
  #photo .strip .in{display:none}
  #photo .head{margin-bottom:24px}
 }
+@media(max-width:760px){#studio .n1{left:70%;top:14%;width:20%}#studio .n2{left:23%}}
+/* office card: whole photo, more breathing room */
+.ofig,.office .ofig{aspect-ratio:940/675!important}
+.ofig img{object-position:50% 50%}
+.office .obody{padding:22px 26px 2px!important}
+.office .omap{margin-left:26px!important;padding-left:0!important}
