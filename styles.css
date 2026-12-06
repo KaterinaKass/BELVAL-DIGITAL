@@ -315,7 +315,7 @@ form .btn.bl{color:#fff!important}
 .pkv svg{stroke-width:1.9;filter:drop-shadow(0 1px 3px #0000004d)}
 /* calm card hovers in Packages: no jumping, soft glow */
 .pack{transition:box-shadow .6s var(--ease),outline-color .6s}
-.pack:hover{translate:none!important;box-shadow:0 0 0 2px #ffffff66,0 28px 70px -24px #7a35ffaa!important}
+.pack:hover{translate:none!important;box-shadow:0 28px 70px -24px #7a35ff99!important;outline:0!important}
 .pack:hover .pkv img,.pack .pkv{scale:1}
 .nfx .num,.nfx .num.hot,.nfx.trk .num:not(.hot){transform:none!important;translate:none!important}
 /* Our Work on phones: swipe carousel instead of a long stack */
