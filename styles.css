@@ -236,3 +236,10 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes bshine{0%,62%{left:-60%}100%{left:130%}}
 @keyframes bflow{to{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){:is(.btn.bl,.add.full,header.on .btn,.btn.iv,form .btn):after{animation:none;display:none}:is(.btn.bl,.add.full,header.on .btn){animation:none}}
+/* calm hovers: buttons stay in place and glow */
+.btn,.add{translate:none!important;transition:background .35s,color .35s,border-color .35s,box-shadow .35s,filter .35s}
+:is(.btn.bl,.add.full,header.on .btn):hover{filter:brightness(1.12);box-shadow:0 0 0 1px #ffffff40,0 0 22px 2px #6a5cffaa,0 10px 30px -8px #7a35ffcc}
+:is(.btn.iv,form .btn):hover{box-shadow:0 0 0 1px #ffffff80,0 0 24px 2px #ffffff66}
+.btn.out:hover{box-shadow:0 0 20px 1px #ffffff40;border-color:#fff}
+.add:not(.full):hover{box-shadow:0 0 18px 1px #3d5bff66}
+:is(.btn,.tl,.cat):hover .ar{translate:3px 0}
