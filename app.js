@@ -44,7 +44,6 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserv
 if(calm){P[1].classList.add('won');return}
 const T=[2400,3600,1100,1100,1100,1100];let n=0;const show=()=>P[n].classList.add('won'),next=()=>{if(!document.hidden){const o=P[n];o.classList.remove('won');o.classList.add('woff');setTimeout(()=>{o.style.display='none';o.classList.remove('woff');o.offsetWidth;o.style.display=''},720);n=(n+1)%P.length;setTimeout(show,180)}setTimeout(next,T[n])};setTimeout(show,450);setTimeout(next,T[0]+900)})();
 // glass card video: plays only while it is on screen
-(()=>{const v=$('gv');if(calm||navigator.connection&&navigator.connection.saveData)return;new IntersectionObserver(([e])=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}).observe(v)})();
 // portfolio: cards slide over each other
 const pj=q('.pj');if(!calm){const st=()=>{if(innerWidth<861)return;pj.forEach((p,i)=>{const n=pj[i+1];if(!n)return;const h=p.offsetHeight,k=Math.max(0,Math.min(1,1-(n.getBoundingClientRect().top-parseFloat(getComputedStyle(n).top))/h));p.style.scale=1-k*.07;p.style.setProperty('--d',k*.55)})};addEventListener('scroll',st,{passive:true});st()}
 // studio: stars that twinkle slowly
@@ -80,6 +79,6 @@ if(!fine||calm)return;
 {const g=document.querySelector('.nums'),cs=q('.num',g);g.classList.add('nfx');cs.forEach(c=>c.append(Object.assign(document.createElement('i'),{className:'nglare'})));
 g.addEventListener('pointermove',e=>{cs.forEach(c=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,on=x>=0&&y>=0&&x<=r.width&&y<=r.height;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');c.style.setProperty('--rx',on?((y/r.height-.5)*-8).toFixed(2)+'deg':'0deg');c.style.setProperty('--ry',on?((x/r.width-.5)*10).toFixed(2)+'deg':'0deg');c.classList.toggle('hot',on)});g.classList.add('trk')});
 g.addEventListener('pointerleave',()=>{g.classList.remove('trk');cs.forEach(c=>{c.classList.remove('hot');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})}
-const gc=$('gcard');$('hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gc.style.transform=`perspective(1000px) rotateY(${x*16-5}deg) rotateX(${-y*12}deg)`;silk.m=[x,y]});
+$('hero').addEventListener('pointermove',e=>{silk.m=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]});
 q('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.28}px`});b.addEventListener('pointerleave',()=>b.style.translate='0px')});
 })();
