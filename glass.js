@@ -24,17 +24,23 @@ const D=.95,bv=.16;
 const g=new T.ExtrudeGeometry(sh,{depth:D-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:.13,bevelSegments:12,curveSegments:48});
 g.computeBoundingBox();const bb=g.boundingBox,cx=(bb.min.x+bb.max.x)/2,cy=(bb.min.y+bb.max.y)/2;g.translate(-cx,-cy,-(D-2*bv)/2);g.computeVertexNormals();
 const W=bb.max.x-bb.min.x,H=bb.max.y-bb.min.y;
-// colours of the logo: blue-violet stem, violet-pink top bowl, red-orange bottom bowl
-const hx=c=>new T.Color(c),c1=[hx('#2a8cff'),hx('#7a35ff')],c2=[hx('#7a35ff'),hx('#ff3fa4')],c3=[hx('#ff2a6d'),hx('#ffab4a')];
-const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-const pos=g.attributes.position,col=[],tmp=new T.Color();
-for(let i=0;i<pos.count;i++){const lx=(pos.getX(i)+cx)/s+24,ly=24-(pos.getY(i)+cy)/s;
- const stem=c1[0].clone().lerp(c1[1],ss(4,44,ly)),top=c2[0].clone().lerp(c2[1],ss(12,38,lx)),bot=c3[0].clone().lerp(c3[1],ss(12,40,lx));
- const bowl=top.lerp(bot,ss(21,26,ly));tmp.copy(stem).lerp(bowl,ss(13,18,lx));col.push(tmp.r,tmp.g,tmp.b)}
-g.setAttribute('color',new T.Float32BufferAttribute(col,3));
-// clear glass: see-through faces, bright fresnel edges, logo colours inside
-const mat=(side,op,rough)=>{const m=new T.MeshPhysicalMaterial({vertexColors:true,side,transparent:true,opacity:op,depthWrite:false,roughness:rough,metalness:0,clearcoat:1,clearcoatRoughness:.02,iridescence:.45,iridescenceIOR:1.25,envMapIntensity:2.2,specularIntensity:1,ior:1.5});
- m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor.rgb*1.05;').replace('#include <opaque_fragment>','float fr=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.2);\noutgoingLight=mix(outgoingLight,vec3(1.0),fr*.1)+vColor.rgb*fr*.7;\ndiffuseColor.a=mix(diffuseColor.a,.96,fr);\n#include <opaque_fragment>')};return m};
+// logo colours, painted per pixel: blue-violet stem, violet-pink top stroke, red-orange bottom stroke, bright seams between them
+const GL=`
+uniform vec3 uC[6];uniform vec3 uO;varying vec3 vP;
+float sst(float a,float b,float x){return smoothstep(a,b,x);}
+vec3 logoCol(out float seam){float lx=(vP.x+uO.x)/uO.z+24.0,ly=24.0-(vP.y+uO.y)/uO.z;
+ vec3 stem=mix(uC[0],uC[1],sst(4.0,44.0,ly)),top=mix(uC[2],uC[3],sst(12.0,38.0,lx)),bot=mix(uC[4],uC[5],sst(12.0,40.0,lx));
+ float isBot=sst(23.2,23.8,ly),isBowl=sst(14.8,15.4,lx);
+ seam=max(1.0-sst(0.0,.45,abs(ly-23.5)),0.0)*isBowl+ (1.0-sst(0.0,.45,abs(lx-15.1)))*(1.0-sst(39.5,41.0,ly))*sst(7.0,8.5,ly);
+ return mix(stem,mix(top,bot,isBot),isBowl);}
+`;
+const U={uC:{value:['#2a8cff','#7a35ff','#7a35ff','#ff3fa4','#ff2a6d','#ff8a3a'].map(c=>new T.Color(c))},uO:{value:new T.Vector3(cx,cy,s)}};
+const mat=(side,op,rough)=>{const m=new T.MeshPhysicalMaterial({side,transparent:true,opacity:op,depthWrite:false,roughness:rough,metalness:0,clearcoat:1,clearcoatRoughness:.02,iridescence:.45,iridescenceIOR:1.25,envMapIntensity:2.2,specularIntensity:1,ior:1.5});
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+  sh.vertexShader='varying vec3 vP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
+  sh.fragmentShader=GL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat seam;vec3 lc=logoCol(seam);diffuseColor.rgb*=lc;')
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=lc*1.05+vec3(seam*.55);')
+   .replace('#include <opaque_fragment>','float fr=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.2);\noutgoingLight=mix(outgoingLight,vec3(1.0),fr*.1)+lc*fr*.7;\ndiffuseColor.a=mix(diffuseColor.a,.96,max(fr,seam*.7));\n#include <opaque_fragment>')};return m};
 const G=new T.Group();S.add(G);
 const back=new T.Mesh(g,mat(T.BackSide,.4,.18));back.renderOrder=1;G.add(back);
 const front=new T.Mesh(g,mat(T.FrontSide,.36,.02));front.renderOrder=2;G.add(front);
