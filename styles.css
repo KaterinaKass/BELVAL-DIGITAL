@@ -398,3 +398,9 @@ form .btn.bl{color:#fff!important}
 @media(max-width:760px){.how li:not(:last-child):after{top:54px;bottom:6px;left:22px;right:auto;width:4px;height:auto;
  -webkit-mask:radial-gradient(circle,#000 1.4px,transparent 1.9px) 50% 0/4px 9px repeat-y;mask:radial-gradient(circle,#000 1.4px,transparent 1.9px) 50% 0/4px 9px repeat-y}}
 .h2g{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:.26em}
+/* arrow: same gap top, bottom and right */
+.cmp summary:after{margin-right:-9px}
+@media(max-width:760px){.cmp summary:after{margin-right:-7px}}
+/* no lonely last word in subtitles */
+.lead,.head p,section p{text-wrap:pretty}
+.lead{text-wrap:balance}
