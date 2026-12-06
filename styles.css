@@ -354,3 +354,34 @@ form .btn.bl{color:#fff!important}
 .pack.pk4 .add.full{--x:#ff2a6d;--y:#ff5a5a;--z:#ff8a3a}
 .pack .add.full{background:linear-gradient(110deg,var(--x) 0%,var(--y) 40%,var(--z) 70%,var(--x) 100%) 0 0/250% 100%!important;box-shadow:0 8px 24px -10px var(--y)!important}
 .pack .add.full:hover{background-position:100% 0!important;filter:brightness(1.08);box-shadow:0 0 22px 2px color-mix(in srgb,var(--y) 60%,transparent),0 10px 30px -8px var(--y)!important}
+/* How it works: connected timeline */
+.how{border-top:0;padding-top:0}
+.how .caps{margin-bottom:26px}
+.how ol{gap:0;counter-reset:none}
+.how li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding-right:24px}
+.how .nd{--c1:#2a8cff;--c2:#7a35ff;position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
+ background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 #ffffff80,inset 0 -6px 14px #00000026,0 12px 28px -10px var(--c2);transition:transform .5s var(--ease),box-shadow .5s}
+.how .nd:before{content:"";position:absolute;inset:4px;border-radius:50%;background:linear-gradient(180deg,#ffffff59,#ffffff00 55%)}
+.how .nd b{position:relative;color:#fff;font-size:1.05rem;font-weight:800;letter-spacing:-.01em}
+.how li:nth-child(2) .nd{--c1:#7a35ff;--c2:#c13cff}.how li:nth-child(3) .nd{--c1:#ff3fa4;--c2:#ff2a6d}.how li:nth-child(4) .nd{--c1:#ff5a6d;--c2:#ffab4a}
+.how li:not(:last-child):after{content:"";position:absolute;top:28px;left:58px;right:0;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,var(--a1,#2a8cff),var(--a2,#7a35ff));transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) calc(.35s + var(--i)*.35s)}
+.how li:nth-child(2):after{--a1:#7a35ff;--a2:#ff3fa4}.how li:nth-child(3):after{--a1:#ff3fa4;--a2:#ff5a6d}
+.how.in li:after{transform:none}
+.how li:hover .nd{transform:scale(1.06);box-shadow:inset 0 1px 0 #ffffff80,inset 0 -6px 14px #00000026,0 0 0 6px color-mix(in srgb,var(--c2) 18%,transparent),0 14px 30px -10px var(--c2)}
+.how strong{font-size:1.1rem;margin-bottom:4px}
+@media(max-width:760px){
+ .how ol{grid-template-columns:1fr;gap:0}
+ .how li{flex-direction:row;align-items:flex-start;gap:16px;padding:0 0 26px}
+ .how li:last-child{padding-bottom:0}
+ .how .nd{width:48px;height:48px;flex:none}
+ .how li:not(:last-child):after{top:48px;bottom:0;left:23px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--a1,#2a8cff),var(--a2,#7a35ff));transform:scaleY(0);transform-origin:top}
+ .how.in li:after{transform:none}
+ .how span{padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.how li:after{transform:none!important;transition:none}}
+/* calm package buttons: no flow, no shine, no ring */
+.pack .add.full{animation:none!important;background-size:100% 100%!important;background:linear-gradient(110deg,var(--x),var(--z))!important;box-shadow:0 6px 18px -10px var(--y)!important;outline:0!important;border:0!important;transition:filter .35s var(--ease),box-shadow .35s var(--ease)!important}
+.pack .add.full:after{display:none!important}
+.pack .add.full:hover,.pack .add.full:focus-visible{filter:brightness(.94) saturate(1.05);box-shadow:0 8px 22px -10px var(--y)!important;background-position:0 0!important}
+.how .nd{font-style:normal}
