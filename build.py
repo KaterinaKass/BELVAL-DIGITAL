@@ -94,7 +94,6 @@ CART='<a class="cart" id="cart" href="order.html" aria-label="Your order"><svg v
 NAV=[('services','Services'),('packages','Packages'),('work','Portfolio'),('studio','Studio'),('faq','FAQ')]
 k1=head('SERVICES','Everything your business needs online.','We are a fast, creative digital studio powered by AI, for small businesses, startups and independent professionals in Luxembourg.')
 k2=kick('PACKAGES');
-k4=head('BRANDING','Look like one company everywhere.','From your website to your business card.')
 k5=head('WEB','Choose your website.','Standard sites with a clear scope take about a week. Larger sites need more time.')
 k6=head('PORTFOLIO','Our work.','Websites we are proud of.')
 WORK=[('byborg2','Byborg Enterprises','Online entertainment','A company with a story.','Company website with cinematic visuals and one guided story from top to bottom.',['Company website','Motion'],'www.byborgenterprises.com','https://www.byborgenterprises.com/',('#141a3c','#c2352f'),(800,709)),
