@@ -469,3 +469,7 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 }
 .picked button .pnm,.picked button .px{color:var(--bleu)}
 .ocard .omore{padding-left:0!important;margin-left:0!important}
+/* Google Maps: plain link with arrow */
+.office .omap{border:0!important;background:none!important;min-height:0!important;padding:0!important;margin:14px 22px 18px!important;border-radius:0;font-size:15px;font-weight:600;gap:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#f4f0e866}
+.office .omap:hover{text-decoration-color:#fff}
+.office .omap .ar{transition:translate .3s var(--ease)}.office .omap:hover .ar{translate:3px 0}
