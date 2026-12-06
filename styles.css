@@ -340,3 +340,10 @@ form .btn.bl{color:#fff!important}
 .chips li{border:0!important;border-radius:0;padding:0!important;background:none!important;opacity:.82;display:flex;align-items:center;gap:7px}
 .chips li:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7;flex:none}
 .site .ci .add,.site .ci .btn{width:100%;justify-content:center}
+/* Compare row: even, slim padding */
+.cmp{padding-top:0!important;padding-bottom:0!important}.cmp[open]{padding-bottom:20px!important}
+.cmp summary,.cmp:not([open]) summary{padding:18px 0!important}
+.cmp summary .cmph{margin:0!important;line-height:1.2}
+@media(max-width:760px){.cmp summary,.cmp:not([open]) summary{padding:14px 0!important}}
+/* Video section: buttons as wide as the card on phones */
+@media(max-width:760px){#video .add,#video .btn{width:100%;justify-content:center}}
