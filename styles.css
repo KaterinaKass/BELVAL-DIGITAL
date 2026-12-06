@@ -405,3 +405,16 @@ form .btn.bl{color:#fff!important}
 .lead,.head p,section p{text-wrap:pretty}
 .lead{text-wrap:balance}
 @media(max-width:760px){#vmore,button[id$="more"]{width:100%;justify-content:center}}
+/* cart badge without white ring */
+.cn{box-shadow:none!important}
+/* Photo packages on phones: compact swipe row */
+@media(max-width:760px){
+ #photo .strips{display:flex!important;height:auto!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-20px;padding:2px 20px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+ #photo .strips::-webkit-scrollbar{display:none}
+ #photo .strip,#photo .strip.on{flex:0 0 42%!important;min-height:0!important;height:250px;scroll-snap-align:start;border-radius:20px}
+ #photo .strip>img{min-width:0;width:100%;left:0;translate:none}
+ #photo .strip:after{inset:45% 0 0}
+ #photo .strip h3,#photo .strip.on h3{writing-mode:horizontal-tb!important;rotate:none!important;left:14px!important;right:14px;bottom:14px!important;margin:0!important;font-size:17px!important;white-space:normal}
+ #photo .strip .in{display:none}
+ #photo .head{margin-bottom:24px}
+}
