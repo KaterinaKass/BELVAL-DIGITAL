@@ -24,7 +24,7 @@ VID=[('Professional video','A film about your company, product or team.'),('Even
 BR=[('Logo','A mark people recognise, in every format you need.'),('Brand identity','Logo, colours, fonts and simple rules for using them.'),('Print and digital design','Business cards, flyers, signs and social templates.')]
 PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Movie photography','Still photos on a film set.'),('Advertising photography','Images for campaigns, products and brands.')]
 
-WK='redesign2 lang booking analytics hosting2 cyber'.split();BK='logo identity print'.split();PKK='p1 p2 p3 p4'.split()
+WK='redesign2 lang booking analytics hosting2 cyber'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
 VK='seo local geo2 gads2 meta2 linkedin2 tiktok2 email2 press'.split();DK='film evideo socialc reel motion shoot studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(6,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
@@ -55,7 +55,7 @@ def wheel(ps):
     return f'<span class="l l2 wheel" aria-hidden="true">{o}</span>'
 chips=lambda l:'<ul class="chips">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
 CATS=[('cweb','websites','Websites','A clear site that brings you clients.',['Landing pages','Business sites','Conferences','Portfolios','Online booking'],'A laptop lit in blue, violet and orange'),
-('cbrand','branding','Branding','One look everywhere.',['Logo','Brand identity','Print and digital'],'A fan of colour samples'),
+('brandkit','branding','Branding','One look everywhere.',['Logo','Brand identity','Print and digital'],'Belval Digital branded notebook, business cards, pens and stickers'),
 ('cvis','visibility','Visibility','Be found on Google, social media and AI search.',['SEO','Google Ads','Meta Ads','AI search','Local press'],'An eye in pink and blue light'),
 ('cvid','video','Video and content','Films and posts people want to watch.',['Company films','Events','Short videos','Motion design'],'A cinema camera in neon light'),
 ('cpho','photo','Photography','Portraits, events, products and places.',['Portraits','Events','Architecture','Aerial','Advertising'],'A camera in violet light')]
