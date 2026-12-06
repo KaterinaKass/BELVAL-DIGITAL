@@ -59,8 +59,7 @@ const far=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$('st
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 q('.rv,.ph').forEach(x=>{x.classList.add('rv');const i=[...x.parentNode.children].indexOf(x);x.style.setProperty('--dl',(i%4)*80+'ms');rv.observe(x)});
 // visibility: the picture follows the row
-const rows=q('.vrow'),panes=q('.pane'),pick=i=>{rows.forEach((r,j)=>r.classList.toggle('on',i==j));panes.forEach((p,j)=>p.classList.toggle('on',i==j))};
-rows.forEach((r,i)=>{r.addEventListener('pointerenter',()=>pick(i));r.addEventListener('focusin',()=>pick(i))});
+{const b=$('vmore');if(b)b.addEventListener('click',()=>{$('vcards').classList.add('all');b.parentNode.remove();const f=document.querySelector('.vmore');if(f)f.querySelector('button').focus({preventScroll:true})})}
 // photo strips: first one open
 const st=q('.strip'),open=s=>st.forEach(x=>x.classList.toggle('on',x==s));st.forEach(s=>{s.addEventListener('pointerenter',()=>open(s));s.addEventListener('focusin',()=>open(s));s.addEventListener('click',()=>open(s))});open(st[0]);
 // photo packages: click a card to open its gallery below
