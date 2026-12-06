@@ -30,12 +30,12 @@ vec3 strokeCol(){vec2 L=vec2((vP.x+uO.x)/uO.z+24.0,24.0-(vP.y+uO.y)/uO.z),d=uG.z
 const G=new T.Group();S.add(G);
 parts.forEach((p,i)=>{const g=geos[i];g.translate(-cx,-cy,-(D-2*bv)/2+p[5]);g.computeVertexNormals();
  const U={uA:{value:new T.Color(p[1])},uB:{value:new T.Color(p[2])},uG:{value:new T.Vector4(p[3][0],p[3][1],p[4][0],p[4][1])},uO:{value:new T.Vector3(cx,cy,s)}};
- const m=new T.MeshPhysicalMaterial({transparent:false,opacity:1,roughness:.03,metalness:0,clearcoat:1,clearcoatRoughness:.02,iridescence:.35,iridescenceIOR:1.3,envMapIntensity:2.4,specularIntensity:1});
+ const m=new T.MeshPhysicalMaterial({transparent:false,opacity:1,roughness:.03,metalness:0,clearcoat:1,clearcoatRoughness:.02,iridescence:.15,iridescenceIOR:1.3,envMapIntensity:1.1,specularIntensity:1});
  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
   sh.vertexShader='varying vec3 vP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
-  sh.fragmentShader=GL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 lc=strokeCol();diffuseColor.rgb=lc;')
-   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat fz=abs(dot(normalize(normal),normalize(vViewPosition)));totalEmissiveRadiance+=lc*(.45+.35*fz);')
-   .replace('#include <opaque_fragment>','float fr=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.5);\noutgoingLight+=mix(lc,vec3(1.0),.6)*fr*.9;\n#include <opaque_fragment>')};
+  sh.fragmentShader=GL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 lc=strokeCol();lc=clamp(mix(vec3(dot(lc,vec3(.333))),lc,1.35),0.0,1.0);diffuseColor.rgb=lc;')
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat fz=abs(dot(normalize(normal),normalize(vViewPosition)));totalEmissiveRadiance+=lc*(.6+.35*fz);')
+   .replace('#include <opaque_fragment>','float fr=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.5);\noutgoingLight+=mix(lc,vec3(1.0),.3)*fr*.6;\n#include <opaque_fragment>')};
  const me=new T.Mesh(g,m);me.renderOrder=i;G.add(me)});
 S.add(new T.AmbientLight(0xffffff,.35));const dl=new T.DirectionalLight(0xffffff,2);dl.position.set(-3,4,6);S.add(dl);
 
