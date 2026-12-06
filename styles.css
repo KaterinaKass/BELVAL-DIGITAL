@@ -424,3 +424,4 @@ form .btn.bl{color:#fff!important}
 .ofig img{object-position:50% 50%}
 .office .obody{padding:22px 26px 2px!important}
 .office .omap{margin-left:26px!important;padding-left:0!important}
+@media(min-width:761px){.office .ofig{aspect-ratio:16/8.4!important}.office .ofig img{object-position:50% 55%}.office .obody{padding:18px 24px 0!important}.office .omap{margin:14px 24px 20px!important}}
