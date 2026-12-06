@@ -65,7 +65,7 @@ function loop(t){raf=0;
  G.rotation.set(rx+ty*.35+(calm?0:Math.sin(f*.8)*.06),ry+tx*.6+(calm?0:Math.sin(f*.55)*.22),calm?0:Math.sin(f*.7)*.03);
  G.position.y=calm?0:Math.sin(f*1.1)*.1;G.updateMatrixWorld();R.render(S,C);
  if(cw){const a=proj(...A),b=proj(...B),a0=proj(...A,I),b0=proj(...B,I);
- tag.style.translate=`${(a[0]-a0[0]).toFixed(1)}px ${(a[1]-a0[1]).toFixed(1)}px`;stat.style.translate=`${(b[0]-b0[0]).toFixed(1)}px ${(b[1]-b0[1]).toFixed(1)}px`}
+ const cl=v=>Math.max(-28,Math.min(28,v)).toFixed(1);tag.style.translate=`${cl(a[0]-a0[0])}px ${cl(a[1]-a0[1])}px`;stat.style.translate=`${cl(b[0]-b0[0])}px ${cl(b[1]-b0[1])}px`}
  if(on)raf=requestAnimationFrame(loop)}
 new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
 card.classList.add('live');

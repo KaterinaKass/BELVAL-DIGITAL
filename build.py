@@ -114,7 +114,7 @@ H=f"""<!doctype html>
 <main>
 <section class="hero" id="hero"><canvas id="silk" aria-hidden="true"></canvas><div class="veil"></div><div class="wrap hin"><p class="caps">Belval Digital <i>/</i> Digital studio <i>/</i> Luxembourg</p>
 <h1 aria-label="Your Business Online in Just One Week">{letters('Your Business','l1')}{wheel([('Online','a'),('In Just One Week','wk'),('On Google','s'),('On social media','s'),('On video','s'),('In AI search','s')])}</h1>
-<div class="hlow"><div><p class="lead">From concept to a professional digital presence, powered by AI and creative thinking.</p><div class="row">{CTA.format('iv')}<a class="btn out" href="#packages">See the packages</a></div></div>
+<div class="hlow"><div><p class="lead">From concept to a professional digital presence, powered by AI and creative thinking.</p><div class="row">{CTA.format('iv')}</div></div>
 <div class="gcard" id="gcard"><span class="tag">FAST / CREATIVE / VISIBLE</span><div class="gv"><canvas id="gl3" role="img" aria-label="3D glass block with the Belval Digital logo. Drag to turn it."></canvas><div class="gfb">{LOGO}</div></div><div class="stat"><b>1</b><span>week: our target for standard websites with a clear scope</span></div></div></div></div>
 <div class="wrap hfoot"><span class="scr caps"><i></i>Scroll down</span><ul><li>Websites and branding</li><li>Google and AI search</li><li>Photo and video studio</li><li>Technoport, Belval</li></ul></div></section>
 <section id="services"><div class="wrap">{k1}</div><div class="mq" aria-hidden="true"><div>{mq}{mq}</div></div><div class="wrap"><div class="cats">{cats}</div><div class="how rv"><p class="caps">How it works</p><ol>{steps}</ol></div></div></section>
