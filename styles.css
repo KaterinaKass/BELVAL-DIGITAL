@@ -347,3 +347,10 @@ form .btn.bl{color:#fff!important}
 @media(max-width:760px){.cmp summary,.cmp:not([open]) summary{padding:14px 0!important}}
 /* Video section: buttons as wide as the card on phones */
 @media(max-width:760px){#video .add,#video .btn{width:100%;justify-content:center}}
+/* package buttons in the colour of their package */
+.pack.pk1 .add.full{--x:#7a35ff;--y:#c13cff;--z:#ff3fa4}
+.pack.pk2 .add.full{--x:#2a6cff;--y:#3d8cff;--z:#6a5cff}
+.pack.pk3 .add.full{--x:#0fae95;--y:#1fbf9f;--z:#3d7bff}
+.pack.pk4 .add.full{--x:#ff2a6d;--y:#ff5a5a;--z:#ff8a3a}
+.pack .add.full{background:linear-gradient(110deg,var(--x) 0%,var(--y) 40%,var(--z) 70%,var(--x) 100%) 0 0/250% 100%!important;box-shadow:0 8px 24px -10px var(--y)!important}
+.pack .add.full:hover{background-position:100% 0!important;filter:brightness(1.08);box-shadow:0 0 22px 2px color-mix(in srgb,var(--y) 60%,transparent),0 10px 30px -8px var(--y)!important}
