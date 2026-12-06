@@ -1,8 +1,4 @@
-"""Crew cards (slide 7): studio portraits on one-colour backdrops, game-character style, every head the same size.
-- Ekaterina: her own photo as it is (violet-to-red studio backdrop).
-- Jean-Paul: cut out, on a backdrop in his own photo's grey studio tone.
-- Denis: cut out, on a blue backdrop.  Julia: cut out, on a pink backdrop.
-Cut-outs get a thin rim of the backdrop colour, as studio light does, and fade out at the bottom into the dark.
+"""Crew cards (slide 7): the team's own studio portraits (one shoot, red-to-violet light), every head the same size.
 Masks: macOS Vision (tools/personmask.swift), faces: tools/facebox.swift. Build them once:
     swiftc -O tools/personmask.swift -o tools/personmask
     swiftc -O tools/facebox.swift -o tools/facebox
@@ -21,9 +17,9 @@ FACE_W, TOP = 430, 0.2       # every face this wide (px), face top at this share
 # key: (photo, crop box or None, backdrop: 'photo' = keep the photo's own, 'own' = its own tone, or (centre, edge) RGB)
 PEOPLE = {
     'ekaterina': ('ekaterina.jpg', None, 'photo'),
-    'jeanpaul': ('jeanpaul-jpk.jpg', None, 'own'),
-    'denis': ('denis.jpg', (0, 60, 1074, 985), ((70, 140, 255), (6, 18, 70))),
-    'julia': ('julia.jpg', (0, 0, 1206, 880), ((255, 90, 175), (70, 6, 42))),
+    'jeanpaul': ('jeanpaul.jpg', None, 'photo'),
+    'denis': ('denis.jpg', None, 'photo'),
+    'anastasia': ('anastasia.jpg', None, 'photo'),
 }
 
 def mask_for(src_path):

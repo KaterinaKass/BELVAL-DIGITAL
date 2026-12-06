@@ -38,7 +38,7 @@ CREW = [
     ('ekaterina', 'Ekaterina', 'Product designer', 'Designs your website: clear pages, booking, every screen size.', ORANGE),
     ('jeanpaul', 'Jean-Paul', 'Photographer', 'Portraits, places and products. 30+ years, his own studio in Luxembourg.', VIOLET),
     ('denis', 'Denis', 'Software engineer', 'Registers your domain, sets up hosting and keeps the site fast.', BLUE),
-    ('julia', 'Julia', 'SEO and ads', 'Puts you on page one of Google and runs your Google and Meta ads.', PINK),
+    ('anastasia', 'Anastasia', 'SEO and ads', 'Puts you on page one of Google and runs your Google and Meta ads.', PINK),
 ]
 
 PERSONAS = {
@@ -54,8 +54,8 @@ PERSONAS = {
     quote='“I just want someone who does it well, for a fair price.”',
     package='Business Presence', package_note='+ SEO and Google Ads',
     loadout=[('🖥', 'Website redesign', 'Ekaterina'), ('🎨', 'Logo, identity, brand book', 'Ekaterina'),
-             ('🌐', 'Domain, hosting, data protection', 'Denis'), ('🔎', 'SEO and Google Ads', 'Julia'),
-             ('📱', 'Instagram page', 'Julia'), ('📸', 'Portrait and practice photos', 'Jean-Paul')],
+             ('🌐', 'Domain, hosting, data protection', 'Denis'), ('🔎', 'SEO and Google Ads', 'Anastasia'),
+             ('📱', 'Instagram page', 'Anastasia'), ('📸', 'Portrait and practice photos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. A calm, clear site takes shape: services, prices, online booking.',
     m1_list=['Sage-green brand colours', 'A page for every service', 'Online booking'],
     query='psychotherapist esch-sur-alzette', result_title='Sophie Weber – Psychotherapy in Esch-sur-Alzette',
@@ -77,8 +77,8 @@ PERSONAS = {
     quote='“My coffee is the best in Belval. Nobody knows it yet.”',
     package='Digital Growth', package_note='+ food photoshoot',
     loadout=[('🖥', 'Website with menu and map', 'Ekaterina'), ('🎨', 'Logo, cups and sign design', 'Ekaterina'),
-             ('🌐', 'Domain, hosting, data protection', 'Denis'), ('📍', 'Google Maps and local SEO', 'Julia'),
-             ('📣', 'Instagram and Meta ads', 'Julia'), ('📸', 'Food photos and short videos', 'Jean-Paul')],
+             ('🌐', 'Domain, hosting, data protection', 'Denis'), ('📍', 'Google Maps and local SEO', 'Anastasia'),
+             ('📣', 'Instagram and Meta ads', 'Anastasia'), ('📸', 'Food photos and short videos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. A warm site takes shape: menu, opening hours, map, photos.',
     m1_list=['Menu that is easy to update', 'Map and opening hours', 'Works great on phones'],
     query='coffee belval', result_title='Furnace Coffee – Specialty coffee in Belval',
@@ -99,7 +99,7 @@ PERSONAS = {
     quote='“Eight weeks to fill 600 seats. Help.”',
     package='Complete Brand Experience', package_note='event edition',
     loadout=[('🖥', 'Event website and speakers', 'Ekaterina'), ('🎨', 'Event brand, badges, banners', 'Ekaterina'),
-             ('🎟', 'Tickets, domain, hosting', 'Denis'), ('📣', 'LinkedIn ads and press', 'Julia'),
+             ('🎟', 'Tickets, domain, hosting', 'Denis'), ('📣', 'LinkedIn ads and press', 'Anastasia'),
              ('🌍', 'Site in English, French, German', 'Ekaterina'), ('🎬', 'Event video and photos', 'Video team')],
     m1='Ekaterina opens a laptop. A bold site takes shape: countdown, speakers, schedule, tickets.',
     m1_list=['Schedule and speaker pages', 'Ticket sales built in', 'Partner pages for sponsors'],
@@ -121,8 +121,8 @@ PERSONAS = {
     quote='“I want clients to book me at 2 a.m., not call me at 2 p.m.”',
     package='Digital Growth', package_note='+ studio photoshoot',
     loadout=[('🖥', 'Website with online booking', 'Ekaterina'), ('🎨', 'Brand refresh, social templates', 'Ekaterina'),
-             ('🗓', 'Booking system, domain, hosting', 'Denis'), ('📣', 'Instagram, Meta and TikTok ads', 'Julia'),
-             ('📍', 'Google Maps and local SEO', 'Julia'), ('📸', 'Team photos and short videos', 'Jean-Paul')],
+             ('🗓', 'Booking system, domain, hosting', 'Denis'), ('📣', 'Instagram, Meta and TikTok ads', 'Anastasia'),
+             ('📍', 'Google Maps and local SEO', 'Anastasia'), ('📸', 'Team photos and short videos', 'Jean-Paul')],
     m1='Ekaterina opens a laptop. An elegant site takes shape: services, prices, booking in two taps.',
     m1_list=['Online booking with reminders', 'Services and prices', 'Instagram gallery'],
     query='hair salon esch-sur-alzette', result_title='Glow Studio – Hair and beauty in Esch-sur-Alzette',
@@ -425,6 +425,15 @@ def s_office(prs, p, n=6):
     notes(sl, 'Our office is in Technoport, right next to the blast furnaces. This is the crew that will do the job.')
     return sl
 
+def crew_card(key):
+    """Slide 7 card photo with the dark band under the name baked in, so the round corners stay clean."""
+    from PIL import Image
+    out = os.path.join(SC, 'cards', f'crew-{key}.jpg')
+    im = Image.open(os.path.join(SC, f'crew-{key}.jpg')).convert('RGB')
+    band = Image.linear_gradient('L').resize(im.size).point(lambda v: 0 if v < 153 else min(255, round((v - 153) / 102 * 0.88 * 255)))
+    Image.composite(Image.new('RGB', im.size, tuple(int(NUIT2[i:i + 2], 16) for i in (0, 2, 4))), im, band).save(out, quality=92)
+    return out
+
 def s_crew(prs, p, n=7):
     sl = Slide(prs); picture(sl, os.path.join(SC, 'crew-bg.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 50)
     gradient(sl, 0, 0, W, H * 0.45, [(0, NUIT, 60), (100, NUIT, 0)], angle=90); brand(sl)
@@ -433,13 +442,12 @@ def s_crew(prs, p, n=7):
     cw, chh, gap = 2.8, 3.25, 0.22
     for i, (k, nm, role, ab, col) in enumerate(CREW):
         x = 0.88 + i * (cw + gap); y = 2.3
-        picture(sl, os.path.join(SC, 'crew-' + k + '.jpg'), x, y, cw, chh, radius=0.28)
-        gradient(sl, x, y + chh * 0.6, cw, chh * 0.4, [(0, NUIT2, 0), (100, NUIT2, 88)], angle=90)
+        picture(sl, crew_card(k), x, y, cw, chh, radius=0.28)
         rect(sl, x, y, cw, chh, None, line=IVORY, line_alpha=22, lw=0.75, r=0.28)
         text(sl, x + 0.25, y + chh - 0.62, cw - 0.4, 0.45, nm, size=24, font=XB, color=IVORY, track=-0.03)
         chip(sl, x, y + chh + 0.18, role, col)
         text(sl, x, y + chh + 0.62, cw, 1.0, ab, size=12.5, font=MD, color=MUTE, shadow=False, line=1.2)
-    notes(sl, 'Ekaterina designs the website. Jean-Paul shoots the photos. Denis, our software engineer, sets up domain and hosting. Julia brings people through Google and ads.')
+    notes(sl, 'Ekaterina designs the website. Jean-Paul shoots the photos. Denis, our software engineer, sets up domain and hosting. Anastasia brings people through Google and ads.')
     return sl
 
 def s_mission(prs, p, n, m, name, bg, body):
@@ -519,7 +527,7 @@ def laptop_google(sl, p, x, y, w):
 
 def s_m2(prs, p, n=9):
     sl = s_mission(prs, p, n, 2, 'Get found\non Google.', p['key'] + '-google',
-                   'Julia sets up SEO, Google Business Profile and Google Ads. People search, and find you first.')
+                   'Anastasia sets up SEO, Google Business Profile and Google Ads. People search, and find you first.')
     laptop_google(sl, p, 0.62, 4.12, 6.7)
     notes(sl, 'Someone searches "' + p['query'] + '" on Google. ' + p['name'] + ' is the first result.')
     return sl
