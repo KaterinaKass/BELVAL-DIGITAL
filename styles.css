@@ -213,3 +213,16 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 .omap:hover{background:#f4f0e833}
 @media(max-width:760px){.office{max-width:none;margin-top:32px}.ofig{aspect-ratio:16/9}.ofig .caps{left:18px;bottom:12px}.obody{padding:18px 18px 0}.omap{margin:16px 18px 18px}}
 #gl3{filter:drop-shadow(0 0 14px #bfe4ff59) drop-shadow(0 0 2px #ffffff80)}
+/* stat cards: colour spotlight, running gradient border, gradient number */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.nums .num:nth-child(1){--c1:#7a35ff;--c2:#ff3fa4}.nums .num:nth-child(2){--c1:#2a8cff;--c2:#ffab4a}.nums .num:nth-child(3){--c1:#00c9a7;--c2:#3d7bff}.nums .num:nth-child(4){--c1:#ff2a6d;--c2:#ffb84a}
+.nfx .nglare{background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c1) 70%,transparent),transparent 65%),radial-gradient(260px circle at calc(var(--mx,50%) + 60px) calc(var(--my,50%) + 40px),color-mix(in srgb,var(--c2) 55%,transparent),transparent 65%);filter:blur(6px);transition:opacity .4s}
+.nfx .num:before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--c1) 70%,var(--c2) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;pointer-events:none;animation:nbeam 2.6s linear infinite paused}
+.nfx .num.hot:before{opacity:1;animation-play-state:running}
+@keyframes nbeam{to{--ang:360deg}}
+.nfx .num b{transition:color .3s}
+.nfx .num.hot b{background:linear-gradient(120deg,#fff 10%,var(--c2) 55%,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nfx .num span{transition:letter-spacing .4s var(--ease)}
+.nfx .num.hot span{letter-spacing:.24em}
+.nfx .num.hot{translate:0 -6px}
+@media(prefers-reduced-motion:reduce){.nfx .num:before{animation:none}}
