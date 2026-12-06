@@ -81,3 +81,7 @@ g.addEventListener('pointermove',e=>{cs.forEach(c=>{const r=c.getBoundingClientR
 g.addEventListener('pointerleave',()=>{g.classList.remove('trk');cs.forEach(c=>{c.classList.remove('hot');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})}
 $('hero').addEventListener('pointermove',e=>{silk.m=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]});
 })();
+{const st=document.querySelector('#work .stack');if(st){const cs=[...st.children],d=document.createElement('div');d.className='wdots';d.setAttribute('aria-label','Projects');
+cs.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Project '+(i+1));b.onclick=()=>st.scrollTo({left:c.offsetLeft-20,behavior:'smooth'});d.append(b)});st.after(d);
+const upd=()=>{const x=st.scrollLeft+st.clientWidth/2;let k=0;cs.forEach((c,i)=>{if(c.offsetLeft<=x)k=i});[...d.children].forEach((b,i)=>b.setAttribute('aria-current',i==k))};st.addEventListener('scroll',upd,{passive:true});upd()}}
+{const c=document.querySelector('#compare details');if(c){const op=()=>{if(location.hash=='#compare')c.open=true};document.querySelectorAll('a[href="#compare"]').forEach(a=>a.addEventListener('click',()=>c.open=true));addEventListener('hashchange',op);op()}}
