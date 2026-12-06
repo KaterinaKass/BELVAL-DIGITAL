@@ -24,7 +24,7 @@ VID=[('Professional video','A film about your company, product or team.'),('Even
 BR=[('Logo','A mark people recognise, in every format you need.'),('Brand identity','Logo, colours, fonts and simple rules for using them.'),('Print and digital design','Business cards, flyers, signs and social templates.')]
 PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Movie photography','Still photos on a film set.'),('Advertising photography','Images for campaigns, products and brands.')]
 
-WK='redesign2 lang3 booking3 analytics3 hosting4 cyber4 logo4 identity4 print3'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
+WK='redesign2 lang4 booking3 analytics3 hosting4 cyber4 logo4 identity4 print3'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
 VK='seo local geo2 gads4 meta4 linkedin4 tiktok2 email2 press'.split();DK='film evideo social3 reel motion shoot studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(6,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
