@@ -94,9 +94,10 @@ def place(img, kind, cx, cy, n, grad, angle):
 
 img = out.convert('RGBA')
 HX = 1075                                                # her face's centre line; icons mirror around it
-for kind, dx, cy, n, gi, ang in [('heart', -210, 175, 76, 0, 7), ('calendar', 210, 175, 76, 0, -7),
-                                 ('chat', -285, 345, 76, 1, -6), ('star', 285, 345, 76, 1, 6),
-                                 ('check', -125, 40, 60, 2, 5), ('pin', 125, 40, 60, 2, -5)]:
+# one even arc around her head, well clear of the top edge: small at the top, larger at the sides
+for kind, dx, cy, n, gi, ang in [('check', -215, 120, 64, 2, 5), ('pin', 215, 120, 64, 2, -5),
+                                 ('heart', -295, 250, 74, 0, 7), ('calendar', 295, 250, 74, 0, -7),
+                                 ('chat', -270, 385, 70, 1, -6), ('star', 270, 385, 70, 1, 6)]:
     place(img, kind, HX + dx, cy, n, GRADS[gi], ang)
 img.convert('RGB').save(os.path.join(HERE, 'scenes', 'therapist-happy.jpg'), quality=90)
 print('therapist-happy done')

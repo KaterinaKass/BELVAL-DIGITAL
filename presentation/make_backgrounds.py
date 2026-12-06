@@ -98,5 +98,5 @@ save(soften(cover(night(sq)), 1.6, 1.15, 1.05), 'problems')
 # slide 6: the Technoport entrance sign with BELVAL DIGITAL in the company list (user photo)
 save(soften(cover(src('technoport-glass-belval-digital.jpg')), 0.4, 1.05, 1.0), 'office-sign')
 
-# slide 7 (crew): Luxembourg Learning Centre with the blast furnaces (user photo), softened behind the cards
-save(soften(cover(src('belval-learning-centre.jpg')), 3, 1.1, 1.0, 0.9), 'crew-bg')
+# slide 7 (crew): a modern, cosy design-studio office, well blurred behind the cards
+save(soften(cover(src('studio-office.jpg')), 7, 1.05, 1.0, 0.85), 'crew-bg')

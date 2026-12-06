@@ -3,3 +3,4 @@ out/~$*
 .venv/
 tools/personmask
 tools/facebox
+tools/facemarks

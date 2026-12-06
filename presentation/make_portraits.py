@@ -1,4 +1,4 @@
-"""Slide 3 character cards (café, conference, salon): each person, unchanged, in front of a real photo of Belval.
+"""Slide 3 character cards (café, conference, salon): each person, unchanged, in their own place: coffee shop, conference hall, hair salon.
 The psychotherapist's card stays as it is. Masks from macOS Vision (tools/personmask).
 Run from presentation/:  .venv/bin/python make_portraits.py
 """
@@ -12,9 +12,9 @@ REF = (564, 454, 207)        # the psychotherapist's card: face centre x, face t
 
 # key: (real Belval photo, crop centring, colour of the evening light, strength)
 CARDS = {
-    'cafe': ('belval-campus-square.jpg', (0.42, 0.5), (255, 170, 100), 0.12),        # university square, three-legged lamps
-    'conf': ('belval-maison-du-savoir-dusk.jpg', (0.5, 0.5), (90, 110, 200), 0.10),  # Maison du Savoir at blue hour
-    'salon': ('belval-red-street.jpg', (0.3, 0.5), (255, 160, 110), 0.12),           # red buildings, Avenue des Hauts-Fourneaux
+    'cafe': ('cafe-interior.jpg', (0.5, 0.5), (255, 170, 100), 0.06),               # inside a coffee shop: counter, espresso machine, warm lamps
+    'conf': ('conference-hall.jpg', (0.5, 0.5), (90, 110, 200), 0.05),               # a conference hall: stage, screen, rows of chairs
+    'salon': ('salon-interior.jpg', (0.5, 0.5), (255, 170, 120), 0.06),             # inside a hair salon: round lit mirrors, styling chairs
 }
 
 for key, (photo, centre, tint, amount) in CARDS.items():

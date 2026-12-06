@@ -30,6 +30,7 @@ MD = 'Manrope Medium'      # body
 IVORY, BLEU, NUIT, NUIT2, ACC, MUTE = 'F4F0E8', '243B8A', '05070D', '0B1230', 'E0563A', 'DFE3F2'
 WHITE, BLACK = 'FFFFFF', '000000'
 GREEN, VIOLET, PINK, ORANGE, BLUE, GOLD = '3DDC97', '7A35FF', 'FF3FA4', 'FFAB4A', '2A8CFF', 'FFD34D'
+EMBER = '1C0F0B'   # warm near-black for slides lit by the furnaces at sunset
 INK = NUIT
 BODY = MD
 
@@ -52,7 +53,7 @@ PERSONAS = {
               'No time. Her clients come first.',
               'Wants fresh photos of herself and her practice, and a new logo.'],
     quote='“I just want someone who does it well, for a fair price.”',
-    package='Business Presence', package_note='+ SEO and Google Ads',
+    package='Business Presence', package_note='SEO and Google Ads',
     loadout=[('🖥', 'Website redesign', 'Ekaterina'), ('🎨', 'Logo, identity, brand book', 'Ekaterina'),
              ('🌐', 'Domain, hosting, data protection', 'Denis'), ('🔎', 'SEO and Google Ads', 'Anastasia'),
              ('📱', 'Instagram page', 'Anastasia'), ('📸', 'Portrait and practice photos', 'Jean-Paul')],
@@ -75,7 +76,7 @@ PERSONAS = {
               'Ten hours a day behind the counter. No time for marketing.',
               'Instagram is random phone photos.'],
     quote='“My coffee is the best in Belval. Nobody knows it yet.”',
-    package='Digital Growth', package_note='+ food photoshoot',
+    package='Digital Growth', package_note='food photoshoot',
     loadout=[('🖥', 'Website with menu and map', 'Ekaterina'), ('🎨', 'Logo, cups and sign design', 'Ekaterina'),
              ('🌐', 'Domain, hosting, data protection', 'Denis'), ('📍', 'Google Maps and local SEO', 'Anastasia'),
              ('📣', 'Instagram and Meta ads', 'Anastasia'), ('📸', 'Food photos and short videos', 'Jean-Paul')],
@@ -119,7 +120,7 @@ PERSONAS = {
               'Instagram is not regular. Competitors look more premium.',
               'No good photos of the team and their work.'],
     quote='“I want clients to book me at 2 a.m., not call me at 2 p.m.”',
-    package='Digital Growth', package_note='+ studio photoshoot',
+    package='Digital Growth', package_note='studio photoshoot',
     loadout=[('🖥', 'Website with online booking', 'Ekaterina'), ('🎨', 'Brand refresh, social templates', 'Ekaterina'),
              ('🗓', 'Booking system, domain, hosting', 'Denis'), ('📣', 'Instagram, Meta and TikTok ads', 'Anastasia'),
              ('📍', 'Google Maps and local SEO', 'Anastasia'), ('📸', 'Team photos and short videos', 'Jean-Paul')],
@@ -187,8 +188,9 @@ def make_globe(path, size=360, color=(244, 240, 232)):
 # ---------------------------------------------------------------- helpers (website blocks)
 def scene(sl, name): return picture(sl, os.path.join(SC, name + '.jpg'), 0, 0, W, H)
 
-def shade_left(sl, strength=88, reach=62):
-    gradient(sl, 0, 0, W, H, [(0, NUIT, strength), (reach * 0.55, NUIT, strength * 0.75), (reach, NUIT, 0), (100, NUIT, 0)])
+def shade_left(sl, strength=88, reach=62, color=None):
+    c = color or NUIT
+    gradient(sl, 0, 0, W, H, [(0, c, strength), (reach * 0.55, c, strength * 0.75), (reach, c, 0), (100, c, 0)])
 
 def shade_bottom(sl, strength=85):
     gradient(sl, 0, H * 0.4, W, H * 0.6, [(0, NUIT, 0), (100, NUIT, strength)], angle=90)
@@ -263,6 +265,32 @@ def mark_png(color, mark):
         path = os.path.join(OUT, f'.mark-{color}-{"ok" if mark == "✓" else "no"}.png')
         im.resize((n * 2, n * 2), Image.LANCZOS).save(path); _marks[key] = path
     return _marks[key]
+
+def arrow_png(bg, fg):
+    """Round button badge with a bold arrow, drawn 8x and scaled down so the edges stay clean."""
+    key = ('arrow', bg, fg)
+    if key not in _marks:
+        n, k = 96, 8; N = n * k
+        im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.ellipse([0, 0, N - 1, N - 1], fill='#' + bg)
+        w = int(N * 0.095); c = '#' + fg
+        tail, tip, y = (N * .28, N * .5), (N * .72, N * .5), N * .5
+        for seg in [(tail, tip), ((N * .53, N * .31), tip), ((N * .53, N * .69), tip)]:
+            d.line(seg, fill=c, width=w)
+            for px_, py_ in seg: d.ellipse([px_ - w / 2, py_ - w / 2, px_ + w / 2, py_ + w / 2], fill=c)
+        path = os.path.join(OUT, f'.arrow-{bg}-{fg}.png')
+        im.resize((n * 2, n * 2), Image.LANCZOS).save(path); _marks[key] = path
+    return _marks[key]
+
+def big_btn(sl, x, y, label, kind='iv', w=3.6, size=15):
+    """Last-slide button: taller pill, the label centred in it, a round arrow badge at the right end."""
+    hh = 0.66
+    if kind == 'iv': rect(sl, x, y, w, hh, IVORY, r=hh / 2)
+    else: rect(sl, x, y, w, hh, IVORY, 8, line=IVORY, line_alpha=45, lw=1, r=hh / 2)
+    d = hh - 0.14
+    image(sl, arrow_png(BLEU if kind == 'iv' else IVORY, IVORY if kind == 'iv' else BLEU), x + w - d - 0.07, y + 0.07, d, d)
+    text(sl, x + 0.2, y, w - d - 0.34, hh, label, size=size, font=SB, color=BLEU if kind == 'iv' else IVORY,
+         align=CENTER, anchor=MIDDLE, shadow=False)
 
 def ck(sl, x, y, color=ACC, size=0.24, mark='✓'):
     """Website CK icon: filled circle with a check (or a cross)."""
@@ -396,32 +424,32 @@ def s_loadout(prs, p, n=5):
     brand(sl)
     line_mark(sl, 0.62, 1.32, 2.4)
     kick(sl, 0.88, 1.25, n, 'The loadout')
-    h(sl, 0.85, 1.65, 8, 'Ready to play.', size=54)
+    h(sl, 0.85, 1.62, 8, 'Ready to play.', size=50)
     x = 0.88
-    text(sl, x, 2.72, 1.6, 0.32, 'READY PACKAGE', size=10, font=SB, color=MUTE, track=0.16, anchor=MIDDLE)
-    x += 1.6; x += chip(sl, x, 2.72, p['package'], fill=IVORY) + 0.12
-    chip(sl, x, 2.72, p['package_note'])
+    text(sl, x, 2.55, 1.35, 0.28, 'READY PACKAGE', size=9, font=SB, color=MUTE, track=0.16, anchor=MIDDLE)
+    x += 1.35; x += chip(sl, x, 2.53, p['package'], fill=IVORY, size=9.5) + 0.1
+    chip(sl, x, 2.53, p['package_note'], size=9.5)
+    ck(sl, 0.88, 2.98, GREEN, size=0.21); text(sl, 1.17, 2.95, 3.6, 0.28, 'Fits the budget: ' + p['facts'][0][1], size=12, font=SB)
+    ck(sl, 4.45, 2.98, GREEN, size=0.21); text(sl, 4.74, 2.95, 3.6, 0.28, 'Website live in about one week', size=12, font=SB)
     # service cards: big photo, one-line title (shrunk to fit), credit underneath
-    cw, ch, gap, gy = 2.62, 1.76, 0.12, 0.16
+    cw, ch, gap, gy = 2.62, 1.72, 0.12, 0.14
     for i, (ic, t, who) in enumerate(p['loadout']):
-        x = 0.88 + (i % 3) * (cw + gap); y = 3.4 + (i // 3) * (ch + gy)
+        x = 0.88 + (i % 3) * (cw + gap); y = 3.42 + (i // 3) * (ch + gy)
         glass(sl, x, y, cw, ch, r=0.2, alpha=9)
-        picture(sl, os.path.join(SC, 'services', f"{p['key']}-{i}.jpg"), x + 0.07, y + 0.07, cw - 0.14, 1.16, radius=0.14)
+        picture(sl, os.path.join(SC, 'services', f"{p['key']}-{i}.jpg"), x + 0.07, y + 0.07, cw - 0.14, 1.12, radius=0.14)
         fs = 11.5
         while fs > 9 and _tw(t, fs) > cw - 0.3: fs -= 0.5
-        text(sl, x + 0.16, y + 1.29, cw - 0.3, 0.24, t, size=fs, font=BD, color=IVORY, shadow=False)
-        text(sl, x + 0.16, y + 1.5, cw - 0.3, 0.2, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
+        text(sl, x + 0.16, y + 1.25, cw - 0.3, 0.24, t, size=fs, font=BD, color=IVORY, shadow=False)
+        text(sl, x + 0.16, y + 1.46, cw - 0.3, 0.2, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
     notes(sl, 'Here is what ' + p['name'] + ' gets. One package, one team, one contact. Photos by our photographer Jean-Paul, 30+ years of experience.')
     return sl
 
 def s_office(prs, p, n=6):
     sl = Slide(prs); scene(sl, 'office-sign'); shade_bottom(sl, 97); brand(sl)
-    line_mark(sl, 0.62, 5.37, 6.45)
-    kick(sl, 0.88, 5.3, n, 'Technoport, Belval', brand=False)   # below the sign's 'business incubator' line
-    h(sl, 0.85, 5.6, 11, 'Meet your crew.', size=46)
-    lead(sl, 0.88, 6.42, 11, 'Four people, one team, one contact for you.', 17, IVORY)
-    ck(sl, 0.88, 6.95, GREEN); text(sl, 1.24, 6.92, 4.2, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13.5, font=SB)
-    ck(sl, 5.0, 6.95, GREEN); text(sl, 5.36, 6.92, 4.2, 0.3, 'Website live in about one week', size=13.5, font=SB)
+    line_mark(sl, 0.62, 5.67, 6.75)
+    kick(sl, 0.88, 5.6, n, 'Technoport, Belval', brand=False)   # below the sign's 'business incubator' line
+    h(sl, 0.85, 5.9, 11, 'Meet your crew.', size=46)
+    lead(sl, 0.88, 6.72, 11, 'Four people, one team, one contact for you.', 17, IVORY)
     notes(sl, 'Our office is in Technoport, right next to the blast furnaces. This is the crew that will do the job.')
     return sl
 
@@ -435,8 +463,9 @@ def crew_card(key):
     return out
 
 def s_crew(prs, p, n=7):
-    sl = Slide(prs); picture(sl, os.path.join(SC, 'crew-bg.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 50)
-    gradient(sl, 0, 0, W, H * 0.45, [(0, NUIT, 60), (100, NUIT, 0)], angle=90); brand(sl)
+    sl = Slide(prs); picture(sl, os.path.join(SC, 'crew-bg.jpg'), 0, 0, W, H); rect(sl, 0, 0, W, H, NUIT, 55)
+    gradient(sl, 0, 0, W, H * 0.45, [(0, NUIT, 60), (100, NUIT, 0)], angle=90)
+    gradient(sl, 0, H * 0.68, W, H * 0.32, [(0, NUIT, 0), (40, NUIT, 70), (100, NUIT, 85)], angle=90); brand(sl)   # calm under the roles
     kick(sl, 0.88, 1.0, n, 'The crew')
     h(sl, 0.85, 1.35, 11, 'Who does what.', size=44)
     cw, chh, gap = 2.8, 3.25, 0.22
@@ -445,8 +474,8 @@ def s_crew(prs, p, n=7):
         picture(sl, crew_card(k), x, y, cw, chh, radius=0.28)
         rect(sl, x, y, cw, chh, None, line=IVORY, line_alpha=22, lw=0.75, r=0.28)
         text(sl, x + 0.25, y + chh - 0.62, cw - 0.4, 0.45, nm, size=24, font=XB, color=IVORY, track=-0.03)
-        chip(sl, x, y + chh + 0.18, role, col)
-        text(sl, x, y + chh + 0.62, cw, 1.0, ab, size=12.5, font=MD, color=MUTE, shadow=False, line=1.2)
+        chip(sl, x + (cw - (0.4 + len(role) * 11 * 0.0122)) / 2, y + chh + 0.18, role, col)   # centred under the photo
+        text(sl, x + 0.05, y + chh + 0.62, cw - 0.1, 1.0, ab, size=12.5, font=MD, color=IVORY, shadow=False, line=1.2, align=CENTER)
     notes(sl, 'Ekaterina designs the website. Jean-Paul shoots the photos. Denis, our software engineer, sets up domain and hosting. Anastasia brings people through Google and ads.')
     return sl
 
@@ -581,7 +610,7 @@ def s_complete(prs, p, n=12):
     return sl
 
 def s_why(prs, p, n=13):
-    sl = Slide(prs); scene(sl, 'strengths'); shade_left(sl, 93, 78); brand(sl)
+    sl = Slide(prs); scene(sl, 'strengths'); shade_left(sl, 93, 78, EMBER); brand(sl)   # a warm dark, so the orange furnace light doesn't turn olive
     line_mark(sl, 0.62, 1.32, 2.4)
     kick(sl, 0.88, 1.25, n, 'Why Belval Digital')
     h(sl, 0.85, 1.65, 8, 'Our power-ups.', size=54)
@@ -591,8 +620,8 @@ def s_why(prs, p, n=13):
              ('Ready', 'Four ready packages. Clear price and date before we start.', ORANGE)]
     for i, (t, d, c) in enumerate(items):
         x = 0.88 + (i % 2) * 3.3; y = 2.85 + (i // 2) * 2.0
-        rect(sl, x, y, 3.15, 1.85, NUIT2, 72, line=IVORY, line_alpha=20, lw=0.9, r=0.28)   # solid frosted card
-        rect(sl, x + 0.3, y + 0.32, 0.12, 0.12, c, shape=OVAL)
+        rect(sl, x, y, 3.15, 1.85, EMBER, 70, line=IVORY, line_alpha=18, lw=0.9, r=0.28)   # warm smoked glass, in the evening light
+        gradient(sl, x + 0.3, y + 0.34, 0.9, 0.05, [(0, c, 100), (100, c, 0)])            # a short glowing stroke in the card's colour
         text(sl, x + 0.3, y + 0.5, 2.7, 0.6, t, size=32, font=XB, color=IVORY, track=-0.035)
         text(sl, x + 0.3, y + 1.12, 2.6, 0.7, d, size=12.5, font=MD, color=MUTE, line=1.2)
     notes(sl, 'Fast, creative, visible. And ready-made packages, so you know the price and the date up front.')
@@ -604,10 +633,10 @@ def s_end(prs, p, n=14):
     image(sl, LOGO, W / 2 - 0.5, 0.85, 1.0, 1.0)
     kick(sl, 0, 2.15, n, 'Start', align=CENTER, w=W)
     h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER, track=-0.012)   # looser: 'rt' touched
-    bw = 3.6; gap = 0.15; ow = 3.2
+    bw = 3.8; gap = 0.2; ow = 3.3
     x = (W - bw - gap - ow) / 2
-    btn(sl, x, 4.95, 'Book a Discovery Call', w=bw)
-    btn(sl, x + bw + gap, 4.95, 'belval-digital.lu', 'out', w=ow, size=14)
+    big_btn(sl, x, 4.9, 'Book a Discovery Call', w=bw)
+    big_btn(sl, x + bw + gap, 4.9, 'belval-digital.lu', 'out', w=ow)
     text(sl, 0, 5.95, W, 0.3, 'TECHNOPORT  /  9 AVENUE DES HAUTS-FOURNEAUX  /  L-4362 ESCH-SUR-ALZETTE', size=10.5,
          font=SB, color=MUTE, align=CENTER, track=0.16)
     text(sl, 0, 6.35, W, 0.3, 'OUR BASE: TECHNOPORT BELVAL', size=10, font=SB, color=MUTE, align=CENTER, track=0.16)
