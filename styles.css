@@ -404,3 +404,4 @@ form .btn.bl{color:#fff!important}
 /* no lonely last word in subtitles */
 .lead,.head p,section p{text-wrap:pretty}
 .lead{text-wrap:balance}
+@media(max-width:760px){#vmore,button[id$="more"]{width:100%;justify-content:center}}
