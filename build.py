@@ -55,7 +55,7 @@ def wheel(ps):
     return f'<span class="l l2 wheel" aria-hidden="true">{o}</span>'
 chips=lambda l:'<ul class="chips">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
 CATS=[('cweb','websites','Websites','A clear site that brings you clients.',['Landing pages','Business sites','Conferences','Portfolios','Online booking'],'A laptop lit in blue, violet and orange'),
-('brandkit3','addons','Branding','One look everywhere.',['Logo','Brand identity','Print and digital'],'Belval Digital branded notebook, business cards, pens and stickers'),
+('brandkit4','addons','Branding','One look everywhere.',['Logo','Brand identity','Print and digital'],'Belval Digital branded notebook, business cards, pens and stickers'),
 ('cvis','visibility','Visibility','Be found on Google, social media and AI search.',['SEO','Google Ads','Meta Ads','AI search','Local press'],'An eye in pink and blue light'),
 ('cvid','video','Video and content','Films and posts people want to watch.',['Company films','Events','Short videos','Motion design'],'A cinema camera in neon light'),
 ('cpho','photo','Photography','Portraits, events, products and places.',['Portraits','Events','Architecture','Aerial','Advertising'],'A camera in violet light')]
