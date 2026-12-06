@@ -454,3 +454,18 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 .pack.pk4 .add.full{--x:#ff2a6d;--y:#8a3dff;--z:#ffb84a}
 .pack .add.full{background:linear-gradient(110deg,var(--x),var(--y) 55%,var(--z))!important}
 .oth.pk4{background:linear-gradient(135deg,#ff2a6d,#8a3dff 55%,#ffb84a)}
+.picked .pnm{text-align:left}.picked .px{opacity:.6;font-size:16px;line-height:1}
+@media(max-width:760px){
+ .picked{flex-direction:column;gap:8px}
+ .picked button{width:100%;display:grid;grid-template-columns:36px 1fr 20px;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:14px}
+ .picked .oth{width:36px;height:28px;border-radius:9px}
+ .picked .pnm{font-size:14px;line-height:1.3}
+ .picked .px{justify-self:end}
+}
+@media(max-width:760px){
+ .picked button{grid-template-columns:40px 1fr 32px;min-height:52px;padding:6px 8px 6px 6px}
+ .picked .oth{width:40px;height:32px}
+ .picked .px{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1b20280f;opacity:1;font-size:20px;font-weight:500}
+}
+.picked button .pnm,.picked button .px{color:var(--bleu)}
+.ocard .omore{padding-left:0!important;margin-left:0!important}
