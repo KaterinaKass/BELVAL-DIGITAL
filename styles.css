@@ -300,3 +300,4 @@ header .btn.hc{margin-left:0}
 @media(max-width:860px){.ogrid{grid-template-columns:1fr}.osteps{grid-template-columns:1fr 1fr}.ocard{padding:22px 18px}}
 @media(max-width:420px){.osteps{grid-template-columns:1fr}}
 form .btn.bl{color:#fff!important}
+.fbot{margin-top:clamp(48px,6vw,80px);padding-bottom:32px}
