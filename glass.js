@@ -15,10 +15,11 @@ S.environment=new T.PMREMGenerator(R).fromScene(E,.02).texture;
 // the B built exactly like the logo: three rounded strokes, each with its own gradient
 const s=.092,P=(x,y)=>new T.Vector2((x-24)*s,(24-y)*s),deg=Math.PI/180;
 const arc=(o,cx,cy,r,a0,a1,n=36)=>{for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*deg;o.push(P(cx+r*Math.cos(a),cy+r*Math.sin(a)))}return o};
-const stem=[];arc(stem,11,8,4,180,360,18);arc(stem,11,40,4,0,180,18);
-const top=[P(12,4),P(26,4)];arc(top,26,15.5,11.5,-90,90);top.push(P(20,27));arc(top,20,23,4,90,270,18);top.push(P(26,19));arc(top,26,15.5,3.5,90,-90,24);top.push(P(12,12));arc(top,12,8,4,90,270,18);
-const bot=[P(14,44),P(28.5,44)];arc(bot,28.5,31.5,12.5,90,-90);bot.push(P(20,19));arc(bot,20,23,4,-90,-270,18);bot.push(P(28.5,27));arc(bot,28.5,31.5,4.5,-90,90,24);bot.push(P(14,36));arc(bot,14,40,4,-90,-270,18);
-const D=.9,bv=.22,ex={depth:D-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:.17,bevelSegments:12,curveSegments:24};
+const bs=.09,hw=4-bs/s; // stroke half-width so that, with the bevel, strokes are 8 units wide like the logo
+const stem=[];arc(stem,11,8,hw,180,360,18);arc(stem,11,40,hw,0,180,18);
+const top=[P(12,8-hw),P(26,8-hw)];arc(top,26,15.5,7.5+hw,-90,90);top.push(P(20,23+hw));arc(top,20,23,hw,90,270,18);top.push(P(26,23-hw));arc(top,26,15.5,7.5-hw,90,-90,24);top.push(P(12,8+hw));arc(top,12,8,hw,90,270,18);
+const bot=[P(14,40+hw),P(28.5,40+hw)];arc(bot,28.5,31.5,8.5+hw,90,-90);bot.push(P(20,23-hw));arc(bot,20,23,hw,-90,-270,18);bot.push(P(28.5,23+hw));arc(bot,28.5,31.5,8.5-hw,-90,90,24);bot.push(P(14,40-hw));arc(bot,14,40,hw,-90,-270,18);
+const D=.62,bv=.14,ex={depth:D-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bs,bevelSegments:12,curveSegments:24};
 const mk=pts=>{const sh=new T.Shape(T.ShapeUtils.isClockWise(pts)?pts.slice().reverse():pts);return new T.ExtrudeGeometry(sh,ex)};
 const parts=[[bot,'#ff2a6d','#ffab4a',[12,40],[42,26],-.07],[top,'#7a35ff','#ff3fa4',[12,8],[40,22],0],[stem,'#2a8cff','#7a35ff',[8,6],[14,42],.07]];
 const all=new T.Box3();const geos=parts.map(p=>{const g=mk(p[0]);g.computeBoundingBox();all.union(g.boundingBox);return g});
