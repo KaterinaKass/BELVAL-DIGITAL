@@ -3,13 +3,13 @@ const cv=document.getElementById('gl3'),card=document.getElementById('gcard'),ta
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 try{
 const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,premultipliedAlpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.NoToneMapping;R.toneMappingExposure=1;
 const S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,50);
 
 // bright softboxes: what the glass reflects
 const E=new T.Scene();E.background=new T.Color(0x0a0820);
 const box=(c,i,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
-box(0xffffff,10,-5,6,5,8,1.2);box(0x3a8cff,7,-8,0,3,3,9);box(0xff3a9a,8,8,1,3,3,9);box(0xffffff,6,4,-6,6,7,.8);box(0x9a4cff,5,0,8,-4,9,3);box(0xffa050,5,6,5,-5,4,3);
+box(0xffffff,10,-5,6,5,8,1.2);box(0x3a8cff,7,-8,0,3,3,9);box(0xff3a9a,8,8,1,3,3,9);box(0xffffff,6,4,-6,6,7,.8);box(0x9a4cff,5,0,8,-4,9,3);box(0xffa050,5,6,5,-5,4,3);box(0xffffff,9,-2,-4,6,.5,8);box(0xffffff,7,7,-2,5,.4,6);
 S.environment=new T.PMREMGenerator(R).fromScene(E,.02).texture;
 
 // the B as one solid shape (outline of the logo strokes), with two counters
@@ -21,24 +21,28 @@ const h1=[P(15,12)];arc(h1,26,15.5,3.5,-90,90,24);h1.push(P(15,19));
 const h2=[P(15,27)];arc(h2,28.5,31.5,4.5,-90,90,24);h2.push(P(15,36));
 sh.holes.push(new T.Path(h1.reverse()),new T.Path(h2.reverse()));
 const D=.95,bv=.16;
-const g=new T.ExtrudeGeometry(sh,{depth:D-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:.1,bevelSegments:10,curveSegments:48});
+const g=new T.ExtrudeGeometry(sh,{depth:D-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:.13,bevelSegments:12,curveSegments:48});
 g.computeBoundingBox();const bb=g.boundingBox,cx=(bb.min.x+bb.max.x)/2,cy=(bb.min.y+bb.max.y)/2;g.translate(-cx,-cy,-(D-2*bv)/2);g.computeVertexNormals();
 const W=bb.max.x-bb.min.x,H=bb.max.y-bb.min.y;
-// multicolour: blue top-left, violet bottom-left, pink top-right, orange bottom-right
-const cTL=new T.Color('#3d9bff'),cBL=new T.Color('#8a3dff'),cTR=new T.Color('#ff4fb0'),cBR=new T.Color('#ffb057');
-const pos=g.attributes.position,col=[];
-for(let i=0;i<pos.count;i++){const u=(pos.getX(i)+W/2)/W,v=(pos.getY(i)+H/2)/H;const top=cTL.clone().lerp(cTR,u),c=cBL.clone().lerp(cBR,u).lerp(top,v);col.push(c.r,c.g,c.b)}
+// colours of the logo: blue-violet stem, violet-pink top bowl, red-orange bottom bowl
+const hx=c=>new T.Color(c),c1=[hx('#2a8cff'),hx('#7a35ff')],c2=[hx('#7a35ff'),hx('#ff3fa4')],c3=[hx('#ff2a6d'),hx('#ffab4a')];
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const pos=g.attributes.position,col=[],tmp=new T.Color();
+for(let i=0;i<pos.count;i++){const lx=(pos.getX(i)+cx)/s+24,ly=24-(pos.getY(i)+cy)/s;
+ const stem=c1[0].clone().lerp(c1[1],ss(4,44,ly)),top=c2[0].clone().lerp(c2[1],ss(12,38,lx)),bot=c3[0].clone().lerp(c3[1],ss(12,40,lx));
+ const bowl=top.lerp(bot,ss(21,26,ly));tmp.copy(stem).lerp(bowl,ss(13,18,lx));col.push(tmp.r,tmp.g,tmp.b)}
 g.setAttribute('color',new T.Float32BufferAttribute(col,3));
-const mat=(side,op)=>{const m=new T.MeshPhysicalMaterial({vertexColors:true,side,transparent:true,opacity:op,depthWrite:false,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.03,iridescence:.7,iridescenceIOR:1.3,envMapIntensity:2.6,specularIntensity:1});
- m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor.rgb*.32;')};return m};
+// clear glass: see-through faces, bright fresnel edges, logo colours inside
+const mat=(side,op,rough)=>{const m=new T.MeshPhysicalMaterial({vertexColors:true,side,transparent:true,opacity:op,depthWrite:false,roughness:rough,metalness:0,clearcoat:1,clearcoatRoughness:.02,iridescence:.45,iridescenceIOR:1.25,envMapIntensity:2.2,specularIntensity:1,ior:1.5});
+ m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor.rgb*1.05;').replace('#include <opaque_fragment>','float fr=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.2);\noutgoingLight=mix(outgoingLight,vec3(1.0),fr*.1)+vColor.rgb*fr*.7;\ndiffuseColor.a=mix(diffuseColor.a,.96,fr);\n#include <opaque_fragment>')};return m};
 const G=new T.Group();S.add(G);
-const back=new T.Mesh(g,mat(T.BackSide,.42));back.renderOrder=1;G.add(back);
-const front=new T.Mesh(g,mat(T.FrontSide,.5));front.renderOrder=2;G.add(front);
+const back=new T.Mesh(g,mat(T.BackSide,.4,.18));back.renderOrder=1;G.add(back);
+const front=new T.Mesh(g,mat(T.FrontSide,.36,.02));front.renderOrder=2;G.add(front);
 S.add(new T.AmbientLight(0xffffff,.35));const dl=new T.DirectionalLight(0xffffff,2);dl.position.set(-3,4,6);S.add(dl);
 
 // size
-let cw=1,ch=1,r0=null;const size=()=>{cw=cv.clientWidth;ch=cv.clientHeight;if(!cw||!ch)return;R.setSize(cw,ch,false);C.aspect=cw/ch;
- const t=2*Math.tan(C.fov*Math.PI/360),fit=Math.max(H*1.12/t,W*1.12/t/C.aspect);C.position.set(0,0,fit+D);C.updateProjectionMatrix();r0=null};
+let cw=0,ch=0;const size=()=>{cw=cv.clientWidth;ch=cv.clientHeight;if(!cw||!ch)return;R.setSize(cw,ch,false);C.aspect=cw/ch;
+ const t=2*Math.tan(C.fov*Math.PI/360),fit=Math.max(H*1.12/t,W*1.12/t/C.aspect);C.position.set(0,0,fit+D);C.updateProjectionMatrix()};
 new ResizeObserver(size).observe(cv);size();
 
 // drag to spin (with inertia), cursor tilts it, idle float
@@ -52,17 +56,16 @@ addEventListener('pointermove',e=>{
 const up=e=>{if(drag&&e.pointerId==drag.id){drag=null;cv.classList.remove('grab')}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 
 // labels stay on the letter's corners
-const v=new T.Vector3(),proj=(x,y,z)=>{v.set(x,y,z).applyMatrix4(G.matrixWorld).project(C);return[(v.x+1)/2*cw,(1-v.y)/2*ch]};
+const v=new T.Vector3(),I=new T.Matrix4(),proj=(x,y,z,m=G.matrixWorld)=>{v.set(x,y,z).applyMatrix4(m).project(C);return[(v.x+1)/2*cw,(1-v.y)/2*ch]};
 const A=[-W/2,H/2,D/2],B=[-W/2,-H/2,D/2];
 let on=true,raf=0;
 function loop(t){raf=0;
  if(!drag){vx*=.94;vy*=.94;rx+=vx;ry+=vy;rx*=.95;ry*=.97}
  const f=calm?0:t/1000;
- if(!r0){G.rotation.set(0,0,0);G.position.y=0;G.updateMatrixWorld();r0=[proj(...A),proj(...B)]}
  G.rotation.set(rx+ty*.35+(calm?0:Math.sin(f*.8)*.06),ry+tx*.6+(calm?0:Math.sin(f*.55)*.22),calm?0:Math.sin(f*.7)*.03);
  G.position.y=calm?0:Math.sin(f*1.1)*.1;G.updateMatrixWorld();R.render(S,C);
- const a=proj(...A),b=proj(...B);
- tag.style.translate=`${a[0]-r0[0][0]}px ${a[1]-r0[0][1]}px`;stat.style.translate=`${b[0]-r0[1][0]}px ${b[1]-r0[1][1]}px`;
+ if(cw){const a=proj(...A),b=proj(...B),a0=proj(...A,I),b0=proj(...B,I);
+ tag.style.translate=`${(a[0]-a0[0]).toFixed(1)}px ${(a[1]-a0[1]).toFixed(1)}px`;stat.style.translate=`${(b[0]-b0[0]).toFixed(1)}px ${(b[1]-b0[1]).toFixed(1)}px`}
  if(on)raf=requestAnimationFrame(loop)}
 new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
 card.classList.add('live');
