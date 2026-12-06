@@ -84,14 +84,18 @@ def rect(s, x, y, w, h, color='000000', alpha=None, line=None, lw=1.5, shape=REC
     sp.shadow.inherit = False
     # pixels
     bw, bh = max(1, px(w)), max(1, px(h))
-    img = Image.new('RGBA', (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    fill = None if color is None else rgba(color, 100 if alpha is None else alpha)
-    out = rgba(line, 100 if line_alpha is None else line_alpha) if line else None
-    lwp = max(1, round(ptpx(lw))) if line else 0
-    box = [0, 0, bw - 1, bh - 1]
-    if shape == OVAL: d.ellipse(box, fill=fill, outline=out, width=lwp)
-    elif shape == ROUND: d.rounded_rectangle(box, radius=round((radius if radius is not None else 0.16667) * min(bw, bh)), fill=fill, outline=out, width=lwp)
-    else: d.rectangle(box, fill=fill, outline=out, width=lwp)
+    if shape == RECT and not line:
+        img = Image.new('RGBA', (bw, bh), rgba(color, 100 if alpha is None else alpha) if color is not None else (0, 0, 0, 0))
+    else:   # drawn 4x larger and scaled down, so round corners and outlines are smooth, not stepped
+        k = 4; img = Image.new('RGBA', (bw * k, bh * k), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        fill = None if color is None else rgba(color, 100 if alpha is None else alpha)
+        out = rgba(line, 100 if line_alpha is None else line_alpha) if line else None
+        lwp = max(1, round(ptpx(lw) * k)) if line else 0
+        box = [0, 0, bw * k - 1, bh * k - 1]
+        if shape == OVAL: d.ellipse(box, fill=fill, outline=out, width=lwp)
+        elif shape == ROUND: d.rounded_rectangle(box, radius=round((radius if radius is not None else 0.16667) * min(bw, bh) * k), fill=fill, outline=out, width=lwp)
+        else: d.rectangle(box, fill=fill, outline=out, width=lwp)
+        img = img.resize((bw, bh), Image.LANCZOS)
     s.layer(img, x, y)
     return sp
 
@@ -146,9 +150,9 @@ def picture(s, path, x, y, w, h, radius=None):
     crop = im.crop((round(iw * cl), round(ih * ct), round(iw * (1 - cr)), round(ih * (1 - cb))))
     img = crop.resize((px(w), px(h)), Image.LANCZOS)
     if radius:
-        m = Image.new('L', img.size, 0)
-        ImageDraw.Draw(m).rounded_rectangle([0, 0, img.size[0] - 1, img.size[1] - 1], radius=px(radius), fill=255)
-        img.putalpha(m)
+        k = 4; m = Image.new('L', (img.size[0] * k, img.size[1] * k), 0)   # smooth corners: drawn 4x, scaled down
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, m.size[0] - 1, m.size[1] - 1], radius=px(radius) * k, fill=255)
+        img.putalpha(m.resize(img.size, Image.LANCZOS))
     s.layer(img, x, y)
     return p
 

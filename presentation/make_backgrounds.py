@@ -55,22 +55,48 @@ def night(im):
     out = Image.composite(ImageEnhance.Brightness(im).enhance(0.95), dark, lights)     # windows and lamps stay lit
     glow = ImageEnhance.Brightness(im).enhance(1.1).filter(ImageFilter.GaussianBlur(12))
     out = ImageChops.add(out, ImageChops.multiply(glow, lights.filter(ImageFilter.GaussianBlur(14)).convert('RGB')).point(lambda v: v // 2))
-    # keep the sunset: the bright, smooth sky stays, richer pink and orange towards the horizon
+    # the sky: found column by column (smooth and bright down to the first roof), painted as a clean sunset
     w, h = im.size
-    smooth = ImageChops.subtract(L.filter(ImageFilter.MaxFilter(5)), L.filter(ImageFilter.MinFilter(5))).point(lambda v: 255 if v < 22 else 0)
-    upper = Image.linear_gradient('L').resize((w, h)).point(lambda v: 255 if v < 150 else max(0, 255 - (v - 150) * 6))
-    sky = ImageChops.multiply(ImageChops.multiply(L.point(lambda v: 255 if v > 120 else 0), smooth), upper)
-    sky = sky.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(5))
-    glow = Image.new('RGB', (w, h), (255, 120, 90)); band = Image.linear_gradient('L').resize((w, h)).point(lambda v: min(255, v * 2))
-    sunset = Image.composite(glow, im, band.point(lambda v: v * 0.45))               # deeper colour near the horizon
-    sunset = ImageEnhance.Color(ImageEnhance.Contrast(sunset).enhance(1.15)).enhance(1.6)
-    sunset = ImageEnhance.Brightness(sunset).enhance(0.9).filter(ImageFilter.GaussianBlur(2.5))   # smooth, painterly sky
-    return Image.composite(sunset, out, sky)
+    tex = ImageChops.subtract(L.filter(ImageFilter.MaxFilter(3)), L.filter(ImageFilter.MinFilter(3)))
+    lp, tp = L.load(), tex.load()
+    is_sky = lambda x, y: lp[x, y] > 125 and tp[x, y] < 18
+    sky = Image.new('L', (w, h), 0); sp = sky.load()
+    line = []
+    for x in range(w):
+        y = 0
+        while y < h - 20 and (is_sky(x, y) or sum(not is_sky(x, yy) for yy in range(y, y + 20)) < 17): y += 1
+        line.append(y)
+    line = [sorted(line[max(0, x - 3):x + 4])[len(line[max(0, x - 3):x + 4]) // 2] for x in range(w)]   # no thin spikes into facades
+    for x in range(w):   # the pale far-off blocks behind the long building on the right go into the sky
+        if round(w * 0.745) <= x < round(w * 0.955): line[x] = max(line[x], round(h * 0.315))
+        if x >= round(w * 0.955): line[x] = max(line[x], round(h * 0.375))
+        for yy in range(line[x]): sp[x, yy] = 255
+        if x < w * 0.42:   # sky seen through the blast furnace's frame
+            for yy in range(line[x], round(h * 0.5)):
+                if is_sky(x, yy): sp[x, yy] = 255
+    # the phone's HDR left a light rim on the roofs: give the building edge the colour of its darker inside
+    rim = ImageChops.subtract(sky.filter(ImageFilter.MaxFilter(7)), sky)
+    out = Image.composite(out.filter(ImageFilter.MinFilter(5)), out, rim.filter(ImageFilter.GaussianBlur(1)))
+    # sunset: deep violet-blue at the top, pink, then orange at the horizon, with the photo's own clouds as texture
+    top, mid, low = (38, 40, 98), (196, 86, 128), (255, 140, 84)
+    hor = max(1, max(y for y in range(h) if any(sp[x, y] for x in range(0, w, 4))))
+    grad = Image.new('RGB', (1, h))
+    for y in range(h):
+        t = min(1, y / hor)
+        c = [a + (b - a) * (t / 0.55) for a, b in zip(top, mid)] if t < 0.55 else [a + (b - a) * ((t - 0.55) / 0.45) for a, b in zip(mid, low)]
+        grad.putpixel((0, y), tuple(int(v) for v in c))
+    paint = grad.resize((w, h))
+    clouds = ImageChops.subtract(L.filter(ImageFilter.GaussianBlur(1.2)), L.filter(ImageFilter.GaussianBlur(14)), 1, 128)
+    calm = ImageChops.invert(rim.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(6)))   # no texture right at the roofs
+    clouds = Image.composite(clouds, Image.new('L', (w, h), 128), calm)
+    paint = ImageChops.add(paint, Image.merge('RGB', [clouds] * 3), 1, -128)
+    paint = ImageChops.add(paint, Image.merge('RGB', [clouds] * 3), 1, -128)   # twice: the clouds read clearly
+    return Image.composite(paint, out, sky.filter(ImageFilter.GaussianBlur(0.6)))
 sq = src('problems-square.jpg'); sq = sq.crop((0, 0, sq.width, round(sq.width * 9 / 16)))
 save(soften(cover(night(sq)), 1.6, 1.15, 1.05), 'problems')
 
 # slide 6: the Technoport entrance sign with BELVAL DIGITAL in the company list (user photo)
-save(soften(cover(src('technoport-sign-belval-digital.jpg')), 0.4, 1.05, 1.0), 'office-sign')
+save(soften(cover(src('technoport-glass-belval-digital.jpg')), 0.4, 1.05, 1.0), 'office-sign')
 
 # slide 7 (crew): Luxembourg Learning Centre with the blast furnaces (user photo), softened behind the cards
 save(soften(cover(src('belval-learning-centre.jpg')), 3, 1.1, 1.0, 0.9), 'crew-bg')

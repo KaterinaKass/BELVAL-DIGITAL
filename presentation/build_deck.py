@@ -306,18 +306,36 @@ def s_problem(prs, p, n=2):
     line_mark(sl, 0.62, 1.32, 3.45)
     kick(sl, 0.88, 1.25, n, 'The problem')
     h(sl, 0.85, 1.7, 8, 'The city has\na problem.', size=58)
-    cards = [('17%', 'still without', 'of small businesses still have no website.', 'Clutch, 2025'),
+    cards = [('17%', 'still without', 'of small businesses have no website.', 'Clutch, 2025'),
              ('80%', 'every week', 'of people search online for local businesses.', 'SOCi, 2024'),
-             ('€€€', 'big quotes', 'Agency prices are made for big companies.', 'What we hear in Belval')]
+             ('€10k+', 'agency quote', 'Agency websites start from €10,000.', 'What we hear in Belval'),
+             ('98%', 'read reviews', 'of customers read reviews before they choose.', 'BrightLocal, 2023'),
+             ('53%', 'gone in 3 s', 'of phone visitors leave a site that loads slowly.', 'Google, 2016'),
+             ('4', 'languages', 'Four languages here. Most sites speak one.', 'Life in Luxembourg')]
+    cw, ch, gx, gy = 2.35, 1.66, 0.15, 0.14
+    cols = [PINK, ORANGE, BLUE]
     for i, (num, unit, t, src) in enumerate(cards):
-        x = 0.88 + i * 2.5; y = 3.95
-        glass(sl, x, y, 2.35, 2.75)
-        text(sl, x + 0.28, y + 0.3, 2.0, 0.9, num, size=46, font=XB, color=IVORY, track=-0.035)
-        text(sl, x + 0.28, y + 1.12, 2.0, 0.3, unit.upper(), size=9, font=SB, color=[PINK, ORANGE, BLUE][i], track=0.16)
-        text(sl, x + 0.28, y + 1.42, 1.85, 1.0, t, size=12.5, font=MD, color=IVORY, line=1.2)
-        text(sl, x + 0.28, y + 2.38, 2.0, 0.25, src.upper(), size=8, font=SB, color='9AA0AE', shadow=False, track=0.12)
-    notes(sl, 'Old websites, no websites, no time and no tech skills. Agencies quote prices made for big companies. Small businesses get lost.')
+        x = 0.88 + (i % 3) * (cw + gx); y = 3.62 + (i // 3) * (ch + gy)
+        glass(sl, x, y, cw, ch)
+        text(sl, x + 0.24, y + 0.12, 2.0, 0.6, num, size=32, font=XB, color=IVORY, track=-0.035)
+        text(sl, x + 0.24, y + 0.72, 2.0, 0.25, unit.upper(), size=8.5, font=SB, color=cols[i % 3], track=0.16)
+        text(sl, x + 0.24, y + 0.95, cw - 0.42, 0.5, t, size=11, font=MD, color=IVORY, line=1.15)
+        text(sl, x + 0.24, y + ch - 0.27, 2.0, 0.2, src.upper(), size=7, font=SB, color='9AA0AE', shadow=False, track=0.12)
+    notes(sl, 'Old websites or no website at all. No reviews on Google Maps, slow pages on phones, one language in a four-language country. No time and no tech skills, and agencies start at 10,000 euros. Small businesses get lost.')
     return sl
+
+def select_card(key, sel):
+    """Slide 3 card photo with the dimming and the dark band under the name baked in, so the round corners stay clean."""
+    from PIL import Image, ImageOps
+    out = os.path.join(SC, 'cards', f"{key}-{'on' if sel else 'off'}.jpg")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im = ImageOps.fit(Image.open(os.path.join(SC, key + '-portrait.jpg')).convert('RGB'), (810, 1200), Image.LANCZOS, centering=(0.5, 0.2))
+    hexrgb = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+    if not sel: im = Image.blend(im, Image.new('RGB', im.size, hexrgb(NUIT)), 0.62)
+    band = Image.linear_gradient('L').resize(im.size).point(lambda v: 0 if v < 140 else min(255, round((v - 140) / 115 * 0.92 * 255)))
+    im = Image.composite(Image.new('RGB', im.size, hexrgb(NUIT2)), im, band)
+    im.save(out, quality=92)
+    return out
 
 def s_select(prs, p, n=3):
     sl = Slide(prs); picture(sl, os.path.join(SC, 'title.jpg'), 0, 0, W, H)
@@ -328,18 +346,12 @@ def s_select(prs, p, n=3):
     x0 = (W - 4 * cw - 3 * gap) / 2
     for i, k in enumerate(ORDER):
         q = PERSONAS[k]; x = x0 + i * (cw + gap); y = 2.45; sel = q is p
-        picture(sl, os.path.join(SC, q['key'] + '-portrait.jpg'), x, y, cw, chh, radius=0.28)
-        if not sel: rect(sl, x, y, cw, chh, NUIT, 62, r=0.28)
-        gradient(sl, x, y + chh * 0.55, cw, chh * 0.45, [(0, NUIT2, 0), (100, NUIT2, 92)], angle=90)
-        rect(sl, x, y, cw, chh, None, line=IVORY if sel else IVORY, line_alpha=100 if sel else 20, lw=3 if sel else 0.75, r=0.28)
+        picture(sl, select_card(q['key'], sel), x, y, cw, chh, radius=0.28)
+        rect(sl, x, y, cw, chh, None, line=IVORY, line_alpha=100 if sel else 20, lw=2 if sel else 0.75, r=0.28)
         text(sl, x + 0.25, y + chh - 0.88, cw - 0.4, 0.4, q['select_label'], size=19, font=XB,
              color=IVORY if sel else '9AA0AE', track=-0.02)
         text(sl, x + 0.25, y + chh - 0.46, cw - 0.4, 0.3, q['name'], size=12, font=MD, color=MUTE if sel else '7A7F8C')
-        if sel:   # solid dark badge so it reads on any photo
-            rect(sl, x + 0.22, y + 0.22, 1.32, 0.38, NUIT, 88, line=GOLD, line_alpha=90, lw=1, r=0.19)
-            rect(sl, x + 0.38, y + 0.36, 0.1, 0.1, GOLD, shape=OVAL)
-            text(sl, x + 0.56, y + 0.22, 1.0, 0.38, 'PLAYER 1', size=11, font=BD, color=GOLD, anchor=MIDDLE,
-                 track=0.14, shadow=False)
+        if sel: chip(sl, x + 0.24, y + 0.24, 'Player 1', fill=IVORY)   # the same light pill as on the website
     notes(sl, 'Every business is different. Today we play as ' + p['name'] + '.')
     return sl
 
@@ -386,30 +398,30 @@ def s_loadout(prs, p, n=5):
     kick(sl, 0.88, 1.25, n, 'The loadout')
     h(sl, 0.85, 1.65, 8, 'Ready to play.', size=54)
     x = 0.88
-    text(sl, x, 2.62, 1.6, 0.32, 'READY PACKAGE', size=10, font=SB, color=MUTE, track=0.16, anchor=MIDDLE)
-    x += 1.6; x += chip(sl, x, 2.62, p['package'], fill=IVORY) + 0.1
-    chip(sl, x, 2.62, p['package_note'])
+    text(sl, x, 2.72, 1.6, 0.32, 'READY PACKAGE', size=10, font=SB, color=MUTE, track=0.16, anchor=MIDDLE)
+    x += 1.6; x += chip(sl, x, 2.72, p['package'], fill=IVORY) + 0.12
+    chip(sl, x, 2.72, p['package_note'])
     # service cards: big photo, one-line title (shrunk to fit), credit underneath
-    cw, ch, gap = 2.62, 1.86, 0.1
+    cw, ch, gap, gy = 2.62, 1.76, 0.12, 0.16
     for i, (ic, t, who) in enumerate(p['loadout']):
-        x = 0.88 + (i % 3) * (cw + gap); y = 3.05 + (i // 3) * (ch + gap)
+        x = 0.88 + (i % 3) * (cw + gap); y = 3.4 + (i // 3) * (ch + gy)
         glass(sl, x, y, cw, ch, r=0.2, alpha=9)
-        picture(sl, os.path.join(SC, 'services', f"{p['key']}-{i}.jpg"), x + 0.07, y + 0.07, cw - 0.14, 1.26, radius=0.14)
+        picture(sl, os.path.join(SC, 'services', f"{p['key']}-{i}.jpg"), x + 0.07, y + 0.07, cw - 0.14, 1.16, radius=0.14)
         fs = 11.5
         while fs > 9 and _tw(t, fs) > cw - 0.3: fs -= 0.5
-        text(sl, x + 0.16, y + 1.38, cw - 0.3, 0.24, t, size=fs, font=BD, color=IVORY, shadow=False)
-        text(sl, x + 0.16, y + 1.6, cw - 0.3, 0.2, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
+        text(sl, x + 0.16, y + 1.29, cw - 0.3, 0.24, t, size=fs, font=BD, color=IVORY, shadow=False)
+        text(sl, x + 0.16, y + 1.5, cw - 0.3, 0.2, 'by ' + who, size=9.5, font=MD, color=MUTE, shadow=False)
     notes(sl, 'Here is what ' + p['name'] + ' gets. One package, one team, one contact. Photos by our photographer Jean-Paul, 30+ years of experience.')
     return sl
 
 def s_office(prs, p, n=6):
     sl = Slide(prs); scene(sl, 'office-sign'); shade_bottom(sl, 97); brand(sl)
-    line_mark(sl, 0.62, 5.12, 6.3)
-    kick(sl, 0.88, 5.05, n, 'Technoport, Belval', brand=False)   # below the sign's 'business incubator' line
-    h(sl, 0.85, 5.38, 11, 'Meet your crew.', size=50)
-    lead(sl, 0.88, 6.33, 11, 'Four people, one team, one contact for you.', 17, IVORY)
-    ck(sl, 0.88, 6.88, GREEN); text(sl, 1.24, 6.85, 4.2, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13.5, font=SB)
-    ck(sl, 5.0, 6.88, GREEN); text(sl, 5.36, 6.85, 4.2, 0.3, 'Website live in about one week', size=13.5, font=SB)
+    line_mark(sl, 0.62, 5.37, 6.45)
+    kick(sl, 0.88, 5.3, n, 'Technoport, Belval', brand=False)   # below the sign's 'business incubator' line
+    h(sl, 0.85, 5.6, 11, 'Meet your crew.', size=46)
+    lead(sl, 0.88, 6.42, 11, 'Four people, one team, one contact for you.', 17, IVORY)
+    ck(sl, 0.88, 6.95, GREEN); text(sl, 1.24, 6.92, 4.2, 0.3, 'Fits the budget: ' + p['facts'][0][1], size=13.5, font=SB)
+    ck(sl, 5.0, 6.95, GREEN); text(sl, 5.36, 6.92, 4.2, 0.3, 'Website live in about one week', size=13.5, font=SB)
     notes(sl, 'Our office is in Technoport, right next to the blast furnaces. This is the crew that will do the job.')
     return sl
 
