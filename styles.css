@@ -333,3 +333,5 @@ form .btn.bl{color:#fff!important}
 @media(min-width:761px){.wdots{display:none}}
 .cmp summary .cmph{margin:0;flex:1}.cmp:not([open]){padding-bottom:0}.cmp:not([open]) summary{padding-bottom:22px}
 @media(max-width:760px){#work .pj{justify-content:flex-end}}
+.cmp summary .cmph{white-space:nowrap;font-size:clamp(18px,4.6vw,26px)}
+@media(max-width:760px){.cmp summary{padding:16px 0;gap:10px}.cmp:not([open]) summary{padding-bottom:16px}.cmp summary:after{width:30px;height:30px}.cmp{padding-top:0!important}}
