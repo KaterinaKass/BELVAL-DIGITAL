@@ -490,3 +490,9 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 #order form :is(input,textarea),#order form .btn{box-shadow:none!important}
 #order form :is(input,textarea){border:1px solid transparent;transition:border-color .2s,background .2s}
 #order form :is(input,textarea):focus{border-color:#8f86ff;outline:none}
+
+/* How it works: five steps */
+.how ol{grid-template-columns:repeat(5,1fr)!important;gap:20px}
+.how li:nth-child(4):after{--a1:#ff5a6d;--a2:#ffab4a}
+.how li:nth-child(5) .nd{--c1:#ffab4a;--c2:#2ad68a}
+@media(max-width:760px){.how ol{grid-template-columns:1fr!important}}

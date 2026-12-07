@@ -26,7 +26,7 @@ BX=[('Social media templates','Ready post and story designs in your colours.'),(
 PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Movie photography','Still photos on a film set.'),('Advertising photography','Images for campaigns, products and brands.')]
 
 WK='redesign5 lang4 booking5 analytics6 hosting4 cyber5 logo4 identity5 print6 social6 deck7 pack7'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
-VK='seo8 local8 geo2 gads8 meta8 linkedin8 tiktok8 email8 press7'.split();DK='film evideo social3 reel motion shoot2 studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
+VK='seo9 local9 geo2 gads9 meta9 linkedin9 tiktok9 email9 press7'.split();DK='film evideo socialp reel motion shoot2 studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(6,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
 def im(k,alt='',w=900,h=675,cls='',eager=False): return f'<img class="{cls}" src="assets/img/p/{k}.webp" alt="{e(alt,True)}" width="{w}" height="{h}" '+('fetchpriority="high">' if eager else 'loading="lazy" decoding="async">')
@@ -69,7 +69,7 @@ def pv(i): return f'<figure class="pkv pkv{i+1}" aria-hidden="true"><i></i><i></
 packs=''.join(f'<article class="pack pk{i+1} rv">{pv(i)}<div class="body"><h3>{n}</h3><p>{t}</p><ul>{"".join(f"<li>{CK}{x}</li>" for x in l)}</ul><p class="time">{w}</p>{btn(n,"Package","Choose package","full")}</div></article>' for i,(n,t,_,l,w) in enumerate(PK))
 cell=lambda v:f'<td>{CK}<span class="sr">Included</span></td>' if v=="Yes" else (f'<td><span class="tx">{v}</span></td>' if v else '<td class="no"><span aria-hidden="true">–</span><span class="sr">Not included</span></td>')
 table='<details class="cmp"><summary><h3 class="cmph">Compare the packages</h3></summary><table><thead><tr><td></td>'+''.join(f'<th scope="col" class="c{i+1}"><span class="f">{p[0]}</span><span class="s" aria-hidden="true">{PSHORT[i]}</span></th>' for i,p in enumerate(PK))+'</tr></thead><tbody>'+''.join(f'<tr><th scope="row">{x[0]}</th>'+''.join(cell(v) for v in x[1:])+'</tr>' for x in CMP)+'</tbody></table></details>'
-steps=''.join(f'<li style="--i:{i}"><i class="nd"><b>{i+1:02d}</b></i><span><strong>{t}</strong> {d}</span></li>' for i,(t,d) in enumerate([('Call','We talk about what you need.'),('Plan','You get a clear scope, price and date.'),('Build','We create, you review.'),('Launch','Your business goes online.')]))
+steps=''.join(f'<li style="--i:{i}"><i class="nd"><b>{i+1:02d}</b></i><span><strong>{t}</strong> {d}</span></li>' for i,(t,d) in enumerate([('Call','We talk about what you need.'),('Plan','You get a clear scope, price and date.'),('Build','We create, you review.'),('Launch','Your business goes online.'),('Grow','We track the results and bring you more clients.')]))
 def over(n,d,k,cat,w,h,cls): return f'<article class="over {cls} rv">{im(k,"",w,h)}<div><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat,cls="glass")}</div></article>'
 brand=''.join(over(n,d,k,'Branding',720,960,'') for (n,d),k in zip(BR,BK))
 sites=''.join(f'<article class="site s{i} rv"><figure>{im(k)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(l)}{btn(n,"Website",cls="glass")}</div></article>' for i,(n,d,l,k) in enumerate(SITES))
