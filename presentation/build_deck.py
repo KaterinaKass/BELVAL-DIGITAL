@@ -217,12 +217,10 @@ def lead(sl, x, y, w, t, size=17, color=MUTE):
     return text(sl, x, y, w, 1.2, t, size=size, font=MD, color=color, line=1.25)
 
 def btn(sl, x, y, label, kind='iv', w=None, size=14):
-    """Website .btn: pill, 600 weight. iv = ivory on blue text, out = glass outline."""
-    w = w or 0.75 + len(label) * size * 0.0098
-    if kind == 'iv': rect(sl, x, y, w, 0.56, IVORY, r=0.28)
-    else: rect(sl, x, y, w, 0.56, IVORY, 7, line=IVORY, line_alpha=40, lw=1, r=0.28)
-    text(sl, x, y + 0.02, w, 0.56, label + '  →', size=size, font=SB, color=BLEU if kind == 'iv' else IVORY,
-         align=CENTER, anchor=MIDDLE, shadow=False)
+    """Website .btn: pill, 600 weight, the website's thin arrow after the label (same as the last slide's buttons)."""
+    a, gap = size * 1.25 / 72, size * 0.85 / 72
+    w = w or _tw(label, size, 'Manrope-SemiBold.ttf') + gap + a + 0.7
+    big_btn(sl, x, y, label, kind, w=w, size=size, hh=0.56)
     return w
 
 def chip(sl, x, y, label, color=IVORY, size=11, fill=None):
@@ -282,9 +280,8 @@ def arrow_png(color):
         im.resize((n * 2, n * 2), Image.LANCZOS).save(path); _marks[key] = path
     return _marks[key]
 
-def big_btn(sl, x, y, label, kind='iv', w=3.6, size=15):
-    """Last-slide button, as on the website: pill, label and thin arrow side by side, the pair centred in the pill."""
-    hh = 0.66
+def big_btn(sl, x, y, label, kind='iv', w=3.6, size=15, hh=0.66):
+    """Button as on the website: pill, label and thin arrow side by side, the pair centred in the pill."""
     if kind == 'iv': rect(sl, x, y, w, hh, IVORY, r=hh / 2)
     else: rect(sl, x, y, w, hh, IVORY, 8, line=IVORY, line_alpha=45, lw=1, r=hh / 2)
     col = BLEU if kind == 'iv' else IVORY
