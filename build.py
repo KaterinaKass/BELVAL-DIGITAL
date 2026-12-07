@@ -21,10 +21,11 @@ SITES=[('Landing page','One page with one goal: a sale, a sign-up or a call.',['
 WEB=[('Website redesign','A fresh look for the site you have.'),('Multilingual Website Creation','Your site in the languages your clients speak.'),('Online Booking and Lead Generation','Let people book or ask for a quote online.'),('Website Analytics and Lead Tracking','See where your visitors come from and which pages bring you clients.'),('Hosting and Domain','Your domain, fast hosting and updates, all handled.'),('Cybersecurity and Data Protection','Backups, safe logins and GDPR basics for your site.')]
 VIS=[('SEO','Help people find you on Google.'),('Google Business Profile','Show up on Google Maps and in local searches.'),('GEO / AI Search Visibility','Help AI tools like ChatGPT find and mention you.'),('Google Ads','Show up when people search for what you sell.'),('Meta Ads','Ads on Facebook and Instagram.'),('LinkedIn Ads','Reach companies and professionals.'),('TikTok Ads','Short video ads for a younger audience.'),('Email Marketing and Automation','Newsletters and emails that send themselves.'),('Articles in local media and newspapers','We write your story and pitch it to the local press.')]
 VID=[('Professional video','A film about your company, product or team.'),('Event video','The best moments of your event, filmed and edited.'),('Social media content','Posts, photos and captions for your pages.'),('Short social videos','Short vertical videos for your pages.'),('Motion design','Moving graphics that explain your idea.'),('Professional photoshoot','Portraits, products and food.'),('Studio photoshoot','Photos in a fully equipped studio.'),('Photoshoot at your company','We come to you with our professional equipment.')]
-BR=[('Logo','A mark people recognise, in every format you need.'),('Brand identity','Logo, colours, fonts and simple rules for using them.'),('Print and digital design','Business cards, flyers, signs and social templates.')]
+BR=[('Logo','A mark people recognise, in every format you need.'),('Brand identity','Logo, colours, fonts and simple rules for using them.'),('Print and graphic design','Business cards, flyers, posters and signs.')]
+BX=[('Social media templates','Ready post and story designs in your colours.'),('Presentation design','Slides that tell your story to clients and partners.'),('Packaging design','Boxes, bags and labels that carry your brand.')]
 PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Movie photography','Still photos on a film set.'),('Advertising photography','Images for campaigns, products and brands.')]
 
-WK='redesign2 lang4 booking3 analytics3 hosting4 cyber4 logo4 identity4 print3'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
+WK='redesign2 lang4 booking5 analytics3 hosting4 cyber5 logo4 identity5 print5 social5 deck5 pack5'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
 VK='seo local geo2 gads4 meta6 linkedin6 tiktok2 email2 press'.split();DK='film evideo social3 reel motion shoot studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(6,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
@@ -55,12 +56,12 @@ def wheel(ps):
     return f'<span class="l l2 wheel" aria-hidden="true">{o}</span>'
 chips=lambda l:'<ul class="chips">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
 CATS=[('cweb','websites','Websites','A clear site that brings you clients.',['Landing pages','Business sites','Conferences','Portfolios','Online booking'],'A laptop lit in blue, violet and orange'),
-('brandkit4','addons','Branding','One look everywhere.',['Logo','Brand identity','Print and digital'],'Belval Digital branded notebook, business cards, pens and stickers'),
+('brandkit4','addons','Branding','One look everywhere.',['Logo','Brand identity','Print and graphic'],'Belval Digital branded notebook, business cards, pens and stickers'),
 ('cvis','visibility','Visibility','Be found on Google, social media and AI search.',['SEO','Google Ads','Meta Ads','AI search','Local press'],'An eye in pink and blue light'),
 ('cvid','video','Video and content','Films and posts people want to watch.',['Company films','Events','Short videos','Motion design'],'A cinema camera in neon light'),
 ('cpho','photo','Photography','Portraits, events, products and places.',['Portraits','Events','Architecture','Aerial','Advertising'],'A camera in violet light')]
 cats=''.join(f'<a class="cat c{i} rv" href="#{h}"><figure>{im(k,alt)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(c)}<span class="ex">Explore {AR}</span></div></a>' for i,(k,h,n,d,c,alt) in enumerate(CATS))
-total=len(SITES)+len(WEB)+len(BR)+len(VIS)+len(VID)+len(PH)
+total=len(SITES)+len(WEB)+len(BR)+len(BX)+len(VIS)+len(VID)+len(PH)
 nums=''.join(f'<div class="num rv"><p><b data-n="{n}">{n}</b><span>{u}</span></p><p>{t}</p></div>' for n,u,t in [(1,'week','our target for a standard website'),(4,'packages','ready to order'),(total,'services','to order one by one'),(30,'+ years','of experience behind our camera')])
 PIC=['<path d="M12 3c3.5 2 5 5.5 5 9.5L14.5 16h-5L7 12.5C7 8.5 8.5 5 12 3z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9.5 16l-2 4 3-1.5M14.5 16l2 4-3-1.5"/>','<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9c0 1.7 1.3 3 3 3s2.7-1.3 2.7-3c0 1.7 1.3 3 2.3 3s2.3-1.3 2.3-3c0 1.7 1 3 2.7 3s3-1.3 3-3"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/>','<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/>','<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/><path d="M19 3v4M17 5h4M5 17v3M3.5 18.5h3"/>']
 PSHORT=['Starter','Presence','Growth','Full Brand']
@@ -72,7 +73,7 @@ steps=''.join(f'<li style="--i:{i}"><i class="nd"><b>{i+1:02d}</b></i><span><str
 def over(n,d,k,cat,w,h,cls): return f'<article class="over {cls} rv">{im(k,"",w,h)}<div><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat,cls="glass")}</div></article>'
 brand=''.join(over(n,d,k,'Branding',720,960,'') for (n,d),k in zip(BR,BK))
 sites=''.join(f'<article class="site s{i} rv"><figure>{im(k)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(l)}{btn(n,"Website",cls="glass")}</div></article>' for i,(n,d,l,k) in enumerate(SITES))
-extras=''.join(f'<article class="mini rv"><figure>{im(k,"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat)}</article>' for (n,d,cat),k in zip([(n,d,'Web') for n,d in WEB]+[(n,d,'Branding') for n,d in BR],WK))
+extras=''.join(f'<article class="mini rv"><figure>{im(k,"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat)}</article>' for (n,d,cat),k in zip([(n,d,'Web') for n,d in WEB]+[(n,d,'Branding') for n,d in BR+BX],WK))
 vis=''.join(f'<article class="mini vcard rv{" vmore" if i>=6 else ""}"><figure>{im(VK[i],"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,"Visibility")}</article>' for i,(n,d) in enumerate(VIS))
 vids=''.join(over(n,d,k,'Video and content',720,960,'reel') for (n,d),k in zip(VID,DK))
 import json

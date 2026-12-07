@@ -473,3 +473,5 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 .office .omap{border:0!important;background:none!important;min-height:0!important;padding:0!important;margin:14px 22px 18px!important;border-radius:0;font-size:15px;font-weight:600;gap:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#f4f0e866}
 .office .omap:hover{text-decoration-color:#fff}
 .office .omap .ar{transition:translate .3s var(--ease)}.office .omap:hover .ar{translate:3px 0}
+
+/* add-ons: 12 smaller cards, 4 per row */@media(min-width:1001px){.minis{grid-template-columns:repeat(4,1fr)!important;gap:14px}.minis .mini figure{height:auto;aspect-ratio:4/3}.minis .mini h3{font-size:16.5px;margin:14px 4px 6px}.minis .mini p{font-size:14.5px;margin:0 4px 14px}}
