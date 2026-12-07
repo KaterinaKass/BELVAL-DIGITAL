@@ -4,14 +4,24 @@ painted-in tiles and confetti removed (Poisson-blended sky/tower, OpenCV inpaint
 the sage green of her website. Run from presentation/:  .venv/bin/python make_happy.py
 """
 import os, math
-from PIL import Image, ImageDraw, ImageFilter, ImageChops
+from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'scenes', 'src')
 S = 2                                                     # work at 2x the source for crisp icons
-base = Image.open(os.path.join(SRC, 'therapist-happy-scene.jpg')).convert('RGB')
-img = base.resize((base.width * S, base.height * S), Image.LANCZOS).convert('RGBA')
-SAGE = '5f7553'
+# one template for all four: the client at Belval holding the new website, four frosted bubbles mirrored around the
+# head (a like and a message on the left, a 5-star review and "found on the map" on the right), glyphs in the colour
+# of the client's own website. key: (glyph colour, face centre x, face y, half the head's width incl. hair)
+CLIENTS = {'therapist': ('5f7553', 1075, 215, 215), 'cafe': ('7a4a2a', 1045, 200, 180),
+           'conf': ('4b3fc4', 1175, 240, 190), 'salon': ('b5577a', 1150, 230, 205)}
+# the laptop must clear the rewards grid like Sophie's does: move these frames right (the dark left side is carried on)
+SHIFT = {'cafe': 90, 'conf': 60, 'salon': 60}
+
+def shift(im, dx):
+    if not dx: return im
+    out = Image.new('RGB', im.size); out.paste(im.crop((0, 0, im.width - dx, im.height)), (dx, 0))
+    out.paste(ImageOps.mirror(im.crop((0, 0, dx, im.height))).filter(ImageFilter.GaussianBlur(3)), (0, 0))
+    return out
 
 def hexc(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
@@ -69,13 +79,15 @@ def bubble(img, kind, cx, cy, n):
     white = Image.new('RGBA', (n, n), (255, 255, 255, 0)); white.putalpha(rim.point(lambda v: v * .8))
     t = Image.alpha_composite(t, white)
     g = glyph(kind, n * k).resize((n, n), Image.LANCZOS).resize((int(n * .92),) * 2, Image.LANCZOS)
-    ink = Image.new('RGBA', g.size, tuple(int(SAGE[i:i + 2], 16) for i in (0, 2, 4)) + (255,)); ink.putalpha(g)
+    ink = Image.new('RGBA', g.size, tuple(int(INK[i:i + 2], 16) for i in (0, 2, 4)) + (255,)); ink.putalpha(g)
     t.alpha_composite(ink, ((n - g.width) // 2, (n - g.height) // 2))
     img.alpha_composite(t, (x, y))
 
-# four plain signs of a working website, mirrored around her head (axis x = 1075), all one size:
-# a like and a message on the left, a 5-star review and "found on the map" on the right
-for kind, cx, cy in [('heart', 860, 165), ('chat', 830, 335), ('star', 1290, 165), ('pin', 1320, 335)]:
-    bubble(img, kind, cx, cy, 82)
-img.convert('RGB').save(os.path.join(HERE, 'scenes', 'therapist-happy.jpg'), quality=90)
-print('therapist-happy done')
+for key, (INK, fx, fy, half) in CLIENTS.items():
+    dx = SHIFT.get(key, 0); fx += dx
+    base = shift(Image.open(os.path.join(SRC, f'{key}-happy-scene.jpg')).convert('RGB'), dx)
+    img = base.resize((base.width * S, base.height * S), Image.LANCZOS).convert('RGBA')
+    for kind, side, dy, out in [('heart', -1, -50, 0), ('chat', -1, 120, 30), ('star', 1, -50, 0), ('pin', 1, 120, 30)]:
+        bubble(img, kind, fx + side * (half + out), fy + dy, 82)
+    img.convert('RGB').save(os.path.join(HERE, 'scenes', f'{key}-happy.jpg'), quality=90)
+    print(key, 'happy done')

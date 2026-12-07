@@ -84,10 +84,11 @@ PERSONAS = {
     m1_list=['Menu that is easy to update', 'Map and opening hours', 'Works great on phones'],
     query='coffee belval', result_title='Furnace Coffee – Specialty coffee in Belval',
     result_text='Open 7:30–18:00. Fresh pastries, oat milk, terrace by the blast furnaces.',
-    m3=[('Google Maps views a month', 300, 2400), ('Customers a day', 60, 140)],
+    m3=[('Website visits a month', 0, 900), ('Catering requests a month', 2, 15)],
     domain='furnace-coffee.lu',
     m4_list=['Logo on cups, sign and delivery bike', 'Google Business Profile with photos', 'Instagram plan'],
-    rewards=['New brand', 'New website', 'Top of Google Maps', 'Full terrace']),
+    rewards=['New brand', 'New website', 'Page one on Google', 'Fresh photos', 'New Instagram page',
+             'Online menu', '+300 Google Maps reviews', 'Full terrace']),
  'conference': dict(
     key='conf', name='Léa Schmit', role='Organizer, Belval Tech Days', color='5B6CFF',
     select_label='Conference',
@@ -106,10 +107,11 @@ PERSONAS = {
     m1_list=['Schedule and speaker pages', 'Ticket sales built in', 'Partner pages for sponsors'],
     query='tech conference luxembourg', result_title='Belval Tech Days – Tech conference in Luxembourg',
     result_text='Two days, 40 speakers, 600 guests. Tickets on sale now.',
-    m3=[('Tickets sold', 80, 600), ('Sponsors', 2, 9)],
+    m3=[('Website visits a month', 0, 4000), ('Tickets sold', 80, 600)],
     domain='belvaltechdays.lu',
     m4_list=['Event identity on banners and badges', 'Press articles in local media', 'Aftermovie and photo gallery'],
-    rewards=['Event brand', 'Event website', 'Sold out', 'Aftermovie']),
+    rewards=['New brand', 'New website', 'Page one on Google', 'Aftermovie', 'New Instagram page',
+             'LinkedIn company page', 'Press in local media', 'Sold out']),
  'salon': dict(
     key='salon', name='Nadia Hoffmann', role='Owner, Glow Studio, Esch-sur-Alzette', color='F2A7C3',
     select_label='Beauty salon',
@@ -128,10 +130,11 @@ PERSONAS = {
     m1_list=['Online booking with reminders', 'Services and prices', 'Instagram gallery'],
     query='hair salon esch-sur-alzette', result_title='Glow Studio – Hair and beauty in Esch-sur-Alzette',
     result_text='Cuts, colour, styling. See free times and book online in two taps.',
-    m3=[('Online bookings a week', 0, 45), ('Hours on the phone a week', 10, 2)],
+    m3=[('Website visits a month', 150, 800), ('Online bookings a month', 0, 180)],
     domain='glowstudio-esch.lu',
     m4_list=['New logo on sign and billboard', 'Google Business Profile', 'Reels every week'],
-    rewards=['New brand', 'Online booking', 'Page one on Google', 'Full chairs']),
+    rewards=['New brand', 'New website', 'Page one on Google', 'Fresh photos', 'New Instagram page',
+             'TikTok page', '+300 Google Maps reviews', 'Online booking']),
 }
 ORDER = ['psychotherapist', 'cafe', 'conference', 'salon']
 
@@ -659,8 +662,7 @@ def build(k, preview=None):
     p = PERSONAS[k]
     prs = Presentation(); prs.slide_width = Inches(W); prs.slide_height = Inches(H)
     slides = [f(prs, p) for f in SLIDES]
-    for i, sl in enumerate(slides, 1):
-        if i > 1: counter(sl, i, len(slides))
+    # no page counter in the corner: the kicker already numbers the slide, and viewers show their own "Page 4 / 14"
     base = os.path.join(OUT, f'belval-digital-{k}')
     prs.save(base + '.pptx')
     pages = [sl.im.convert('RGB') for sl in slides]
