@@ -496,3 +496,5 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 .how li:nth-child(4):after{--a1:#ff5a6d;--a2:#ffab4a}
 .how li:nth-child(5) .nd{--c1:#ffab4a;--c2:#2ad68a}
 @media(max-width:760px){.how ol{grid-template-columns:1fr!important}}
+.how li:nth-child(5) .nd{--c1:#ffd23d;--c2:#2ad68a}
+.how li:nth-child(4):after{--a1:#ff5a6d;--a2:#ffd23d}
