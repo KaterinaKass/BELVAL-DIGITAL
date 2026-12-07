@@ -485,3 +485,8 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 .office .ofig{position:relative}.office .ofig .omap{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;padding:56px 22px 18px!important;background:linear-gradient(transparent,#0b0e2bd9)!important;color:#fff;display:flex!important;justify-content:flex-start;text-shadow:0 1px 8px #0008;z-index:2}
 /* order thumbnails: round */
 .olist .oth{width:48px!important;height:48px!important;border-radius:50%!important}.picked .oth{width:32px!important;height:32px!important;border-radius:50%!important}
+/* contact form: flat glass, no drop shadow */
+#order form{box-shadow:none!important;background:#ffffff0d;border:1px solid #ffffff24;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#order form :is(input,textarea),#order form .btn{box-shadow:none!important}
+#order form :is(input,textarea){border:1px solid transparent;transition:border-color .2s,background .2s}
+#order form :is(input,textarea):focus{border-color:#8f86ff;outline:none}
