@@ -25,8 +25,8 @@ BR=[('Logo','A mark people recognise, in every format you need.'),('Brand identi
 BX=[('Social media templates','Ready post and story designs in your colours.'),('Presentation design','Slides that tell your story to clients and partners.'),('Packaging design','Boxes, bags and labels that carry your brand.')]
 PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Movie photography','Still photos on a film set.'),('Advertising photography','Images for campaigns, products and brands.')]
 
-WK='redesign5 lang4 booking5 analytics5 hosting4 cyber5 logo4 identity5 print6 social6 deck6 pack6'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
-VK='seo7 local7 geo2 gads7 meta7 linkedin7 tiktok7 email7 press7'.split();DK='film evideo social3 reel motion shoot studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
+WK='redesign5 lang4 booking5 analytics6 hosting4 cyber5 logo4 identity5 print6 social6 deck7 pack7'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
+VK='seo7 local7 geo2 gads7 meta7 linkedin7 tiktok7 email7 press7'.split();DK='film evideo social3 reel motion shoot2 studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(6,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
 def im(k,alt='',w=900,h=675,cls='',eager=False): return f'<img class="{cls}" src="assets/img/p/{k}.webp" alt="{e(alt,True)}" width="{w}" height="{h}" '+('fetchpriority="high">' if eager else 'loading="lazy" decoding="async">')
