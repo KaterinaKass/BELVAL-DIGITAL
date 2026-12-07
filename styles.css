@@ -475,3 +475,8 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 .office .omap .ar{transition:translate .3s var(--ease)}.office .omap:hover .ar{translate:3px 0}
 
 /* add-ons: 12 smaller cards, 4 per row */@media(min-width:1001px){.minis{grid-template-columns:repeat(4,1fr)!important;gap:14px}.minis .mini figure{height:auto;aspect-ratio:4/3}.minis .mini h3{font-size:16.5px;margin:14px 4px 6px}.minis .mini p{font-size:14.5px;margin:0 4px 14px}}
+/* "Added" state in the brand blue-violet; Full Brand gets its own coral-gold colours */
+.add[aria-pressed=true]{background:#4a42e8;border-color:#4a42e8;color:#fff}
+.pkv4{--a:#ff4b3a;--b:#ffc23d;--c:#ff7a2a}
+.pack.pk4 .add.full{--x:#ff4b3a;--y:#ff7a2a;--z:#ffb02e}
+.oth.pk4{background:linear-gradient(135deg,#ff4b3a,#ff7a2a 55%,#ffc23d)}
