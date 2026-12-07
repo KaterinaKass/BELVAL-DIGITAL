@@ -26,7 +26,7 @@ BX=[('Social media templates','Ready post and story designs in your colours.'),(
 PH=[('Portrait photography','Portraits for people, teams and artists.'),('Event photography','Conferences, parties and company events.'),('Aerial photography','Buildings, places and events seen from above.'),('Architecture photography','Buildings, interiors and construction sites.'),('Movie photography','Still photos on a film set.'),('Advertising photography','Images for campaigns, products and brands.')]
 
 WK='redesign5 lang4 booking5 analytics6 hosting4 cyber5 logo4 identity6 print6 social7 deck7 pack7'.split();BK='logo2 identity2 print2'.split();PKK='p1 p2 p3 p4'.split()
-VK='seo10 local10 geo2 gads10 meta10 linkedin10 tiktok10 email10 press10'.split();DK='film evideo socialp reel motion shoot3 studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
+VK='seo10 local10 geo2 gads10 meta10 linkedin10 tiktok10 email10 press10'.split();DK='film evideo socialp2 reel motion shoot3 studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(6,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
 def im(k,alt='',w=900,h=675,cls='',eager=False): return f'<img class="{cls}" src="assets/img/p/{k}.webp" alt="{e(alt,True)}" width="{w}" height="{h}" '+('fetchpriority="high">' if eager else 'loading="lazy" decoding="async">')

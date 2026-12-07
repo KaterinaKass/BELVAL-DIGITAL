@@ -506,3 +506,6 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 #order .cmail:hover{text-decoration-color:#fff}
 #order .cmail svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #order .cmail+.office{margin-top:28px}
+/* footer: colour hover, no underline */
+footer a{transition:color .2s}
+footer a:hover{text-decoration:none!important;color:#b89cff!important}
