@@ -1,5 +1,6 @@
-"""Slide 12 (psychotherapist): she was photographed in one frame at Belval with her new website on the laptop,
-so light and colour on her and the place match. Around her head float a few frosted-glass bubbles with icons in
+"""Slide 12 (psychotherapist): Sophie (the reference character) in one frame at Belval at sunset, her new website on
+the laptop, so light and colour on her and the place match. The source is the original generated frame with its
+painted-in tiles and confetti removed (Poisson-blended sky/tower, OpenCV inpaint). Around her head float a few frosted-glass bubbles with icons in
 the sage green of her website. Run from presentation/:  .venv/bin/python make_happy.py
 """
 import os, math
@@ -36,9 +37,12 @@ def glyph(kind, n):
         pts = [(c + (n * (.3 if k % 2 == 0 else .13)) * math.sin(k * math.pi / 5),
                 n * .53 - (n * (.3 if k % 2 == 0 else .13)) * math.cos(k * math.pi / 5)) for k in range(10)]
         d.polygon(pts, fill=255)
-    elif kind == 'chat':
-        d.rounded_rectangle([n * .22, n * .26, n * .78, n * .64], radius=n * .12, fill=255)
-        d.polygon([(n * .34, n * .6), (n * .3, n * .78), (n * .5, n * .62)], fill=255)
+    elif kind == 'chat':                       # a speech bubble with three dots: "a new message"
+        d.rounded_rectangle([n * .2, n * .25, n * .8, n * .66], radius=n * .14, fill=255)
+        d.polygon([(n * .32, n * .62), (n * .27, n * .8), (n * .48, n * .64)], fill=255)
+        for i in range(3):
+            r = n * .045; xx = n * (.36 + i * .14); yy = n * .455
+            d.ellipse([xx - r, yy - r, xx + r, yy + r], fill=0)
     elif kind == 'check':
         d.line([(n * .28, n * .52), (n * .44, n * .67), (n * .73, n * .35)], fill=255, width=int(w * 1.5), joint='curve')
     elif kind == 'pin':
@@ -69,9 +73,9 @@ def bubble(img, kind, cx, cy, n):
     t.alpha_composite(ink, ((n - g.width) // 2, (n - g.height) // 2))
     img.alpha_composite(t, (x, y))
 
-# a loose, balanced ring around her head: two on the sky side, two over the red building, one small up top
-for kind, cx, cy, n in [('heart', 862, 175, 84), ('chat', 900, 348, 70),
-                        ('calendar', 1335, 160, 80), ('star', 1310, 342, 66), ('check', 1100, 18 + 40, 0)]:
-    if n: bubble(img, kind, cx, cy, n)
+# four plain signs of a working website, mirrored around her head (axis x = 1075), all one size:
+# a like and a message on the left, a 5-star review and "found on the map" on the right
+for kind, cx, cy in [('heart', 860, 165), ('chat', 830, 335), ('star', 1290, 165), ('pin', 1320, 335)]:
+    bubble(img, kind, cx, cy, 82)
 img.convert('RGB').save(os.path.join(HERE, 'scenes', 'therapist-happy.jpg'), quality=90)
 print('therapist-happy done')

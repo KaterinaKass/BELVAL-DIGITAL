@@ -639,10 +639,10 @@ def s_end(prs, p, n=14):
     image(sl, LOGO, W / 2 - 0.5, 0.85, 1.0, 1.0)
     kick(sl, 0, 2.15, n, 'Start', align=CENTER, w=W)
     h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER, track=-0.012)   # looser: 'rt' touched
-    bw = 3.8; gap = 0.2; ow = 3.3
+    bw = ow = 3.8; gap = 0.24   # two equal buttons
     x = (W - bw - gap - ow) / 2
     big_btn(sl, x, 4.9, 'Book a Discovery Call', w=bw)
-    big_btn(sl, x + bw + gap, 4.9, 'belval-digital.lu', 'out', w=ow)
+    big_btn(sl, x + bw + gap, 4.9, 'www.belval-digital.lu', 'out', w=ow)
     text(sl, 0, 5.95, W, 0.3, 'TECHNOPORT  /  9 AVENUE DES HAUTS-FOURNEAUX  /  L-4362 ESCH-SUR-ALZETTE', size=10.5,
          font=SB, color=MUTE, align=CENTER, track=0.16)
     text(sl, 0, 6.35, W, 0.3, 'OUR BASE: TECHNOPORT BELVAL', size=10, font=SB, color=MUTE, align=CENTER, track=0.16)
