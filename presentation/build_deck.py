@@ -61,6 +61,7 @@ PERSONAS = {
     m1_list=['Sage-green brand colours', 'A page for every service', 'Online booking'],
     query='psychotherapist esch-sur-alzette', result_title='Sophie Weber – Psychotherapy in Esch-sur-Alzette',
     result_text='Individual and couples therapy in English, French and German. Book online.',
+    m3_title='Fill the\ncalendar.',
     m3=[('Website visits a month', 120, 640), ('Booking requests a month', 6, 22)],
     domain='sophieweber-therapy.lu',
     m4_list=['New logo and brand book', 'Google Business Profile', 'Instagram page with her new photos'],
@@ -84,6 +85,7 @@ PERSONAS = {
     m1_list=['Menu that is easy to update', 'Map and opening hours', 'Works great on phones'],
     query='coffee belval', result_title='Furnace Coffee – Specialty coffee in Belval',
     result_text='Open 7:30–18:00. Fresh pastries, oat milk, terrace by the blast furnaces.',
+    m3_title='Fill every\ntable.',
     m3=[('Website visits a month', 0, 900), ('Catering requests a month', 2, 15)],
     domain='furnace-coffee.lu',
     m4_list=['Logo on cups, sign and delivery bike', 'Google Business Profile with photos', 'Instagram plan'],
@@ -107,6 +109,7 @@ PERSONAS = {
     m1_list=['Schedule and speaker pages', 'Ticket sales built in', 'Partner pages for sponsors'],
     query='tech conference luxembourg', result_title='Belval Tech Days – Tech conference in Luxembourg',
     result_text='Two days, 40 speakers, 600 guests. Tickets on sale now.',
+    m3_title='Fill every\nseat.',
     m3=[('Website visits a month', 0, 4000), ('Tickets sold', 80, 600)],
     domain='belvaltechdays.lu',
     m4_list=['Event identity on banners and badges', 'Press articles in local media', 'Aftermovie and photo gallery'],
@@ -130,6 +133,7 @@ PERSONAS = {
     m1_list=['Online booking with reminders', 'Services and prices', 'Instagram gallery'],
     query='hair salon esch-sur-alzette', result_title='Glow Studio – Hair and beauty in Esch-sur-Alzette',
     result_text='Cuts, colour, styling. See free times and book online in two taps.',
+    m3_title='Fill every\nchair.',
     m3=[('Website visits a month', 150, 800), ('Online bookings a month', 0, 180)],
     domain='glowstudio-esch.lu',
     m4_list=['New logo on sign and billboard', 'Google Business Profile', 'Reels every week'],
@@ -572,7 +576,7 @@ def s_m2(prs, p, n=9):
     return sl
 
 def s_m3(prs, p, n=10):
-    sl = s_mission(prs, p, n, 3, 'Fill the\ncalendar.', p['key'] + '-growth',
+    sl = s_mission(prs, p, n, 3, p['m3_title'], p['key'] + '-growth',   # the goal in the client's own words
                    'New photos, a clear site and ads bring new people every week.')
     glass(sl, 0.88, 4.3, 6.4, 2.45, r=0.28)
     y = 4.5
