@@ -498,3 +498,11 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 @media(max-width:760px){.how ol{grid-template-columns:1fr!important}}
 .how li:nth-child(5) .nd{--c1:#ffd23d;--c2:#2ad68a}
 .how li:nth-child(4):after{--a1:#ff5a6d;--a2:#ffd23d}
+.office .ofig img{object-position:97% 50%!important}
+
+/* contact: smaller subtitle + agency email */
+#order .lead{font-size:17px!important;line-height:1.55;max-width:420px}
+#order .cmail{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:600;font-size:17px;color:#fff;text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:5px;transition:text-decoration-color .2s}
+#order .cmail:hover{text-decoration-color:#fff}
+#order .cmail svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#order .cmail+.office{margin-top:28px}
