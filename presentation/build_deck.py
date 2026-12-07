@@ -633,8 +633,9 @@ def s_why(prs, p, n=13):
 
 def s_end(prs, p, n=14):
     sl = Slide(prs); scene(sl, 'lamps')
-    rect(sl, 0, 0, W, H, NUIT2, 40)
-    gradient(sl, 0, H * 0.55, W, H * 0.45, [(0, NUIT2, 0), (100, NUIT2, 70)], angle=90)   # calm under the address
+    rect(sl, 0, 0, W, H, '05070F', 52)   # darkened, not blurred: the building stays visible
+    gradient(sl, 0, 0, W, H, [(0, '05070F', 0), (30, '05070F', 30), (70, '05070F', 30), (100, '05070F', 0)])   # a little darker behind the text column
+    gradient(sl, 0, H * 0.55, W, H * 0.45, [(0, '05070F', 0), (100, '05070F', 55)], angle=90)   # calm under the address
     image(sl, LOGO, W / 2 - 0.5, 0.85, 1.0, 1.0)
     kick(sl, 0, 2.15, n, 'Start', align=CENTER, w=W)
     h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER, track=-0.012)   # looser: 'rt' touched

@@ -42,9 +42,7 @@ save(soften(cover(src('technoport.jpg')), 3.0, 1.35, 1.05), 'technoport')
 save(soften(cover(src('powerups.jpg')), 2.8, 1.2, 1.05), 'strengths')
 print('backgrounds done')
 # last slide: a three-legged Belval lamp against the Maison du Savoir (user photo), blurred for the centred text
-_l = soften(cover(src('belval-lamp-sky.jpg')), 6, 1.0, 1.1, 1.0)
-_tone = ImageOps.colorize(_l.convert('L'), black='#0A0E2E', mid='#5A3496', white='#FFB58A')   # brand night blue, violet, peach
-save(ImageEnhance.Color(Image.blend(_l, _tone, 0.72)).enhance(1.15), 'lamps')
+save(soften(cover(src('belval-lamp-sky.jpg')), 1.2, 1.1, 1.05, 0.95), 'lamps')   # the photo's own colours, only a touch soft
 
 # slide 2: Place des Hauts-Fourneaux at dusk (user photo), cropped to the buildings at the back, turned to night
 def night(im):
