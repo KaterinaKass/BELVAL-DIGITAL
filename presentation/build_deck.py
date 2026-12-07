@@ -266,31 +266,31 @@ def mark_png(color, mark):
         im.resize((n * 2, n * 2), Image.LANCZOS).save(path); _marks[key] = path
     return _marks[key]
 
-def arrow_png(bg, fg):
-    """Round button badge with a bold arrow, drawn 8x and scaled down so the edges stay clean."""
-    key = ('arrow', bg, fg)
+def arrow_png(color):
+    """The website's arrow (svg path M3 10h13 M11 5l5 5-5 5, stroke 1.8 of 20, round ends), drawn 16x and scaled down."""
+    key = ('arrow', color)
     if key not in _marks:
-        n, k = 96, 8; N = n * k
+        n, k = 80, 16; N = n * k; u = N / 20
         im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.ellipse([0, 0, N - 1, N - 1], fill='#' + bg)
-        w = int(N * 0.095); c = '#' + fg
-        tail, tip, y = (N * .28, N * .5), (N * .72, N * .5), N * .5
-        for seg in [(tail, tip), ((N * .53, N * .31), tip), ((N * .53, N * .69), tip)]:
-            d.line(seg, fill=c, width=w)
-            for px_, py_ in seg: d.ellipse([px_ - w / 2, py_ - w / 2, px_ + w / 2, py_ + w / 2], fill=c)
-        path = os.path.join(OUT, f'.arrow-{bg}-{fg}.png')
+        w = round(1.8 * u); c = '#' + color
+        for seg in [((3, 10), (16, 10)), ((11, 5), (16, 10)), ((16, 10), (11, 15))]:
+            pts = [(x * u, y * u) for x, y in seg]
+            d.line(pts, fill=c, width=w)
+            for px_, py_ in pts: d.ellipse([px_ - w / 2, py_ - w / 2, px_ + w / 2, py_ + w / 2], fill=c)
+        path = os.path.join(OUT, f'.arrow-{color}.png')
         im.resize((n * 2, n * 2), Image.LANCZOS).save(path); _marks[key] = path
     return _marks[key]
 
 def big_btn(sl, x, y, label, kind='iv', w=3.6, size=15):
-    """Last-slide button: taller pill, the label centred in it, a round arrow badge at the right end."""
+    """Last-slide button, as on the website: pill, label and thin arrow side by side, the pair centred in the pill."""
     hh = 0.66
     if kind == 'iv': rect(sl, x, y, w, hh, IVORY, r=hh / 2)
     else: rect(sl, x, y, w, hh, IVORY, 8, line=IVORY, line_alpha=45, lw=1, r=hh / 2)
-    d = hh - 0.14
-    image(sl, arrow_png(BLEU if kind == 'iv' else IVORY, IVORY if kind == 'iv' else BLEU), x + w - d - 0.07, y + 0.07, d, d)
-    text(sl, x + 0.2, y, w - d - 0.34, hh, label, size=size, font=SB, color=BLEU if kind == 'iv' else IVORY,
-         align=CENTER, anchor=MIDDLE, shadow=False)
+    col = BLEU if kind == 'iv' else IVORY
+    tw = _tw(label, size, 'Manrope-SemiBold.ttf'); a = size * 1.25 / 72; gap = size * 0.85 / 72   # website: 18px arrow, 12px gap at 16px text
+    x0 = x + (w - tw - gap - a) / 2
+    text(sl, x0 - 0.05, y, tw + 0.1, hh, label, size=size, font=SB, color=col, align=CENTER, anchor=MIDDLE, shadow=False)
+    image(sl, arrow_png(col), x0 + tw + gap, y + (hh - a) / 2, a, a)
 
 def ck(sl, x, y, color=ACC, size=0.24, mark='✓'):
     """Website CK icon: filled circle with a check (or a cross)."""
@@ -474,18 +474,21 @@ def s_crew(prs, p, n=7):
         picture(sl, crew_card(k), x, y, cw, chh, radius=0.28)
         rect(sl, x, y, cw, chh, None, line=IVORY, line_alpha=22, lw=0.75, r=0.28)
         text(sl, x + 0.25, y + chh - 0.62, cw - 0.4, 0.45, nm, size=24, font=XB, color=IVORY, track=-0.03)
-        chip(sl, x + (cw - (0.4 + len(role) * 11 * 0.0122)) / 2, y + chh + 0.18, role, col)   # centred under the photo
-        text(sl, x + 0.05, y + chh + 0.62, cw - 0.1, 1.0, ab, size=12.5, font=MD, color=IVORY, shadow=False, line=1.2, align=CENTER)
+        rect(sl, x, y + chh + 0.18, cw, 0.42, col, 6, line=col, line_alpha=75, lw=0.9, r=0.21)   # as wide as the photo
+        text(sl, x, y + chh + 0.18, cw, 0.42, role.upper(), size=11, font=SB, color=col, align=CENTER, anchor=MIDDLE,
+             shadow=False, track=0.12)
+        text(sl, x + 0.05, y + chh + 0.74, cw - 0.1, 1.0, ab, size=12.5, font=MD, color=IVORY, shadow=False, line=1.2, align=CENTER)
     notes(sl, 'Ekaterina designs the website. Jean-Paul shoots the photos. Denis, our software engineer, sets up domain and hosting. Anastasia brings people through Google and ads.')
     return sl
 
 def s_mission(prs, p, n, m, name, bg, body):
     sl = Slide(prs); scene(sl, bg); shade_left(sl, 94, 72)
     brand(sl)
-    line_mark(sl, 0.62, 1.32, 3.0)
+    one = '\n' not in name   # a one-line title: everything below moves up
+    line_mark(sl, 0.62, 1.32, 2.35 if one else 3.0)
     kick(sl, 0.88, 1.25, n, f'Mission {m} of 4')
-    h(sl, 0.85, 1.65, 6.6, name, size=52)
-    lead(sl, 0.88, 3.35, 5.8, body, 16, IVORY)
+    h(sl, 0.85, 1.65, 7.5, name, size=52)
+    lead(sl, 0.88, 2.7 if one else 3.35, 5.8, body, 16, IVORY)
     return sl
 
 def s_m1(prs, p, n=8):
@@ -580,12 +583,12 @@ def s_m3(prs, p, n=10):
     return sl
 
 def s_m4(prs, p, n=11):
-    sl = s_mission(prs, p, n, 4, 'Own the\ncity.', p['key'] + '-brand',
+    sl = s_mission(prs, p, n, 4, 'Own the city.', p['key'] + '-brand',
                    'Ekaterina gives the brand one look everywhere. Our engineer Denis connects a short, clear domain.')
-    rect(sl, 0.88, 4.5, 6.0, 0.8, IVORY, 10, line=IVORY, line_alpha=50, lw=1, r=0.4)
-    image(sl, GLOBE, 1.13, 4.68, 0.44, 0.44)
-    text(sl, 1.75, 4.5, 5.0, 0.8, p['domain'], size=24, font=XB, color=IVORY, anchor=MIDDLE, track=-0.02)
-    checks(sl, 0.88, 5.6, 6, p['m4_list'], color='1FA971')
+    rect(sl, 0.88, 3.95, 6.0, 0.8, IVORY, 10, line=IVORY, line_alpha=50, lw=1, r=0.4)
+    image(sl, GLOBE, 1.13, 4.13, 0.44, 0.44)
+    text(sl, 1.75, 3.95, 5.0, 0.8, p['domain'], size=24, font=XB, color=IVORY, anchor=MIDDLE, track=-0.02)
+    checks(sl, 0.88, 5.05, 6, p['m4_list'], color='1FA971')
     notes(sl, 'Now the brand is on the street, on the phone and in Google. And the domain is easy to remember.')
     return sl
 
@@ -629,7 +632,8 @@ def s_why(prs, p, n=13):
 
 def s_end(prs, p, n=14):
     sl = Slide(prs); scene(sl, 'lamps')
-    rect(sl, 0, 0, W, H, NUIT2, 58)
+    rect(sl, 0, 0, W, H, NUIT2, 40)
+    gradient(sl, 0, H * 0.55, W, H * 0.45, [(0, NUIT2, 0), (100, NUIT2, 70)], angle=90)   # calm under the address
     image(sl, LOGO, W / 2 - 0.5, 0.85, 1.0, 1.0)
     kick(sl, 0, 2.15, n, 'Start', align=CENTER, w=W)
     h(sl, 0, 2.55, W, 'Your mission\nstarts now.', size=70, align=CENTER, track=-0.012)   # looser: 'rt' touched
