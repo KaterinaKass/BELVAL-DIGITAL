@@ -480,3 +480,8 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 .pkv4{--a:#ff4b3a;--b:#ffc23d;--c:#ff7a2a}
 .pack.pk4 .add.full{--x:#ff4b3a;--y:#ff7a2a;--z:#ffb02e}
 .oth.pk4{background:linear-gradient(135deg,#ff4b3a,#ff7a2a 55%,#ffc23d)}
+
+/* map link sits on the office photo */
+.office .ofig{position:relative}.office .ofig .omap{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;padding:56px 22px 18px!important;background:linear-gradient(transparent,#0b0e2bd9)!important;color:#fff;display:flex!important;justify-content:flex-start;text-shadow:0 1px 8px #0008;z-index:2}
+/* order thumbnails: round */
+.olist .oth{width:48px!important;height:48px!important;border-radius:50%!important}.picked .oth{width:32px!important;height:32px!important;border-radius:50%!important}
