@@ -2,7 +2,7 @@
 import html,hashlib
 OFFICE='Technoport<br>9, avenue des Hauts-Fourneaux<br>L-4362 Esch-sur-Alzette, Luxembourg'
 MAP='https://www.google.com/maps/search/?api=1&amp;query=Technoport+9+avenue+des+Hauts-Fourneaux+Esch-sur-Alzette'
-EMAIL='hello@belvaldigital.lu'  # TODO: confirm the real address
+EMAIL='hello@belvaldigital.lu'
 e=html.escape
 def btn(n,cat,label='Add to order',cls=''):
     return f'<button class="add {cls}" type="button" aria-pressed="false" data-k="{e(cat+": "+n,True)}" data-label="{label}" aria-label="{label}: {e(n,True)}">{label}</button>'
