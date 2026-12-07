@@ -223,12 +223,16 @@ def btn(sl, x, y, label, kind='iv', w=None, size=14):
     big_btn(sl, x, y, label, kind, w=w, size=size, hh=0.56)
     return w
 
+def chip_w(label, size=11):
+    lab = label.upper(); return _tw(lab, size, 'Manrope-SemiBold.ttf') + len(lab) * 0.12 * size / 72 + 0.4
+
 def chip(sl, x, y, label, color=IVORY, size=11, fill=None):
     """Website .chips li: outlined pill."""
-    w = 0.4 + len(label) * size * 0.0122
+    lab, tr = label.upper(), 0.12 * size / 72              # letter spacing also trails the last letter
+    w = chip_w(label, size)
     if fill: rect(sl, x, y, w, 0.32, fill, r=0.16)
     else: rect(sl, x, y, w, 0.32, color, 6, line=color, line_alpha=75, lw=0.9, r=0.16)
-    text(sl, x, y + 0.015, w, 0.32, label.upper(), size=size, font=SB, color=NUIT if fill else color, align=CENTER,
+    text(sl, x + tr / 2, y, w, 0.32, lab, size=size, font=SB, color=NUIT if fill else color, align=CENTER,   # +tr/2: optically centred
          anchor=MIDDLE, shadow=False, track=0.12)
     return w
 
@@ -378,7 +382,7 @@ def s_select(prs, p, n=3):
              color=IVORY if sel else '9AA0AE', track=-0.02)
         text(sl, x + 0.25, y + chh - 0.46, cw - 0.4, 0.3, q['name'], size=12, font=MD, color=MUTE if sel else '7A7F8C')
         if sel:   # the selection marker sits under the chosen card, like a game's 'player 1' cursor; the cards stay alike
-            pw = 0.4 + len('Player 1') * 11 * 0.0122
+            pw = chip_w('Player 1')
             chip(sl, x + (cw - pw) / 2, y + chh + 0.2, 'Player 1', fill=GOLD)
     notes(sl, 'Every business is different. Today we play as ' + p['name'] + '.')
     return sl
