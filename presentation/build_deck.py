@@ -377,7 +377,9 @@ def s_select(prs, p, n=3):
         text(sl, x + 0.25, y + chh - 0.88, cw - 0.4, 0.4, q['select_label'], size=19, font=XB,
              color=IVORY if sel else '9AA0AE', track=-0.02)
         text(sl, x + 0.25, y + chh - 0.46, cw - 0.4, 0.3, q['name'], size=12, font=MD, color=MUTE if sel else '7A7F8C')
-        if sel: chip(sl, x + 0.24, y + 0.24, 'Player 1', fill=IVORY)   # the same light pill as on the website
+        if sel:   # the selection marker sits under the chosen card, like a game's 'player 1' cursor; the cards stay alike
+            pw = 0.4 + len('Player 1') * 11 * 0.0122
+            chip(sl, x + (cw - pw) / 2, y + chh + 0.2, 'Player 1', fill=GOLD)
     notes(sl, 'Every business is different. Today we play as ' + p['name'] + '.')
     return sl
 
