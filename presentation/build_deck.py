@@ -251,17 +251,18 @@ def mark_png(color, mark):
         n, k = 96, 8; N = n * k
         im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         d.ellipse([0, 0, N - 1, N - 1], fill='#' + color)
+        ink = '#' + NUIT if color == GOLD else 'white'   # a dark tick reads better on gold
         w = int(N * 0.105)
         if mark == '✓':
             pts = [(N * .29, N * .52), (N * .44, N * .66), (N * .72, N * .36)]
         else:
             pts = None
             for a, b in [((.34, .34), (.66, .66)), ((.66, .34), (.34, .66))]:
-                d.line([(N * a[0], N * a[1]), (N * b[0], N * b[1])], fill='white', width=w)
-                for px_, py_ in (a, b): d.ellipse([N * px_ - w / 2, N * py_ - w / 2, N * px_ + w / 2, N * py_ + w / 2], fill='white')
+                d.line([(N * a[0], N * a[1]), (N * b[0], N * b[1])], fill=ink, width=w)
+                for px_, py_ in (a, b): d.ellipse([N * px_ - w / 2, N * py_ - w / 2, N * px_ + w / 2, N * py_ + w / 2], fill=ink)
         if pts:
-            d.line(pts, fill='white', width=w, joint='curve')
-            for px_, py_ in (pts[0], pts[-1]): d.ellipse([px_ - w / 2, py_ - w / 2, px_ + w / 2, py_ + w / 2], fill='white')
+            d.line(pts, fill=ink, width=w, joint='curve')
+            for px_, py_ in (pts[0], pts[-1]): d.ellipse([px_ - w / 2, py_ - w / 2, px_ + w / 2, py_ + w / 2], fill=ink)
         path = os.path.join(OUT, f'.mark-{color}-{"ok" if mark == "✓" else "no"}.png')
         im.resize((n * 2, n * 2), Image.LANCZOS).save(path); _marks[key] = path
     return _marks[key]
@@ -602,12 +603,13 @@ def s_complete(prs, p, n=12):
     # rewards: a 2-column grid of equal pills, text left-aligned and vertically centred, no plus signs
     pw, ph, gx, gy = 2.7, 0.46, 0.14, 0.13
     fs = 11.5   # one size for all labels: the largest at which the longest still fits on one line (letter-spacing incl.)
-    while fs > 9 and max(_tw(r.upper(), fs, 'Manrope-SemiBold.ttf') + len(r) * fs * 0.1 / 72 for r in p['rewards']) > pw - 0.48:
+    while fs > 9 and max(_tw(r.upper(), fs, 'Manrope-SemiBold.ttf') + len(r) * fs * 0.1 / 72 for r in p['rewards']) > pw - 0.7:
         fs -= 0.5
     for i, r in enumerate(p['rewards']):
         x = 0.88 + (i % 2) * (pw + gx); y = 4.5 + (i // 2) * (ph + gy)
         rect(sl, x, y, pw, ph, IVORY, 8, line=IVORY, line_alpha=60, lw=1, r=ph / 2)
-        text(sl, x + 0.24, y, pw - 0.3, ph, r.upper(), size=fs, font=SB, color=IVORY, anchor=MIDDLE,
+        ck(sl, x + 0.12, y + (ph - 0.26) / 2, GOLD, size=0.26)   # done: a gold tick before each reward
+        text(sl, x + 0.48, y, pw - 0.54, ph, r.upper(), size=fs, font=SB, color=IVORY, anchor=MIDDLE,
              track=0.1, shadow=False)
     notes(sl, 'Ready-made package, one team, one week for the website. ' + p['name'] + ' now gets clients online.')
     return sl
