@@ -11,6 +11,7 @@ The PDF is drawn by the script itself (deck_kit.py), with no PowerPoint or Keyno
 Scenes live in scenes/ (generated with Figma AI). Edit the texts below.
 """
 import os, sys
+import embed_fonts
 from PIL import Image, ImageDraw
 from pptx import Presentation
 from pptx.util import Inches
@@ -668,7 +669,7 @@ def build(k, preview=None):
     slides = [f(prs, p) for f in SLIDES]
     # no page counter in the corner: the kicker already numbers the slide, and viewers show their own "Page 4 / 14"
     base = os.path.join(OUT, f'belval-digital-{k}')
-    prs.save(base + '.pptx')
+    prs.save(base + '.pptx'); embed_fonts.embed(base + '.pptx')   # Manrope inside the file: same look without it installed
     pages = [sl.im.convert('RGB') for sl in slides]
     pages[0].save(base + '.pdf', save_all=True, append_images=pages[1:], resolution=150, quality=88)
     if preview:
