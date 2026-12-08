@@ -108,7 +108,7 @@ GTA=('<section id="gta" class="gta" aria-label="GTA VII Belval, the game"><div c
 '<h2>Wanted:<br><span>more clients</span></h2><p>Welcome to GTA VII. Belval, Luxembourg. The rent is high, the rivals are online, and the clients went to whoever showed up on Google first. Four locals. One week. Time to take back the city.</p>'
 '<button type="button" class="xgo" id="xgo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Press start</button><span class="xmeta">5 steps · 3 min</span>'
 '<div class="xload" aria-live="polite"><div class="xlrow"><span>LOADING</span><span id="xpc">0%</span></div><div class="xlbar"><i id="xlb"></i></div><div class="xtip" id="xtip">Tip: no Google profile? Even the cops can\'t find you.</div></div></div></div>'
-'<div class="xsp" id="xsp"><div><div class="xgame"><iframe id="xgame" title="GTA VII Belval, the game" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div></div>'
+'<div class="xsp" id="xsp"><div><div class="xgame"><iframe id="xgame" title="GTA VII Belval, the game" allow="autoplay; fullscreen; web-share; clipboard-write" allowfullscreen></iframe></div></div></div>'
 '</div></section>')
 k7=head('VISIBILITY','Be seen by the right people.','Choose one service or combine several.')
 k8=head('VIDEO AND CONTENT','Stories people watch.','We film and photograph in the studio, at your event or in your office.')
