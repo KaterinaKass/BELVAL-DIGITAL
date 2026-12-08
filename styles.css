@@ -509,3 +509,51 @@ form textarea{resize:none;field-sizing:content;min-height:96px;max-height:320px;
 /* footer: colour hover, no underline */
 footer a{transition:color .2s}
 footer a:hover{text-decoration:none!important;color:#b89cff!important}
+
+/* GTA VII Belval banner (after Our work). Shown on laptops, desktops and tablets; hidden on phones. */
+.gta{padding-top:0}
+.xsb{position:relative;border-radius:28px;overflow:hidden;color:#fff;min-height:560px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:48px 56px;background:#2a1408 url(assets/img/gta/belval.webp) 50% 18%/cover;isolation:isolate}
+.xsb:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b071022 0%,#0b071044 40%,#0b0710d9 62%,#0b0710f2 100%),linear-gradient(0deg,#0b0710cc 0%,#0b071000 45%)}
+.xsb:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);pointer-events:none}
+.xlogo-col{display:flex;flex-direction:column;align-items:center;gap:40px}
+.xlogo{position:relative;width:clamp(300px,38vw,520px);filter:drop-shadow(0 14px 30px #000a)}
+.xlogo img{display:block;width:100%;height:auto}
+.xcity{position:absolute;left:50%;bottom:-6%;translate:-50% 0;rotate:-4deg;font:400 30px 'Bowlby One',Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#2a1150;padding:6px 18px;border-radius:3px;box-shadow:0 4px 14px #0007}
+.xcast{display:flex;gap:10px}
+.xcast button{position:relative;width:96px;aspect-ratio:3/4;padding:0;border:2px solid #ffffff55;border-radius:4px;background:#000;overflow:hidden;cursor:pointer;color:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.xcast img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:saturate(.9) brightness(.85);transition:filter .2s,transform .3s}
+.xcast span{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;text-align:left;font:400 13px 'Bowlby One',Manrope,sans-serif;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(transparent,#000d)}
+.xcast button:after{content:"Play";position:absolute;top:6px;left:6px;font:800 9px Manrope;letter-spacing:.14em;text-transform:uppercase;background:#ffd23d;color:#000;padding:3px 6px;border-radius:2px;opacity:0;transition:opacity .2s}
+.xcast button:hover,.xcast button:focus-visible{transform:translateY(-4px);border-color:#ffd23d;box-shadow:0 0 0 2px #ffd23d,0 12px 24px #000a}
+.xcast button:hover img,.xcast button:focus-visible img{filter:none;transform:scale(1.06)}.xcast button:hover:after,.xcast button:focus-visible:after{opacity:1}
+.xkick{font:700 12px Manrope;letter-spacing:.22em;text-transform:uppercase;color:#ffd23d;display:flex;align-items:center;gap:10px}
+.xkick i{width:8px;height:8px;border-radius:50%;background:#ff3a3a;box-shadow:0 0 10px #ff3a3a;animation:xrec 1.2s infinite}
+@keyframes xrec{50%{opacity:.2}}
+.xstars{display:flex;gap:8px;margin:22px 0 10px}
+.xstars b{width:30px;height:30px;background:#ffd23d;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 0 6px #ffd23d);animation:xstar 2.4s infinite}
+.xstars b:nth-child(2){animation-delay:.25s}.xstars b:nth-child(3){animation-delay:.5s}.xstars b:nth-child(4){animation-delay:.75s}.xstars b:nth-child(5){animation-delay:1s}
+@keyframes xstar{0%,60%,100%{opacity:1}30%{opacity:.25}}
+.xsb h2{font:800 italic clamp(2.6rem,1.6rem + 3.4vw,4.6rem)/.92 Manrope;letter-spacing:-.02em;margin:0;text-transform:uppercase;color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:4px 4px 0 #000}
+.xsb h2 span{color:#ffd23d}
+.xsb p{font:500 18px/1.5 Manrope;color:#f4f0e8d9;max-width:440px;margin:18px 0 28px}
+.xgo{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 34px;border-radius:4px;border:3px solid #000;background:#ffd23d;color:#000;font:800 italic 20px Manrope;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:6px 6px 0 #000;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s;animation:xblink 1.6s steps(1) infinite}
+.xgo:hover,.xgo:focus-visible{animation:none;background:#fff;color:#000}
+.xgo:active{background:#ffd23d;color:#000;border-color:#000}
+@keyframes xblink{50%{background:#fff}}
+.xgo svg{width:16px;height:16px;fill:currentColor}
+.xmeta{display:inline-block;margin-left:18px;font:600 14px Manrope;color:#f4f0e8a6}
+.xload{display:none;max-width:420px}
+.xsb.loading .xgo,.xsb.loading .xmeta{display:none}.xsb.loading .xload{display:block}
+.xlbar{height:14px;border:2px solid #fff;border-radius:3px;padding:2px}
+.xlbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#ffd23d 0 14px,#ffb02e 14px 16px);transition:width .1s linear}
+.xlrow{display:flex;justify-content:space-between;font:800 14px Manrope;letter-spacing:.18em;margin-bottom:10px}
+.xtip{font:500 14px Manrope;color:#f4f0e8b3;margin-top:12px}
+.xsp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1)}
+.xsp.open{grid-template-rows:1fr}
+.xsp>div{overflow:hidden}
+.xgame{position:relative;height:min(86vh,820px);border-radius:24px;overflow:hidden;background:#0b0710;margin-top:18px}
+.xgame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:1000px){.xsb{grid-template-columns:1fr;padding:40px 32px;background-position:30% 18%}.xsb:before{background:linear-gradient(0deg,#0b0710f2 0%,#0b0710aa 55%,#0b071033 100%)}.xgame{height:min(80vh,760px)}}
+@media(prefers-reduced-motion:reduce){.xgo,.xstars b,.xkick i{animation:none}}
+/* phones (portrait, or landscape with a short touch screen): no game block */
+@media(max-width:699px),(pointer:coarse) and (max-height:500px){.gta{display:none}}

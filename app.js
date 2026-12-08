@@ -88,3 +88,17 @@ cs.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.se
 const upd=()=>{const x=st.scrollLeft+st.clientWidth/2;let k=0;cs.forEach((c,i)=>{if(c.offsetLeft<=x)k=i});[...d.children].forEach((b,i)=>b.setAttribute('aria-current',i==k))};st.addEventListener('scroll',upd,{passive:true});upd()}}
 {const c=document.querySelector('#compare details');if(c){const op=()=>{if(location.hash=='#compare')c.open=true};document.querySelectorAll('a[href="#compare"]').forEach(a=>a.addEventListener('click',()=>c.open=true));addEventListener('hashchange',op);op()}}
 document.querySelectorAll('form textarea').forEach(t=>{if(CSS.supports('field-sizing','content'))return;const f=()=>{t.style.height='auto';t.style.height=Math.min(320,t.scrollHeight+2)+'px'};t.addEventListener('input',f)});
+
+// GTA VII Belval: Press start shows a loading bar, then the game opens below the banner (not on phones: the section is hidden there).
+{const sb=document.getElementById('xsb'),sp=document.getElementById('xsp'),game=document.getElementById('xgame');if(sb&&sp&&game&&getComputedStyle(sb.closest('section')).display!='none'){const GAME='/game/?embed=1',pc=document.getElementById('xpc'),lb=document.getElementById('xlb'),tip=document.getElementById('xtip'),
+tips=["Tip: no Google profile? Even the cops can't find you.",'Tip: five buttons on a homepage is a getaway car with five steering wheels.','Tip: a site that loads in 6 seconds just drove your client to a rival.',"Tip: reviews are respect. Earn them, don't buy them."];let busy=false;
+const open=()=>{sp.classList.add('open');setTimeout(()=>sp.scrollIntoView({behavior:'smooth',block:'start'}),350)};
+const start=()=>{if(busy)return;if(sp.classList.contains('open')){sp.scrollIntoView({behavior:'smooth',block:'start'});return}busy=true;sb.classList.add('loading');if(!game.getAttribute('src'))game.src=GAME;let p=0,t=0;
+const tm=setInterval(()=>{p=Math.min(100,p+Math.random()*9+3);pc.textContent=Math.round(p)+'%';lb.style.width=p+'%';if(++t%8==0)tip.textContent=tips[(t/8)%tips.length];if(p>=100){clearInterval(tm);setTimeout(()=>{sb.classList.remove('loading');lb.style.width='0';pc.textContent='0%';busy=false;open()},250)}},90)};
+document.getElementById('xgo').addEventListener('click',start);sb.querySelectorAll('.xcast button').forEach(b=>b.addEventListener('click',start));
+const close=()=>{sp.classList.remove('open');sb.scrollIntoView({behavior:'smooth',block:'center'})};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&sp.classList.contains('open')&&!document.fullscreenElement)close()});
+// the game's own Close button sends {type:'belval-game:close'}
+// the game's Close button sends 'belval-game:close'; its final "Book a Discovery Call" sends 'belval-game:book' (close the game, add the call to the order, go to the form)
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==game.contentWindow||!e.data)return;if(e.data.type==='belval-game:close')close();
+else if(e.data.type==='belval-game:book'){sp.style.transition='none';sp.classList.remove('open');void sp.offsetHeight;sp.style.transition='';const a=document.querySelector('a[data-pick="Discovery call"][href="#order"]');if(a)a.click();else location.hash='#order'}})}}
