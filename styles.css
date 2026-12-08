@@ -578,3 +578,5 @@ footer a:hover{text-decoration:none!important;color:#b89cff!important}
 /* form sending: honeypot hidden, status line */
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .fstat{margin:0;font-size:14px;font-weight:600}.fstat.err{color:#ffb4a8}.fstat:empty{display:none}
+/* Add to order on photo cards (video, branding): full card width */
+.over .add{display:flex;align-items:center;justify-content:center;width:100%}
