@@ -101,7 +101,7 @@ WORK=[('byborg2','Byborg Enterprises','Online entertainment','A company with a s
 ('cyberr3','Cyberr','Cyber and tech network','A network made for tech.','Website for a professional network where tech people meet, learn and find work.',['Website','Online community'],'cyberr.ai','https://cyberr.ai/',('#17102f','#5b2fd0'),(1400,1193)),
 ('devfest2','DevFest Luxembourg','Tech conference','One page for the whole event.','Conference website with the schedule, speakers, partners and tickets in one place.',['Conference website','Tickets'],'DevFest Luxembourg 2027','https://devfest.lu',('#0d2a4f','#2f7bea'),(1200,994))]
 works=''.join(f'<article class="pj" style="--k:{i};--a:{c[0]};--b:{c[1]}"><div class="pt"><p class="pn0"><i></i><b>{i+1:02d}</b> / {len(WORK):02d}</p><p class="caps">{n} <i>/</i> {f}</p><h3>{t.rstrip(".")}</h3><p>{d}</p>{chips(l)}'+(f'<a class="btn iv" href="{u}" target="_blank" rel="noopener">View the project {AR}</a>' if u else '')+f'</div><div class="pv"><img class="pvi" src="assets/img/w/{k}.webp" alt="{n} website, first screen" width="{z[0]}" height="{z[1]}" loading="lazy"></div><span class="sh"></span></article>' for i,(k,n,f,t,d,l,dom,u,c,z) in enumerate(WORK))
-GTA=('<section id="gta" class="gta" aria-label="GTA VII Belval, the game"><div class="wrap">'
+GTA_IN=(''
 '<div class="xsb" id="xsb"><div class="xlogo-col"><div class="xlogo"><img src="assets/img/gta/gta7.svg" alt="Grand Theft Auto VII" width="1270" height="744" loading="lazy"><span class="xcity">Belval</span></div>'
 '<div class="xcast" role="group" aria-label="Choose your player">'+''.join(f'<button type="button"><img src="assets/img/gta/p-{k}.webp" alt="" loading="lazy"><span>{n}</span></button>' for k,n in [('cafe','Marco'),('salon','Nadia'),('therapist','Sophie'),('conf','Léa')])+'</div></div>'
 '<div class="xtxt"><div class="xkick"><i></i>GTA VII · Belval edition</div><div class="xstars" role="img" aria-label="Wanted level 5 of 5"><b></b><b></b><b></b><b></b><b></b></div>'
@@ -109,7 +109,10 @@ GTA=('<section id="gta" class="gta" aria-label="GTA VII Belval, the game"><div c
 '<button type="button" class="xgo" id="xgo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Press start</button><span class="xmeta">5 steps · 3 min</span>'
 '<div class="xload" aria-live="polite"><div class="xlrow"><span>LOADING</span><span id="xpc">0%</span></div><div class="xlbar"><i id="xlb"></i></div><div class="xtip" id="xtip">Tip: no Google profile? Even the cops can\'t find you.</div></div></div></div>'
 '<div class="xsp" id="xsp"><div><div class="xgame"><iframe id="xgame" title="GTA VII Belval, the game" allow="autoplay; fullscreen; web-share; clipboard-write" allowfullscreen></iframe></div></div></div>'
-'</div></section>')
+'')
+# The game banner lives in its own file, loaded by app.js in the browser; robots.txt keeps search engines away from it and from /game/.
+import os as _os;_os.makedirs('gta',exist_ok=True);open('gta/banner.html','w').write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'+GTA_IN)
+GTA=f'<section id="gta" class="gta" aria-label="Interactive game" hidden><div class="wrap" id="gtaslot" data-src="gta/banner.html?{V("gta/banner.html")}"></div></section>'
 k7=head('VISIBILITY','Be seen by the right people.','Choose one service or combine several.')
 k8=head('VIDEO AND CONTENT','Stories people watch.','We film and photograph in the studio, at your event or in your office.')
 k9=head('PHOTOGRAPHY','Photo packages.','Our photographer is Jean-Paul Kieffer. He has more than 30 years of experience and works in his own studio in Luxembourg.')
@@ -119,7 +122,7 @@ H=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BELVAL DIGITAL | Your Business Online. In Just One Week.</title>
 <meta name="description" content="Fast, creative, AI-driven digital studio for small businesses, startups and independent professionals in Luxembourg.">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#05070d"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope.woff2"><link rel="stylesheet" href="styles.css?{V('styles.css')}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" media="print" onload="this.media='all'"><script>document.documentElement.className='js'</script></head><body id="top">
+<meta name="theme-color" content="#05070d"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope.woff2"><link rel="stylesheet" href="styles.css?{V('styles.css')}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" media="print" onload="this.media='all'"><script>document.documentElement.className='js'</script></head><body id="top">
 <header><div class="wrap bar0"><a class="logo" href="#top">{LOGO}<span>BELVAL DIGITAL</span></a><nav id="nav" aria-label="Main">{''.join(f'<a href="#{i}">{t}</a>' for i,t in NAV)}<a class="btn bl mcall" href="#order" data-pick="Discovery call">Book a Discovery Call</a></nav>{CART}<a class="btn iv hc" href="#order">Contact us</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div></header>
 <main>
 <section class="hero" id="hero"><canvas id="silk" aria-hidden="true"></canvas><div class="veil"></div><div class="wrap hin"><p class="caps">Belval Digital <i>/</i> Digital studio <i>/</i> Luxembourg</p>

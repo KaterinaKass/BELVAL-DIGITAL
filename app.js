@@ -90,7 +90,8 @@ const upd=()=>{const x=st.scrollLeft+st.clientWidth/2;let k=0;cs.forEach((c,i)=>
 document.querySelectorAll('form textarea').forEach(t=>{if(CSS.supports('field-sizing','content'))return;const f=()=>{t.style.height='auto';t.style.height=Math.min(320,t.scrollHeight+2)+'px'};t.addEventListener('input',f)});
 
 // GTA VII Belval: Press start shows a loading bar, then the game opens below the banner (not on phones: the section is hidden there).
-{const sb=document.getElementById('xsb'),sp=document.getElementById('xsp'),game=document.getElementById('xgame');if(sb&&sp&&game&&getComputedStyle(sb.closest('section')).display!='none'){const GAME='/game/?embed=1',pc=document.getElementById('xpc'),lb=document.getElementById('xlb'),tip=document.getElementById('xtip'),
+{const slot=document.getElementById('gtaslot'),sec=slot&&slot.closest('section');if(sec&&(sec.hidden=false,getComputedStyle(sec).display!='none'))fetch(slot.dataset.src).then(r=>r.ok?r.text():Promise.reject()).then(h=>{slot.innerHTML=h.replace(/^[\s\S]*?<meta name="robots"[^>]*>/,'');gta()}).catch(()=>{sec.hidden=true});else if(sec)sec.hidden=true;
+function gta(){const sb=document.getElementById('xsb'),sp=document.getElementById('xsp'),game=document.getElementById('xgame');if(sb&&sp&&game){const GAME='/game/?embed=1',pc=document.getElementById('xpc'),lb=document.getElementById('xlb'),tip=document.getElementById('xtip'),
 tips=["Tip: no Google profile? Even the cops can't find you.",'Tip: five buttons on a homepage is a getaway car with five steering wheels.','Tip: a site that loads in 6 seconds just drove your client to a rival.',"Tip: reviews are respect. Earn them, don't buy them."];let busy=false;
 const open=()=>{sp.classList.add('open');setTimeout(()=>sp.scrollIntoView({behavior:'smooth',block:'start'}),350)};
 const start=()=>{if(busy)return;if(sp.classList.contains('open')){sp.scrollIntoView({behavior:'smooth',block:'start'});return}busy=true;sb.classList.add('loading');if(!game.getAttribute('src'))game.src=GAME;let p=0,t=0;
@@ -101,4 +102,4 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&sp.classList.contains('open')
 // the game's own Close button sends {type:'belval-game:close'}
 // the game's Close button sends 'belval-game:close'; its final "Book a Discovery Call" sends 'belval-game:book' (close the game, add the call to the order, go to the form)
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==game.contentWindow||!e.data)return;if(e.data.type==='belval-game:close')close();
-else if(e.data.type==='belval-game:book'){sp.style.transition='none';sp.classList.remove('open');void sp.offsetHeight;sp.style.transition='';const a=document.querySelector('a[data-pick="Discovery call"][href="#order"]');if(a)a.click();else location.hash='#order'}})}}
+else if(e.data.type==='belval-game:book'){sp.style.transition='none';sp.classList.remove('open');void sp.offsetHeight;sp.style.transition='';const a=document.querySelector('a[data-pick="Discovery call"][href="#order"]');if(a)a.click();else location.hash='#order'}})}}}
