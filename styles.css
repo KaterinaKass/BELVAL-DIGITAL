@@ -515,7 +515,7 @@ footer a{transition:color .2s}
 footer a:hover{text-decoration:none!important;color:#b89cff!important}
 
 /* GTA VII Belval banner (after Our work). Shown on laptops, desktops and tablets; hidden on phones. */
-.gta{padding-top:clamp(64px,7vw,112px)}
+.gta{padding-top:clamp(64px,7vw,112px);padding-bottom:0}
 .xsb{position:relative;border-radius:28px;overflow:hidden;color:#fff;min-height:560px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:48px 56px;background:#2a1408 url(assets/img/gta/belval.webp) 50% 18%/cover;isolation:isolate}
 .xsb:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b071022 0%,#0b071044 40%,#0b0710d9 62%,#0b0710f2 100%),linear-gradient(0deg,#0b0710cc 0%,#0b071000 45%)}
 .xsb:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);pointer-events:none}
