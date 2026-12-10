@@ -32,7 +32,9 @@ WK='redesign5 lang4 booking5 analytics6 hosting4 cyber5 logo4 identity6 print6 s
 VK='seo10 local10 geo2 gads10 meta10 linkedin10 tiktok10 email10 press10'.split();DK='film evideo socialp2 reel motion shoot3 studiop company'.split();HK='portrait pevent aerial arch movie pads'.split()
 assert (len(WEB),len(VIS),len(VID),len(PH))==(6,9,8,6),(len(WEB),len(VIS),len(VID),len(PH))
 
-def im(k,alt='',w=900,h=675,cls='',eager=False): return f'<img class="{cls}" src="assets/img/p/{k}.webp" alt="{e(alt,True)}" width="{w}" height="{h}" '+('fetchpriority="high">' if eager else 'loading="lazy" decoding="async">')
+import hashlib
+V=lambda f:hashlib.md5(open(f,'rb').read()).hexdigest()[:6]
+def im(k,alt='',w=900,h=675,cls='',eager=False): return f'<img class="{cls}" src="assets/img/p/{k}.webp?{V("assets/img/p/"+k+".webp")}" alt="{e(alt,True)}" width="{w}" height="{h}" '+('fetchpriority="high">' if eager else 'loading="lazy" decoding="async">')
 _n=0
 def kick(t):
     global _n;_n+=1;return f'<p class="kick"><b>{_n:02d}</b>{t}</p>'
@@ -82,7 +84,7 @@ vids=''.join(over(n,d,k,'Video and content',720,960,'reel') for (n,d),k in zip(V
 import json
 JP=json.load(open('assets/img/jp/sizes.json'))
 strips=''.join(f'<article class="strip" tabindex="0" data-g="{k}">{im(k,"",720,960)}<h3>{n.replace(" photography","")}</h3><div class="in"><p>{e(d)}</p></div></article>' for (n,d),k in zip(PH,HK))
-gals='<div class="pgal" id="pgal" hidden><div class="ghd"><p class="caps" id="gcap"></p><div class="gnav"><button type="button" class="gp" aria-label="Scroll left">&larr;</button><button type="button" class="gn" aria-label="Scroll right">&rarr;</button></div></div>'+''.join(f'<div class="gal" data-g="{k}" data-t="{n.replace(" photography","")}" hidden>'+''.join(f'<button type="button" class="gi" data-l="assets/img/jp/{k}-{j}-l.webp" data-w="{w}" data-h="{h}" aria-label="Open photo {j+1}"><img data-src="assets/img/jp/{k}-{j}.webp" alt="{n.replace(" photography","")} photo by Belval Digital" width="480" height="480" loading="lazy"></button>' for j,(w,h) in enumerate(JP[k]))+'</div>' for (n,d),k in zip(PH,HK))+'</div><dialog id="lb" aria-label="Photo"><img alt=""><button type="button" class="lx" aria-label="Close">&times;</button><button type="button" class="lp" aria-label="Previous">&larr;</button><button type="button" class="ln2" aria-label="Next">&rarr;</button></dialog>'
+gals='<div class="pgal" id="pgal" hidden><div class="ghd"><p class="caps" id="gcap"></p><div class="gnav"><button type="button" class="gp" aria-label="Scroll left">&larr;</button><button type="button" class="gn" aria-label="Scroll right">&rarr;</button></div></div>'+''.join(f'<div class="gal" data-g="{k}" data-t="{n.replace(" photography","")}" hidden>'+''.join(f'<button type="button" class="gi" data-l="assets/img/jp/{k}-{j}-l.webp?{V(f"assets/img/jp/{k}-{j}-l.webp")}" data-w="{w}" data-h="{h}" aria-label="Open photo {j+1}"><img data-src="assets/img/jp/{k}-{j}.webp?{V(f"assets/img/jp/{k}-{j}.webp")}" alt="{n.replace(" photography","")} photo" width="480" height="480" loading="lazy"></button>' for j,(w,h) in enumerate(JP[k]))+'</div>' for (n,d),k in zip(PH,HK))+'</div><dialog id="lb" aria-label="Photo"><img alt=""><button type="button" class="lx" aria-label="Close">&times;</button><button type="button" class="lp" aria-label="Previous">&larr;</button><button type="button" class="ln2" aria-label="Next">&rarr;</button></dialog>'
 
 mq=''.join(f'<span>{x}</span>' for x in ['Branding','Websites','SEO','Google Ads','Meta Ads','TikTok Ads','AI search','Video','Photography','Motion design','Local press'])
 def sv(k,c,alt): return f'<figure class="ph {c} vid"><video muted loop playsinline preload="none" width="640" height="640" poster="assets/img/studio-v{k}.webp" aria-label="{alt}"><source src="assets/studio-{k}.mp4" type="video/mp4"></video></figure>'
@@ -90,7 +92,6 @@ def sp(src,c,alt,w,h): return f'<figure class="ph {c}"><img src="assets/img/{src
 photos=sp('studio-gear','f0','Studio lights with softboxes on stands',720,316)+sv('a','f1','Behind the scenes of a fashion shoot in the studio')+sv('b','f2','Photos shown on a laptop during a group shoot')+sp('studio-r1','f3','Yoga shoot in the studio with the photos on a laptop',900,900)+sp('studio-5','f4','Leica camera and lens',720,497)+sp('studio-6','f5','Two Canon cameras on tripods',720,497)
 FAQ=[('Is every website ready in one week?','One week is our target for a standard website with a clear scope. Larger sites need more time. We agree on the date before we start.'),('Can I order only one service?','Yes. Add any service to your order. Packages cost less than the same services booked one by one.'),('Can my website be in several languages?','Yes. Tell us which languages your clients speak.'),('Do you come to our office?','Yes. We bring our equipment to your company or event. You can also come to the studio.'),('How do I start?','Book a Discovery Call. Tell us what you need and we will send you a quote.')]
 faq=''.join(f'<details class="rv"><summary>{q}<i></i></summary><p>{a}</p></details>' for q,a in FAQ)
-V=lambda f:hashlib.md5(open(f,'rb').read()).hexdigest()[:6]
 CTA=f'<a class="btn {{}}" href="#order" data-pick="Discovery call">Book a Discovery Call {AR}</a>'
 fl=LOGO
 for x in '123': fl=fl.replace('g'+x,'h'+x)
@@ -118,7 +119,7 @@ import os as _os;_os.makedirs('gta',exist_ok=True);open('gta/banner.html','w').w
 GTA=f'<section id="play" class="gta" aria-label="Interactive game" hidden><div class="wrap" id="gtaslot" data-src="gta/banner.html?{V("gta/banner.html")}"></div></section>'
 k7=head('VISIBILITY','Be seen by the right people.','Choose one service or combine several.')
 k8=head('VIDEO AND CONTENT','Stories people watch.','We film and photograph in the studio, at your event or in your office.')
-k9=head('PHOTOGRAPHY','Photo packages.','We bring more than 30 years of professional photography experience in Luxembourg.')
+k9=head('PHOTOGRAPHY','Photo packages.','We work with the best photographers and professional studios in Luxembourg.')
 k10=kick('STUDIO');k11=head('INSIDE THE STUDIO','Bright, large and ready.','White walls and professional equipment.')
 k12=kick('FAQ');k13=kick('CONTACT')
 H=f"""<!doctype html>
