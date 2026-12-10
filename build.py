@@ -118,7 +118,7 @@ import os as _os;_os.makedirs('gta',exist_ok=True);open('gta/banner.html','w').w
 GTA=f'<section id="play" class="gta" aria-label="Interactive game" hidden><div class="wrap" id="gtaslot" data-src="gta/banner.html?{V("gta/banner.html")}"></div></section>'
 k7=head('VISIBILITY','Be seen by the right people.','Choose one service or combine several.')
 k8=head('VIDEO AND CONTENT','Stories people watch.','We film and photograph in the studio, at your event or in your office.')
-k9=head('PHOTOGRAPHY','Photo packages.','Our photographer is Jean-Paul Kieffer. He has more than 30 years of experience in Luxembourg.')
+k9=head('PHOTOGRAPHY','Photo packages.','We bring more than 30 years of professional photography experience in Luxembourg.')
 k10=kick('STUDIO');k11=head('INSIDE THE STUDIO','Bright, large and ready.','White walls and professional equipment.')
 k12=kick('FAQ');k13=kick('CONTACT')
 H=f"""<!doctype html>
