@@ -78,7 +78,7 @@ steps=''.join(f'<li style="--i:{i}"><i class="nd"><b>{i+1:02d}</b></i><span><str
 def over(n,d,k,cat,w,h,cls): return f'<article class="over {cls} rv">{im(k,"",w,h)}<div><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat,cls="glass")}</div></article>'
 brand=''.join(over(n,d,k,'Branding',720,960,'') for (n,d),k in zip(BR,BK))
 sites=''.join(f'<article class="site s{i} rv"><figure>{im(k)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(l)}{btn(n,"Website",cls="glass")}</div></article>' for i,(n,d,l,k) in enumerate(SITES))
-extras=''.join(f'<article class="mini rv"><figure>{im(k,"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat)}</article>' for (n,d,cat),k in zip([(n,d,'Web') for n,d in WEB]+[(n,d,'Branding') for n,d in BR+BX],WK))
+extras=''.join(f'<article class="mini rv" data-i="{i}"><figure>{im(k,"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat)}</article>' for i,((n,d,cat),k) in enumerate(zip([(n,d,'Web') for n,d in WEB]+[(n,d,'Branding') for n,d in BR+BX],WK)))
 vis=''.join(f'<article class="mini vcard rv{" vmore" if i>=6 else ""}"><figure>{im(VK[i],"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,"Visibility")}</article>' for i,(n,d) in enumerate(VIS))
 vids=''.join(over(n,d,k,'Video and content',720,960,'reel') for (n,d),k in zip(VID,DK))
 import json
@@ -136,7 +136,7 @@ H=f"""<!doctype html>
 <div class="wrap hfoot"><span class="scr caps"><i></i>Scroll down</span><ul><li>Websites and branding</li><li>Google and AI search</li><li>Photo and video studio</li><li>Technoport, Belval</li></ul></div></section>
 <section id="services"><div class="wrap">{k1}</div><div class="mq" aria-hidden="true"><div>{mq}{mq}</div></div><div class="wrap"><div class="cats">{cats}</div><div class="how rv"><p class="caps">How it works</p><ol>{steps}</ol></div></div></section>
 <section id="packages" class="blue"><div class="wrap"><div class="two"><div class="rv lined"><div class="ln"></div>{k2}<h2>Choose your package</h2><p class="lead">Each bundle costs less than the same services booked one by one.</p><ul class="cks"><li>{CK}Clear list of what you get</li><li>{CK}You can add any other service</li><li>{CK}One contact from start to finish</li></ul><div class="row">{CTA.format('iv')}<a class="tl" href="#compare">Compare packages {AR}</a></div></div><div class="nums">{nums}</div></div><div class="packs">{packs}</div><div id="compare">{table}</div></div></section>
-<section id="websites"><div class="wrap">{k5}<div class="bento">{sites}</div><h3 class="sub" id="addons">Add to your website</h3><div class="minis">{extras}</div></div></section>
+<section id="websites"><div class="wrap">{k5}<div class="bento">{sites}</div><h3 class="sub" id="addons">Add to your website</h3><div class="minis" id="minis" data-n="4">{extras}</div><div class="vmorebar mmorebar"><button class="btn bl" type="button" id="mmore">Load more add-ons</button></div></div></section>
 <section id="work" class="ivory"><div class="wrap">{k6}<div class="stack">{works}</div></div></section>
 {GTA}
 <section id="visibility"><div class="wrap">{k7}<div class="vcards" id="vcards">{vis}</div><div class="vmorebar"><button class="btn bl" type="button" id="vmore">Load more services</button></div></div></section>

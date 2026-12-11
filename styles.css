@@ -587,3 +587,5 @@ footer a:hover{text-decoration:none!important;color:#b89cff!important}
 @media(min-width:700px) and (max-width:1000px){.xlogo-col{gap:28px}.xcast{width:100%;max-width:640px;gap:12px}.xcast button{flex:1;width:auto}.xcast span{font-size:15px;padding:22px 8px 8px}.xsb h2{font-size:clamp(2.3rem,6.6vw,3.7rem);white-space:nowrap}.xsb h2 br{display:none}.xsb h2 span{margin-left:.28em}.xsb p{max-width:none;font-size:clamp(15.5px,1.95vw,17px)}.xstars{margin-top:16px}}
 
 .xcast img{filter:none}
+
+/* add-ons: desktop shows 4 at a time, "Load more" opens the next row */@media(min-width:1001px){.minis[data-n="4"] .mini:nth-child(n+5),.minis[data-n="8"] .mini:nth-child(n+9){display:none}}@media(max-width:1000px){.mmorebar{display:none}}
