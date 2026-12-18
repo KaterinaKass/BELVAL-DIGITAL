@@ -599,3 +599,7 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 @media(max-width:760px){.nums .num p:last-child{font-size:13.5px;white-space:nowrap}}
 #lb button:focus-visible{outline:none;background-color:#ffffff38}
 .fbig p{font-weight:400;letter-spacing:0}
+/* services on phones: equal cards that stack over each other on scroll */
+@media(max-width:760px){#services .cats{display:flex;flex-direction:column;gap:18px}#services .cat{height:min(500px,calc(100svh - 148px));min-height:0;flex:none;transform-origin:50% 0}#services .cat figure{min-height:0}#services .cat .ci{flex:none}#services .cat .ex{display:none}#services .cat .chips{margin-bottom:0}#services .cat h3{font-size:1.6rem}#services .cat:hover{translate:none!important}}
+@media(max-width:760px) and (min-height:521px){#services .cat{position:sticky;top:calc(84px + var(--k,0)*12px);box-shadow:0 -10px 40px #05070d40}#services .c1{--k:1}#services .c2{--k:2}#services .c3{--k:3}#services .c4{--k:4}#services .cat:after{content:"";position:absolute;inset:0;background:#05070d;opacity:var(--d,0);pointer-events:none;z-index:3}}
+@media(max-width:760px) and (max-height:520px){#services .cat{height:500px}}
