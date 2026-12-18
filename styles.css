@@ -649,3 +649,5 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 /* order page: one Browse services button, full width on phones */
 .obrowse{margin-top:18px}.oempty:not([hidden])+.obrowse{margin-top:0}
 @media(max-width:760px){.obrowse{display:flex;width:100%;min-height:52px;justify-content:center}}
+/* visibility cards: every subtitle on two even lines */
+#vcards .vcard>p{max-width:19em;text-wrap:balance}
