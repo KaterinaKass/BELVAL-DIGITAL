@@ -605,3 +605,8 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 @media(max-width:760px) and (max-height:520px){#services .cat{height:500px}}
 @media(max-width:760px){#services .cat .chips{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:18px}}
 @media(max-width:760px){#services .cat .ci>p{min-height:2lh}}
+/* Our work: outlined external link; compact cards on phones */
+#work .pjl{background:none;color:#fff;border:1px solid #ffffff80;box-shadow:none}#work .pjl:hover{background:#ffffff1a;border-color:#fff}#work .pjl:hover .ax{translate:2px -2px}#work .ds{display:none}
+@media(max-width:760px){#work .pj .pv{aspect-ratio:16/10!important}#work .pn0,#work .pt .chips,#work .pt .caps i,#work .pt .dl{display:none!important}#work .pt{padding:18px 20px 20px;flex:1;justify-content:flex-start}#work .pt .caps{font-size:11.5px;margin:0}#work .pt h3{font-size:1.45rem;margin:8px 0 6px}#work .pt p.ds{display:block;font-size:15px;line-height:1.45;margin:0 0 16px}#work .pj .pjl{display:inline-flex;width:auto;min-height:44px;padding:0 18px;gap:8px;font-size:14.5px;margin-top:auto}#work .pjl .ax{width:17px;height:17px}}
+@media(max-width:760px){#work .pt .fl{display:none}#work .pt h3{font-size:1.4rem}}
+.fbig p{white-space:nowrap}
