@@ -596,3 +596,4 @@ img[src*="/p/portrait.webp"]{object-position:50% 38%}
 @media(max-width:760px){#work .pj .btn{display:flex;width:100%;justify-content:center}}
 @media(max-width:600px){#vcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 14px;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#vcards::-webkit-scrollbar{display:none}#vcards>.vcard{flex:0 0 82%;scroll-snap-align:start;opacity:1;transform:none}#vcards>.vmore{display:flex}#visibility .vmorebar{display:none}}
 img[src*="/p/pads.webp"]{object-position:50% 72%}
+@media(max-width:760px){.nums .num p:last-child{font-size:13.5px;white-space:nowrap}}
