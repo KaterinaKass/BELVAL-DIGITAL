@@ -615,3 +615,6 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 @media(max-width:760px){.packs .pack .time{margin-top:auto}.packs .pack ul{margin:4px 0 12px}}
 .bento .site .ci>p{max-width:355px;min-height:2lh;text-wrap:balance}
 #minis .mini>p{min-height:2lh;text-wrap:balance}
+/* Phones: cards never lift or zoom on touch; add-ons slide evenly */
+@media(max-width:760px){:is(.cat,.site,.pack,.mini):hover{translate:none!important;box-shadow:none}:is(.cat,.site,.pack,.mini,.over,.ph):hover img{scale:none}
+#minis{overflow-y:hidden;align-items:stretch;overscroll-behavior-x:contain}#minis .mini,#minis .mini:hover{translate:none!important;transform:none;transition:none;box-shadow:0 6px 16px #1b202814}#minis .mini h3{min-height:2lh}#minis .mini img{transition:none}}
