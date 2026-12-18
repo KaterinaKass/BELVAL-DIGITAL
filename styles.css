@@ -674,3 +674,5 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 /* studio videos: first frame as a picture underneath, video on top once it plays */
 .ph.vid{position:relative}.ph.vid video{position:absolute;inset:0;opacity:0}.ph.vid video.go{opacity:1}
 @media(max-width:760px){.fbot{align-items:center;text-align:center}}
+/* footer on phones: second column further right, so both sides look balanced */
+@media(max-width:760px){.fcols{grid-template-columns:1fr 122px;justify-content:stretch;gap:20px}}
