@@ -407,16 +407,26 @@ form .btn.bl{color:#fff!important}
 @media(max-width:760px){#vmore,button[id$="more"]{width:100%;justify-content:center}}
 /* cart badge without white ring */
 .cn{box-shadow:none!important}
-/* Photo packages on phones: compact swipe row */
+.vph{display:none}
+/* Photo packages on phones: the desktop accordion, turned upright */
 @media(max-width:760px){
- #photo .strips{display:flex!important;height:auto!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-20px;padding:2px 20px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
- #photo .strips::-webkit-scrollbar{display:none}
- #photo .strip,#photo .strip.on{flex:0 0 42%!important;min-height:0!important;height:250px;scroll-snap-align:start;border-radius:20px}
- #photo .strip>img{min-width:0;width:100%;left:0;translate:none}
- #photo .strip:after{inset:45% 0 0}
- #photo .strip h3,#photo .strip.on h3{writing-mode:horizontal-tb!important;rotate:none!important;left:14px!important;right:14px;bottom:14px!important;margin:0!important;font-size:17px!important;white-space:normal}
+ #photo .strips{display:flex;flex-direction:column;height:auto;gap:8px}
+ #photo .strip,#photo .strip.on{flex:none;min-height:0;height:52px;border-radius:20px;transition:height .55s var(--ease);-webkit-tap-highlight-color:transparent}
+ #photo .strip.on{height:250px;border-radius:26px}
+ #photo .strip>img{inset:auto;left:0;top:50%;width:100%;min-width:0;height:250px;translate:0 -50%}
+ #photo .strip:after{inset:0;background:linear-gradient(90deg,#05070dd9,#05070d40 75%);transition:opacity .4s}
+ #photo .strip.on:after{inset:40% 0 0;background:linear-gradient(transparent,#05070de6 80%)}
+ #photo .strip h3{writing-mode:horizontal-tb;rotate:none;left:18px;bottom:0;margin:0;height:52px;display:flex;align-items:center;font-size:18px}
+ #photo .strip.on h3{left:18px;bottom:36px;font-size:24px}
+ #photo .strip:not(.on):before{content:"+";position:absolute;z-index:2;right:20px;top:0;height:50px;display:flex;align-items:center;font-size:24px;font-weight:300}
  #photo .strip .in{display:none}
+ #photo .strip.on .in{display:block;left:18px;right:18px;bottom:18px;width:auto}
+ #photo .strip .in p{display:block;margin:0;font-size:14.5px;line-height:1.4}
+ #photo .strip.on .vph{display:block;position:absolute;z-index:3;right:16px;bottom:46px;height:36px;padding:0 14px;border-radius:99px;border:1px solid #ffffff80;background:#ffffff1f;color:#fff;font:600 13.5px/1 inherit;font-family:inherit;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
  #photo .head{margin-bottom:24px}
+ #photo .gal{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
+ #photo .gi{flex-basis:58%}
+ .pgal{scroll-margin-bottom:24px}
 }
 @media(max-width:760px){#studio .n1{left:70%;top:14%;width:20%}#studio .n2{left:23%}}
 /* office card: whole photo, more breathing room */
@@ -618,3 +628,5 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 /* Phones: cards never lift or zoom on touch; add-ons slide evenly */
 @media(max-width:760px){:is(.cat,.site,.pack,.mini):hover{translate:none!important;box-shadow:none}:is(.cat,.site,.pack,.mini,.over,.ph):hover img{scale:none}
 #minis{overflow-y:hidden;align-items:stretch;overscroll-behavior-x:contain}#minis .mini,#minis .mini:hover{translate:none!important;transform:none;transition:none;box-shadow:0 6px 16px #1b202814}#minis .mini h3{min-height:2lh}#minis .mini img{transition:none}}
+#lb{outline:none}
+@media(hover:none),(max-width:760px){#lb button:hover{background:#ffffff14}}

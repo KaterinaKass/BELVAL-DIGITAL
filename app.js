@@ -64,16 +64,17 @@ q('.rv,.ph').forEach(x=>{x.classList.add('rv');const i=[...x.parentNode.children
 {const m=$('minis'),b=$('mmore');if(m&&b)b.addEventListener('click',()=>{const n=+m.dataset.n+4,all=m.children.length;const first=m.children[n-4];if(n>=all){m.removeAttribute('data-n');b.parentNode.remove()}else m.dataset.n=n;if(first){first.querySelector('a,button')?.focus({preventScroll:true})}})}
 {const b=$('vmore');if(b)b.addEventListener('click',()=>{$('vcards').classList.add('all');b.parentNode.remove();const f=document.querySelector('.vmore');if(f)f.querySelector('button').focus({preventScroll:true})})}
 // photo strips: first one open
-const st=q('.strip'),open=s=>st.forEach(x=>x.classList.toggle('on',x==s));st.forEach(s=>{s.addEventListener('pointerenter',()=>open(s));s.addEventListener('focusin',()=>open(s));s.addEventListener('click',()=>open(s))});open(st[0]);
+const st=q('.strip'),open=s=>st.forEach(x=>x.classList.toggle('on',x==s));st.forEach(s=>{s.addEventListener('pointerenter',()=>{if(innerWidth>760)open(s)});s.addEventListener('pointerdown',()=>s.was=s.classList.contains('on'));s.addEventListener('focusin',()=>open(s));s.addEventListener('click',()=>open(s))});open(st[0]);
 // photo packages: click a card to open its gallery below
 const pg=$('pgal'),gals=q('.gal'),gcap=$('gcap');let cg=null;
-const showGal=k=>{gals.forEach(g=>g.hidden=g.dataset.g!=k);cg=gals.find(g=>!g.hidden);q('img[data-src]',cg).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});gcap.textContent=cg.dataset.t;cg.scrollLeft=0;st.forEach(x=>x.classList.toggle('sel',x.dataset.g==k));if(pg.hidden){pg.hidden=false;pg.classList.remove('show');void pg.offsetWidth;pg.classList.add('show')}if(!fine)setTimeout(()=>pg.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'}),60)};
-st.forEach(s=>{s.addEventListener('click',e=>{if(!e.target.closest('.add'))showGal(s.dataset.g)});s.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target==s)showGal(s.dataset.g)})});
+const showGal=(k,go=1)=>{gals.forEach(g=>g.hidden=g.dataset.g!=k);cg=gals.find(g=>!g.hidden);q('img[data-src]',cg).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});gcap.textContent=cg.dataset.t;cg.scrollLeft=0;st.forEach(x=>x.classList.toggle('sel',x.dataset.g==k));if(pg.hidden){pg.hidden=false;pg.classList.remove('show');void pg.offsetWidth;pg.classList.add('show')}if(go&&(!fine||innerWidth<=760))setTimeout(()=>pg.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'}),60)};
+st.forEach(s=>{s.addEventListener('click',e=>{if(innerWidth<=760&&!s.was){if(!pg.hidden)showGal(s.dataset.g,0);return}showGal(s.dataset.g)});s.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target==s){e.preventDefault();showGal(s.dataset.g)}})});
 q('.gnav button').forEach(b=>b.onclick=()=>cg&&cg.scrollBy({left:(b.classList.contains('gp')?-1:1)*cg.clientWidth*.8,behavior:calm?'auto':'smooth'}));
 const lb=$('lb'),li=lb.querySelector('img');let its=[],ix=0;const lshow=i=>{ix=(i+its.length)%its.length;const b=its[ix];li.src=b.dataset.l;li.width=b.dataset.w;li.height=b.dataset.h;li.alt=b.querySelector('img').alt;const lc=$('lcap');if(lc)lc.textContent=b.dataset.c||''};
-q('.gi').forEach(b=>b.onclick=()=>{its=q('.gi',b.parentNode);lshow(its.indexOf(b));lb.showModal()});
+q('.gi').forEach(b=>b.onclick=()=>{its=q('.gi',b.parentNode);lshow(its.indexOf(b));lb.showModal();lb.focus()});
 lb.querySelector('.lx').onclick=()=>lb.close();lb.querySelector('.lp').onclick=()=>lshow(ix-1);lb.querySelector('.ln2').onclick=()=>lshow(ix+1);
 lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')lshow(ix-1);if(e.key=='ArrowRight')lshow(ix+1)});
+{let tx=null,ty;lb.addEventListener('touchstart',e=>{tx=e.touches.length==1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],d=t.clientX-tx;tx=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(t.clientY-ty)*1.5)lshow(ix+(d<0?1:-1))},{passive:true})}
 // studio videos play only while visible
 if(!calm&&!(navigator.connection&&navigator.connection.saveData))q('.ph video').forEach(v=>new IntersectionObserver(([e])=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()},{threshold:.25}).observe(v));
 // drag the video row
