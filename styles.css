@@ -630,3 +630,5 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 #minis{overflow-y:hidden;align-items:stretch;overscroll-behavior-x:contain}#minis .mini,#minis .mini:hover{translate:none!important;transform:none;transition:none;box-shadow:0 6px 16px #1b202814}#minis .mini h3{min-height:2lh}#minis .mini img{transition:none}}
 #lb{outline:none}
 @media(hover:none),(max-width:760px){#lb button:hover{background:#ffffff14}}
+@media(max-width:760px){#work .pj .pjl{display:flex;width:100%;min-height:52px;font-size:16px;gap:10px}#work .pjl .ax{width:19px;height:19px}}
+@media(max-width:760px){#photo .strip.on .vph{height:44px;bottom:42px;padding:0 18px;font-size:14.5px}}
