@@ -407,26 +407,21 @@ form .btn.bl{color:#fff!important}
 @media(max-width:760px){#vmore,button[id$="more"]{width:100%;justify-content:center}}
 /* cart badge without white ring */
 .cn{box-shadow:none!important}
-.vph{display:none}
-/* Photo packages on phones: the desktop accordion, turned upright */
+/* Photo packages on phones: desktop accordion, with the open category's photos right under it */
 @media(max-width:760px){
- #photo .strips{display:flex;flex-direction:column;height:auto;gap:8px}
- #photo .strip,#photo .strip.on{flex:none;min-height:0;height:52px;border-radius:20px;transition:height .55s var(--ease);-webkit-tap-highlight-color:transparent}
- #photo .strip.on{height:250px;border-radius:26px}
- #photo .strip>img{inset:auto;left:0;top:50%;width:100%;min-width:0;height:250px;translate:0 -50%}
- #photo .strip:after{inset:0;background:linear-gradient(90deg,#05070dd9,#05070d40 75%);transition:opacity .4s}
- #photo .strip.on:after{inset:40% 0 0;background:linear-gradient(transparent,#05070de6 80%)}
- #photo .strip h3{writing-mode:horizontal-tb;rotate:none;left:18px;bottom:0;margin:0;height:52px;display:flex;align-items:center;font-size:18px}
- #photo .strip.on h3{left:18px;bottom:36px;font-size:24px}
- #photo .strip:not(.on):before{content:"+";position:absolute;z-index:2;right:20px;top:0;height:50px;display:flex;align-items:center;font-size:24px;font-weight:300}
+ #photo .head{margin-bottom:20px}
+ #photo .strips{display:flex;height:284px;gap:5px}
+ #photo .strip{flex:0 0 35px;min-width:0;min-height:0;height:auto;border-radius:14px;transition:flex-basis .55s var(--ease);-webkit-tap-highlight-color:transparent}
+ #photo .strip.on{flex:0 0 calc(100% - 200px);border-radius:20px}
+ #photo .strip>img{width:215px;min-width:215px;height:100%;left:50%;translate:-50%}
+ #photo .strip h3{writing-mode:vertical-rl;rotate:180deg;left:0;right:0;width:35px;margin:0;bottom:16px;font-size:15.5px;line-height:35px;text-align:left}
+ #photo .strip.on h3{writing-mode:horizontal-tb;rotate:none;left:16px;right:auto;width:auto;bottom:16px;font-size:20px;line-height:1.2}
  #photo .strip .in{display:none}
- #photo .strip.on .in{display:block;left:18px;right:18px;bottom:18px;width:auto}
- #photo .strip .in p{display:block;margin:0;font-size:14.5px;line-height:1.4}
- #photo .strip.on .vph{display:block;position:absolute;z-index:3;right:16px;bottom:46px;height:36px;padding:0 14px;border-radius:99px;border:1px solid #ffffff80;background:#ffffff1f;color:#fff;font:600 13.5px/1 inherit;font-family:inherit;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
- #photo .head{margin-bottom:24px}
- #photo .gal{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
- #photo .gi{flex-basis:58%}
- .pgal{scroll-margin-bottom:24px}
+ #photo .pgal{margin-top:16px}
+ #photo .ghd{margin-bottom:10px}
+ #photo #gcap:after{content:" / " attr(data-n);opacity:.6}
+ #photo .gal:not([hidden]){display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,104px);grid-auto-columns:104px;gap:8px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+ #photo .gi{width:104px;height:104px;border-radius:14px}
 }
 @media(max-width:760px){#studio .n1{left:70%;top:14%;width:20%}#studio .n2{left:23%}}
 /* office card: whole photo, more breathing room */
@@ -631,7 +626,6 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 #lb{outline:none}
 @media(hover:none),(max-width:760px){#lb button:hover{background:#ffffff14}}
 @media(max-width:760px){#work .pj .pjl{display:flex;width:100%;min-height:52px;font-size:16px;gap:10px}#work .pjl .ax{width:19px;height:19px}}
-@media(max-width:760px){#photo .strip.on .vph{height:44px;bottom:42px;padding:0 18px;font-size:14.5px}}
 /* Compare the packages: light running along the border, soft glow, nudging arrow */
 @property --cg{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes cmpr{to{--cg:360deg}}
@@ -644,3 +638,5 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 @media(hover:hover){.cmp:not([open]):hover{box-shadow:0 18px 60px -14px #b07bffe6}.cmp:not([open]):hover:before{animation-duration:3.5s}}
 @media(prefers-reduced-motion:reduce){.cmp:before,.cmp:not([open]) summary:after{animation:none}}
 .cmp tbody td .ck{display:block;margin-inline:auto}
+@media(max-width:760px){#studio .n1{top:70px;left:80%}}
+@media(max-width:760px){#photo .strip.on h3{left:13px;font-size:clamp(15px,4.6vw,20px)}}
