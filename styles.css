@@ -651,3 +651,21 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 @media(max-width:760px){.obrowse{display:flex;width:100%;min-height:52px;justify-content:center}}
 /* visibility cards: every subtitle on two even lines */
 #vcards .vcard>p{max-width:19em;text-wrap:balance}
+/* comparison table: no coloured bars; on phones a real table, service on the left and four narrow columns, all on one screen */
+.cmp thead th:before{display:none}
+@media(max-width:760px){
+ .cmp[open]{padding-left:16px!important;padding-right:16px!important;padding-bottom:10px!important}
+ .cmp[open] summary{padding-left:4px!important}
+ .cmp table{display:table;table-layout:fixed;width:100%}
+ .cmp thead{display:table-header-group;position:static;background:none;box-shadow:none}
+ .cmp tbody{display:table-row-group}
+ .cmp tr,.cmp tbody tr{display:table-row;padding:0;border:0}
+ .cmp thead td{display:table-cell;width:33%;padding:0}
+ .cmp thead th{padding:4px 1px 10px;font-size:11px;line-height:1.2;letter-spacing:-.01em;vertical-align:bottom}
+ .cmp tbody th,.cmp tbody td{display:table-cell;height:45px;vertical-align:middle;border-top:1px solid #f4f0e826}
+ .cmp tbody th{padding:4px 6px 4px 4px;font-size:13px;line-height:1.25;color:#f4f0e8}
+ .cmp tbody td{padding:4px 1px;min-height:0}
+ .cmp tbody td .ck{width:20px;height:20px}
+ .cmp .tx{display:block;font-size:11px;line-height:1.2}
+ .cmp :is(th,td):nth-child(odd):not(:first-child){background:#f4f0e80d}
+}
