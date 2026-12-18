@@ -626,17 +626,16 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 #lb{outline:none}
 @media(hover:none),(max-width:760px){#lb button:hover{background:#ffffff14}}
 @media(max-width:760px){#work .pj .pjl{display:flex;width:100%;min-height:52px;font-size:16px;gap:10px}#work .pjl .ax{width:19px;height:19px}}
-/* Compare the packages: light running along the border, soft glow, nudging arrow */
+/* Compare the packages: light running along the border, soft glow */
 @property --cg{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes cmpr{to{--cg:360deg}}
-@keyframes cmpn{0%,70%,100%{translate:0 0}80%{translate:0 4px}90%{translate:0 -1px}}
 .cmp{position:relative}
 .cmp:not([open]){border-color:transparent;background:linear-gradient(100deg,#3d5bff66,#7a35ff59 50%,#ff3fa452);box-shadow:0 14px 44px -16px #8f5bffb3;transition:box-shadow .5s var(--ease)}
 .cmp:before{content:"";position:absolute;inset:-1px;padding:2px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--cg),#ffffff2e 0 8%,#4da3ff 20%,#b07bff 28%,#ff5fc0 35%,#ffb27a 40%,#ffffff2e 48% 58%,#4da3ff 70%,#b07bff 78%,#ff5fc0 85%,#ffb27a 90%,#ffffff2e 98%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:cmpr 7s linear infinite}
 .cmp[open]:before{display:none}
-.cmp:not([open]) summary:after{background-color:#ffffff2e;border-color:#ffffff8c;animation:cmpn 3.2s var(--ease) infinite}
+.cmp:not([open]) summary:after{background-color:#ffffff2e;border-color:#ffffff8c}
 @media(hover:hover){.cmp:not([open]):hover{box-shadow:0 18px 60px -14px #b07bffe6}.cmp:not([open]):hover:before{animation-duration:3.5s}}
-@media(prefers-reduced-motion:reduce){.cmp:before,.cmp:not([open]) summary:after{animation:none}}
+@media(prefers-reduced-motion:reduce){.cmp:before{animation:none}}
 .cmp tbody td .ck{display:block;margin-inline:auto}
 @media(max-width:760px){#studio .n1{top:70px;left:80%}}
 @media(max-width:760px){#photo .strip.on h3{left:13px;font-size:clamp(15px,4.6vw,20px)}}
