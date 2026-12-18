@@ -676,3 +676,7 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 @media(max-width:760px){.fbot{align-items:center;text-align:center}}
 /* footer on phones: second column further right, so both sides look balanced */
 @media(max-width:760px){.fcols{grid-template-columns:1fr 122px;justify-content:stretch;gap:20px}}
+/* footer lockup: the B runs from the top of "Belval" to the baseline of "Digital", the tagline spans the full width below */
+.fbig .fmark{display:inline-flex;align-items:flex-start;gap:.36em}
+.fbig .fmark svg{width:1.394em;height:1.64em;margin-top:.123em}
+.fbig p{margin:calc(var(--fs)*.36) 0 0;font-size:calc(var(--fs)*.4637);line-height:1.2}
