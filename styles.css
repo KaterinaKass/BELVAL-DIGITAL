@@ -669,3 +669,5 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
  .cmp .tx{display:block;font-size:11px;line-height:1.2}
  .cmp :is(th,td):nth-child(odd):not(:first-child){background:#f4f0e80d}
 }
+/* studio photos and videos on phones: there at once, no staggered fade */
+@media(max-width:760px){.js .photos .rv{opacity:1;translate:none;transition:none}}
