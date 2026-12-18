@@ -591,9 +591,9 @@ footer a:hover{text-decoration:none!important;color:#b89cff!important}
 /* add-ons: desktop shows 4 at a time, "Load more" opens the next row */@media(min-width:1001px){.minis[data-n="4"] .mini:nth-child(n+5),.minis[data-n="8"] .mini:nth-child(n+9){display:none}}@media(max-width:1000px){.mmorebar{display:none}}
 #lb .lcap{position:absolute;left:0;right:0;bottom:34px;margin:0 auto;max-width:60vw;text-align:center;font-size:12px;color:#ffffffa6;pointer-events:none}#lb .lcap:empty{display:none}@media(max-width:760px){#lb .lcap{bottom:92px;max-width:90vw}}
 #websites{padding-bottom:clamp(48px,5vw,80px)}#work{padding-top:clamp(64px,6.5vw,104px)}
-img[src*="/p/portrait.webp"]{object-position:50% 38%}
+img[src*="/p/portrait.webp"]{object-position:50% 15%}
 @media(max-width:760px){#studio .n1{width:14%;left:74%;top:15%}.studio h2{line-height:1.18}}
 @media(max-width:760px){#work .pj .btn{display:flex;width:100%;justify-content:center}}
 @media(max-width:600px){#vcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 14px;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#vcards::-webkit-scrollbar{display:none}#vcards>.vcard{flex:0 0 82%;scroll-snap-align:start;opacity:1;transform:none}#vcards>.vmore{display:flex}#visibility .vmorebar{display:none}}
-img[src*="/p/pads.webp"]{object-position:50% 72%}
+img[src*="/p/pads.webp"]{object-position:50% 12%}
 @media(max-width:760px){.nums .num p:last-child{font-size:13.5px;white-space:nowrap}}
