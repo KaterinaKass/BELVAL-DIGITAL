@@ -79,7 +79,12 @@ lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});lb.addEventListener
 {let tx=null,ty;lb.addEventListener('touchstart',e=>{tx=e.touches.length==1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],d=t.clientX-tx;tx=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(t.clientY-ty)*1.5)lshow(ix+(d<0?1:-1))},{passive:true})}
 // studio videos and photos: loaded and started about two screens ahead, paused once far away
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();q('.photos img').forEach(i=>i.loading='eager')}},{rootMargin:'1400px 0px'}).observe(document.querySelector('.photos'));
-if(!calm&&!(navigator.connection&&navigator.connection.saveData))new IntersectionObserver(([e])=>q('.ph video').forEach(v=>{if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'1400px 0px'}).observe(document.querySelector('.photos'));
+if(!calm&&!(navigator.connection&&navigator.connection.saveData)){const V=q('.ph video');let near=false;
+ // the first frame is a normal picture under each video; the video shows only once it really plays
+ V.forEach(v=>{v.muted=true;v.addEventListener('playing',()=>v.classList.add('go'),{once:true})});
+ const go=()=>V.forEach(v=>{if(near&&v.paused)v.play().catch(()=>{})});
+ new IntersectionObserver(([e])=>{near=e.isIntersecting;near?go():V.forEach(v=>v.pause())},{rootMargin:'3000px 0px'}).observe(document.querySelector('.photos'));
+ addEventListener('touchend',go,{passive:true})}
 // drag the video row
 const rl=document.querySelector('.reels');if(fine){let x0=null,l0,mv=0;rl.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;x0=e.clientX;l0=rl.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;rl.classList.add('drag');rl.scrollLeft=l0-mv});addEventListener('pointerup',()=>{x0=null;rl.classList.remove('drag')})}
 if(!fine||calm)return;

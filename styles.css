@@ -671,3 +671,5 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 }
 /* studio photos and videos on phones: there at once, no staggered fade */
 @media(max-width:760px){.js .photos .rv{opacity:1;translate:none;transition:none}}
+/* studio videos: first frame as a picture underneath, video on top once it plays */
+.ph.vid{position:relative}.ph.vid video{position:absolute;inset:0;opacity:0}.ph.vid video.go{opacity:1}
