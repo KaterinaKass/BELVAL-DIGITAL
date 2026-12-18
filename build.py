@@ -60,11 +60,11 @@ def wheel(ps):
         o+=f'<span class="wph {c}">{" ".join(ws)}</span>'
     return f'<span class="l l2 wheel" aria-hidden="true">{o}</span>'
 chips=lambda l:'<ul class="chips">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
-CATS=[('cweb','websites','Websites','A clear site that brings you clients.',['Landing pages','Business sites','Conferences','Portfolios','Online booking'],'A laptop lit in blue, violet and orange'),
-('brandkit4','addons','Branding','One look everywhere.',['Logo','Brand identity','Print and graphic'],'Belval Digital branded notebook, business cards, pens and stickers'),
-('cvis','visibility','Visibility','Be found on Google, social media and AI search.',['SEO','Google Ads','Meta Ads','AI search','Local press'],'An eye in pink and blue light'),
-('cvid','video','Video and content','Films and posts people want to watch.',['Company films','Events','Short videos','Motion design'],'A cinema camera in neon light'),
-('cpho','photo','Photography','Portraits, events, products and places.',['Portraits','Events','Architecture','Aerial','Advertising'],'A camera in violet light')]
+CATS=[('cweb','websites','Websites','A clear site that brings you clients and works on every phone.',['Landing pages', 'Business sites', 'Conferences', 'Portfolios', 'Online booking'],'A laptop lit in blue, violet and orange'),
+('brandkit4','addons','Branding','One look everywhere, from your logo to your business card.',['Logo', 'Brand identity', 'Colours and fonts', 'Business cards', 'Flyers and posters'],'Belval Digital branded notebook, business cards, pens and stickers'),
+('cvis','visibility','Visibility','Be found on Google, on social media and in AI search.',['SEO', 'Google Maps', 'Google and Meta Ads', 'AI search', 'Local press articles'],'An eye in pink and blue light'),
+('cvid','video','Video and content','Films and posts people want to watch and share with friends.',['Company films', 'Event videos', 'Short videos', 'Motion design', 'Social media posts'],'A cinema camera in neon light'),
+('cpho','photo','Photography','Photos of people, events, products and places.',['Portraits', 'Event photos', 'Architecture', 'Aerial photos', 'Advertising campaigns'],'A camera in violet light')]
 cats=''.join(f'<a class="cat c{i} rv" href="#{h}"><figure>{im(k,alt)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(c)}<span class="ex">Explore {AR}</span></div></a>' for i,(k,h,n,d,c,alt) in enumerate(CATS))
 total=len(SITES)+len(WEB)+len(BR)+len(BX)+len(VIS)+len(VID)+len(PH)
 nums=''.join(f'<div class="num rv"><p><b data-n="{n}">{n}</b><span>{u}</span></p><p>{t}</p></div>' for n,u,t in [(1,'week','our target for a<br>standard website'),(4,'packages','of services,<br>ready to order'),(total,'services','you can order<br>one by one'),(30,'+ years','of experience<br>behind our camera')])
