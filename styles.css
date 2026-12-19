@@ -680,3 +680,9 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 .fbig .fmark{display:inline-flex;align-items:flex-start;gap:.36em}
 .fbig .fmark svg{width:1.394em;height:1.64em;margin-top:.123em}
 .fbig p{margin:calc(var(--fs)*.36) 0 0;font-size:calc(var(--fs)*.4637);line-height:1.2}
+
+/* footer: LinkedIn and Instagram */
+.fsoc{display:flex;gap:12px;margin-top:28px}
+.fsoc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#f4f0e8;border:1px solid #f4f0e84d;transition:color .2s,background .3s,border-color .3s}
+.fsoc svg{width:21px;height:21px}
+@media(hover:hover){footer .fsoc a:hover{color:#fff!important;background:linear-gradient(135deg,#3d5bff,#8a3dff);border-color:transparent}}
