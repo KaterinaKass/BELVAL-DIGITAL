@@ -86,7 +86,11 @@ if(!calm&&!(navigator.connection&&navigator.connection.saveData)){const V=q('.ph
  new IntersectionObserver(([e])=>{near=e.isIntersecting;near?go():V.forEach(v=>v.pause())},{rootMargin:'3000px 0px'}).observe(document.querySelector('.photos'));
  addEventListener('touchend',go,{passive:true})}
 // drag the video row
-const rl=document.querySelector('.reels');if(fine){let x0=null,l0,mv=0;rl.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;x0=e.clientX;l0=rl.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;rl.classList.add('drag');rl.scrollLeft=l0-mv});addEventListener('pointerup',()=>{x0=null;rl.classList.remove('drag')})}
+// section 5 tabs; links to #video open the second one
+{const t=$('vtabs'),b=q('button',t),show=i=>{t.style.setProperty('--t',i);b.forEach((x,k)=>{const on=k===i;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
+b.forEach((x,i)=>{x.onclick=()=>show(i);x.onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();show(1-i);b[1-i].focus()}});
+q('a[href="#video"],a[href="#visibility"]').forEach(a=>a.addEventListener('click',e=>{const v=a.hash==='#video';show(v?1:0);if(v){e.preventDefault();history.pushState(null,'','#video');$('visibility').scrollIntoView()}}));
+if(location.hash==='#video'){show(1);$('visibility').scrollIntoView()}}
 // packages: the colour light glides after the cursor on number tiles
 if(fine)q('.num').forEach(c=>{let x=0,y=0,tx=0,ty=0,on=0;
 const at=e=>{const r=c.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top},set=()=>{c.style.setProperty('--mx',x.toFixed(1)+'px');c.style.setProperty('--my',y.toFixed(1)+'px')};

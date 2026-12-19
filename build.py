@@ -97,7 +97,7 @@ brand=''.join(over(n,d,k,'Branding',720,960,'') for (n,d),k in zip(BR,BK))
 sites=''.join(f'<article class="site s{i} rv"><figure>{im(k)}</figure><div class="ci"><h3>{n}</h3><p>{d}</p>{chips(l)}{btn(n,"Website",cls="glass")}</div></article>' for i,(n,d,l,k) in enumerate(SITES))
 extras=''.join(f'<article class="mini rv" data-i="{i}"><figure>{im(k,"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,cat)}</article>' for i,((n,d,cat),k) in enumerate(zip([(n,d,'Web') for n,d in WEB]+[(n,d,'Branding') for n,d in BR+BX],WK)))
 vis=''.join(f'<article class="mini vcard rv{" vmore" if i>=6 else ""}"><figure>{im(VK[i],"",560,420)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,"Visibility")}</article>' for i,(n,d) in enumerate(VIS))
-vids=''.join(over(n,d,k,'Video and content',720,960,'reel') for (n,d),k in zip(VID,DK))
+vids=''.join(f'<article class="mini vcard rv"><figure>{im(k,"",720,960)}</figure><h3>{e(n)}</h3><p>{e(d)}</p>{btn(n,"Video and content")}</article>' for (n,d),k in zip(VID,DK))
 import json
 JP=json.load(open('assets/img/jp/sizes.json'));CR=json.load(open('assets/img/jp/credits.json'))
 strips=''.join(f'<article class="strip" tabindex="0" data-g="{k}">{im(k,"",720,960)}<h3>{n.replace(" photography","")}</h3><div class="in"><p>{e(d)}</p></div></article>' for (n,d),k in zip(PH,HK))
@@ -135,10 +135,10 @@ GTA_IN=(''
 # The game banner lives in its own file, loaded by app.js in the browser; robots.txt keeps search engines away from it and from /game/.
 import os as _os;_os.makedirs('gta',exist_ok=True);open('gta/banner.html','w').write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'+GTA_IN)
 GTA=f'<section id="play" class="gta" aria-label="Interactive game" hidden><div class="wrap" id="gtaslot" data-src="gta/banner.html?{V("gta/banner.html")}"></div></section>'
-k7=head('VISIBILITY','Be seen by the right people.','Choose one service or combine several.')
-k8=head('VIDEO AND CONTENT','Stories people watch.','We film and photograph in the studio, at your event or in your office.')
+k7=head('VISIBILITY AND CONTENT','Be seen by the right people.','Choose one service or combine several. We film in the studio, at your event or in your office.')
+k10=kick('STUDIO')
 k9=head('PHOTOGRAPHY','Photo packages.','We work with the best photographers and professional studios in Luxembourg.')
-k10=kick('STUDIO');k11=head('INSIDE THE STUDIO','Bright, large and ready.','White walls and professional equipment.')
+k11=head('INSIDE THE STUDIO','Bright, large and ready.','White walls and professional equipment.')
 k12=kick('FAQ');k13=kick('CONTACT')
 # footer social icon: without an address it is a plain icon, put the profile URL in the second argument to make it a link
 def SOC(n,u,i): return f'<a href="{u}" target="_blank" rel="noopener" aria-label="Belval Digital on {n} (opens in a new tab)">{i}</a>' if u else f'<span aria-hidden="true">{i}</span>'
@@ -160,10 +160,10 @@ H=f"""<!doctype html>
 <section id="websites"><div class="wrap">{k5}<div class="bento">{sites}</div><h3 class="sub" id="addons">Add to your website</h3><div class="minis" id="minis" data-n="4">{extras}</div><div class="vmorebar mmorebar"><button class="btn bl" type="button" id="mmore">Load more add-ons</button></div></div></section>
 <section id="work" class="ivory"><div class="wrap">{k6}<div class="stack">{works}</div></div></section>
 {GTA}
-<section id="visibility"><div class="wrap">{k7}<div class="vcards" id="vcards">{vis}</div><div class="vmorebar"><button class="btn bl" type="button" id="vmore">Load more services</button></div></div></section>
-<section id="video" class="night"><div class="wrap">{k8}</div><div class="reels" tabindex="0" role="region" aria-label="Video and content services">{vids}</div></section>
-<section id="photo"><div class="wrap">{k9}<div class="strips">{strips}</div>{gals}</div></section>
+<section id="visibility"><div class="wrap">{k7}<div class="vtabs" id="vtabs" role="tablist" aria-label="Type of service"><button type="button" role="tab" id="vt0" aria-controls="promo" aria-selected="true">Search and ads</button><button type="button" role="tab" id="vt1" aria-controls="video" aria-selected="false" tabindex="-1">Video and content</button></div>
+<div id="promo" role="tabpanel" aria-labelledby="vt0"><div class="vcards" id="vcards">{vis}</div><div class="vmorebar"><button class="btn bl" type="button" id="vmore">Load more services</button></div></div><div id="video" role="tabpanel" aria-labelledby="vt1" hidden><div class="vcards v4">{vids}</div></div></div></section>
 <section id="studio" class="studio"><div class="sbg" aria-hidden="true"><canvas id="stars"></canvas><img class="pn n1" alt="" data-src="assets/img/planet1.webp"><img class="pn n2" alt="" data-src="assets/img/planet2.webp"><img class="pn n3" alt="" data-src="assets/img/planet3.webp"><img class="pn n4" alt="" data-src="assets/img/planet4.webp"></div><div class="wrap"><div class="txt">{k10}<h2>A fully equipped photo and video studio</h2><p class="lead">A large white studio with professional cameras and lights. Come for portraits, product photos or video.</p><a class="btn iv" href="#order" data-pick="Studio: Studio session">Book the studio {AR}</a></div></div><canvas id="cam" role="img" aria-label="3D camera that turns towards your cursor"></canvas></section>
+<section id="photo"><div class="wrap">{k9}<div class="strips">{strips}</div>{gals}</div></section>
 <section><div class="wrap">{k11}<div class="photos">{photos}</div><div class="gear"><div><h3>Leica and Canon</h3><p>Professional cameras and lenses.</p></div><div><h3>Large white space</h3><p>Room for teams and products.</p></div><div><h3>Studio lighting</h3><p>Soft or dramatic, set up for you.</p></div><div><h3>Laptop on set</h3><p>See your photos during the shoot.</p></div></div></div></section>
 <section id="faq" class="ivory"><div class="wrap two top"><div class="rv lined"><div class="ln"></div>{k12}<h2>The questions we get asked</h2><p class="lead">Short answers, without jargon. For the rest, a 30 minute call is enough.</p></div><div class="faq">{faq}</div></div></section>
 <section id="order" class="blue"><div class="wrap two top"><div class="rv lined"><div class="ln"></div>{k13}<h2>Book a call</h2><p class="lead">Tell us what you need and when you can talk. We will reply with a time and a quote.</p><a class="cmail" href="{MAP}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Technoport, Esch-Belval</a><div class="office"><figure class="ofig"><img src="assets/img/office-technoport3.webp" alt="The Technoport entrance in Belval, with Belval Digital on the list of companies" width="1586" height="992" loading="lazy" decoding="async"><a class="omap" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps {AR}</a></figure></div></div>
