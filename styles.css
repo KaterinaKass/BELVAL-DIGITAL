@@ -734,7 +734,7 @@ form .phn{display:block;font-size:13px;line-height:1.4}form .freply,form .fstat{
 /* game logo: equal space around the letters of HUSTLE (the font sits high and letter-spacing adds a gap on the right) */
 .xl2{padding:.24em .524em .16em .6em}
 /* package cards: 3D objects float over the gradient */
-.pkv .p3d{position:absolute;left:50%;top:50%;width:164px;height:164px;margin:-82px 0 0 -82px;object-fit:contain;z-index:2;filter:drop-shadow(0 12px 12px #1a0a4047);animation:pvFlat 6s ease-in-out infinite;transition:rotate .6s var(--ease),scale .6s var(--ease)}
+.pkv .p3d{position:absolute;left:50%;top:50%;width:164px;height:164px;margin:-82px 0 0 -82px;object-fit:contain;z-index:2;filter:drop-shadow(0 10px 12px #1a0a4040);animation:pvFlat 6s ease-in-out infinite;transition:rotate .6s var(--ease),scale .6s var(--ease)}
 .pack:nth-child(2) .p3d{animation-delay:-1.5s}.pack:nth-child(3) .p3d{animation-delay:-3s}.pack:nth-child(4) .p3d{animation-delay:-4.5s}
 @media(hover:hover){.pack:hover .pkv .p3d{scale:1.06;rotate:-3deg}}
 @media(max-width:760px){.packs .pack .pkv{height:124px}.pkv .p3d{width:116px;height:116px;margin:-58px 0 0 -58px}}
