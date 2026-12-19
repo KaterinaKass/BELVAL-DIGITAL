@@ -700,3 +700,7 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 
 /* note under a field that needs fixing */
 .ferr{font-size:13px;line-height:1.35;color:#ffc2dc}form [aria-invalid=true]{border-color:#ff5fa8!important;box-shadow:0 0 0 2px #ff5fa859!important}
+
+/* form notes: phone hint under the field, reply time centred under the button */
+form .phn{display:block;font-size:13px;line-height:1.4}form .freply,form .fstat{display:block;text-align:center}
+#f .fld{font-size:15px}#f .fld em{font-style:normal;color:#f4f0e899}.fstat:not(:empty):not(.err)~.freply{display:none}
