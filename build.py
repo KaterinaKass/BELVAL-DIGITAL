@@ -13,7 +13,7 @@ PHONE='''<div class="fld"><label for="ph"><span>Phone <em>(optional)</em></span>
 EMAIL='hello@belvaldigital.lu'
 # Formspree form id: requests go to the owner's inbox without the address being on the site
 FORMSPREE='xwlbndkn'
-SLOT='<fieldset class="slots" data-slots><legend>Pick a time for a 30-minute call <em>(optional)</em></legend><div class="sdays" role="group" aria-label="Day"></div><div class="stimes" role="group" aria-label="Time" hidden></div><p class="snote" aria-live="polite">Luxembourg time. We confirm by email with a video call link.</p><input type="hidden" name="slot"></fieldset>'
+SLOT='<div class="slots" role="group" aria-labelledby="slt" data-slots><div class="shd"><span class="slt" id="slt"><span class="lgw">Pick a time for a </span>30-minute call <em>(optional)</em></span><div class="smon"><span class="smn" aria-hidden="true"></span><button type="button" class="snv" data-d="-1" aria-label="Earlier days"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button><button type="button" class="snv" data-d="1" aria-label="Later days"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></button></div></div><div class="sdays" role="group" aria-label="Day"></div><div class="stimes" role="group" aria-label="Time" hidden></div><p class="snote" aria-live="polite">Luxembourg time. We confirm by email with a video call link.</p><input type="hidden" name="slot"></div>'
 e=html.escape
 def btn(n,cat,label='Add to order',cls=''):
     return f'<button class="add {cls}" type="button" aria-pressed="false" data-k="{e(cat+": "+n,True)}" data-label="{label}" aria-label="{label}: {e(n,True)}">{label}</button>'

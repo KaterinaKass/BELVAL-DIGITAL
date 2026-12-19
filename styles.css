@@ -568,7 +568,6 @@ footer a:hover{text-decoration:none!important;color:#b89cff!important}
 @media(max-width:699px),(pointer:coarse) and (max-height:500px){.gta{display:none}}
 /* call time picker (Book a call and order forms) */
 .slots{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
-.slots legend{font-size:14px;padding:0;margin-bottom:10px}.slots legend em{opacity:.6;font-style:normal}
 .sdays{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px;scroll-snap-type:x proximity}.sdays::-webkit-scrollbar{display:none}
 .sdays button,.stimes button{flex:none;border:1px solid #ffffff33;background:#ffffff10;color:inherit;border-radius:12px;font:600 14px Manrope,sans-serif;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
 .sdays button{display:grid;justify-items:center;gap:1px;width:58px;padding:8px 0;scroll-snap-align:start;transition:none}
@@ -707,3 +706,12 @@ form .phn{display:block;font-size:13px;line-height:1.4}form .freply,form .fstat{
 
 /* contact address: one line, pin never shrinks */
 #order .cmail{font-size:20px;gap:10px;white-space:nowrap;align-items:center}#order .cmail svg{flex:none;width:26px;height:26px}
+
+/* call days: current month on the right above the days, arrows for a mouse */
+.shd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px;font-size:14px}.shd em{opacity:.6;font-style:normal}.smon{display:flex;align-items:center;gap:6px;font-weight:700}
+.snv{display:none;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #ffffff40;background:none;color:inherit;place-items:center;cursor:pointer;transition:opacity .2s,background .2s}
+.snv svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.snv:disabled{opacity:.35;cursor:default}.snv:not(:disabled):hover{background:#ffffff24}
+.smn+.snv{margin-left:4px}@media(hover:hover) and (pointer:fine){.snv{display:grid}}
+@media(max-width:760px){.lgw{display:none}}
+/* call times: one even row on a computer, four in a row on phones */
+.stimes:not([hidden]){display:grid;grid-template-columns:repeat(7,1fr)}.stimes button{padding:10px 0}@media(max-width:760px){.stimes:not([hidden]){grid-template-columns:repeat(4,1fr)}}
