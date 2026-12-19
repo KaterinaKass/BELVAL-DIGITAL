@@ -713,24 +713,23 @@ form .phn{display:block;font-size:13px;line-height:1.4}form .freply,form .fstat{
 .pkv b{border:0!important;background:linear-gradient(160deg,#ffffff47,#ffffff1f)!important;box-shadow:inset 0 0 0 1px #ffffff8c,0 10px 24px -12px #0000004d!important;animation:pvFlat 6s ease-in-out infinite}
 @keyframes pvFlat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
 @media(max-width:760px){@keyframes pvFlat{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}}
-/* Packages hovers: rich colour light gliding after the cursor, one gradient light running along the edge, cards stay put */
+/* Packages hovers: rich colour light gliding after the cursor, one gradient light running along the edge, cards stay put; package cards only recolour their ticks */
 .pk1{--c1:#7a35ff;--c2:#ff3fa4}.pk2{--c1:#2a6cff;--c2:#8a5cff}.pk3{--c1:#0fae95;--c2:#3d7bff}.pk4{--c1:#ff4b3a;--c2:#ffab2e}
-.num,.pack{--mx:50%;--my:50%;position:relative;overflow:hidden;isolation:isolate}
-.num>*,.pack>.body{position:relative;z-index:1}
-:is(.num,.pack):before,:is(.num,.pack):after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
+.num{--mx:50%;--my:50%;position:relative;overflow:hidden;isolation:isolate}
+.num>*{position:relative;z-index:1}
+.num:before,.num:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
 .num:before{background:radial-gradient(230px circle at var(--mx) var(--my),color-mix(in srgb,var(--c1) 82%,transparent),color-mix(in srgb,var(--c1) 34%,transparent) 45%,transparent 75%),radial-gradient(280px circle at calc(var(--mx) + 80px) calc(var(--my) + 50px),color-mix(in srgb,var(--c2) 72%,transparent),color-mix(in srgb,var(--c2) 26%,transparent) 48%,transparent 76%)}
-.pack:before{background:radial-gradient(300px circle at var(--mx) var(--my),color-mix(in srgb,var(--c1) 26%,transparent),transparent 72%),radial-gradient(320px circle at calc(var(--mx) + 100px) calc(var(--my) + 80px),color-mix(in srgb,var(--c2) 26%,transparent),transparent 72%)}
-:is(.num,.pack):after{z-index:3;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 45%,var(--c1) 66%,var(--c2) 84%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:nbeam 4.5s linear infinite paused}
-.pack:after{padding:2px}
+.num:after{z-index:3;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 45%,var(--c1) 66%,var(--c2) 84%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:nbeam 4.5s linear infinite paused}
 @keyframes nbeam{to{--ang:360deg}}
-.num b{background:linear-gradient(115deg,#f4f0e8 0 34%,color-mix(in srgb,var(--c2) 70%,#fff) 60%,var(--c2)) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .7s var(--ease)}
+.nums .num:nth-child(3){--c1:#008f86;--c2:#2f5fe0;--cn:#7dffd8}
+.num b{background:linear-gradient(115deg,#f4f0e8 0 34%,color-mix(in srgb,var(--cn,var(--c2)) 70%,#fff) 60%,var(--cn,var(--c2))) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .7s var(--ease)}
 .pack li .ck{transition:color .35s,scale .35s var(--ease)}
 @media(hover:hover){
- :is(.num,.pack):hover:before,:is(.num,.pack):hover:after{opacity:1}
- :is(.num,.pack):hover:after{animation-play-state:running}
+ .num:hover:before,.num:hover:after{opacity:1}
+ .num:hover:after{animation-play-state:running}
  .num:hover b{background-position:62% 0}
  .pack:hover{box-shadow:0 32px 44px -30px var(--c1)!important}
  .pack:hover li .ck{color:var(--c1)!important;scale:1.12}
  .pack li:nth-child(2) .ck{transition-delay:.05s}.pack li:nth-child(3) .ck{transition-delay:.1s}.pack li:nth-child(4) .ck{transition-delay:.15s}.pack li:nth-child(5) .ck{transition-delay:.2s}.pack li:nth-child(6) .ck{transition-delay:.25s}.pack li:nth-child(7) .ck{transition-delay:.3s}
 }
-@media(prefers-reduced-motion:reduce){:is(.num,.pack):after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.num:after{animation:none!important}}

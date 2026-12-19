@@ -87,8 +87,8 @@ if(!calm&&!(navigator.connection&&navigator.connection.saveData)){const V=q('.ph
  addEventListener('touchend',go,{passive:true})}
 // drag the video row
 const rl=document.querySelector('.reels');if(fine){let x0=null,l0,mv=0;rl.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;x0=e.clientX;l0=rl.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;rl.classList.add('drag');rl.scrollLeft=l0-mv});addEventListener('pointerup',()=>{x0=null;rl.classList.remove('drag')})}
-// packages: the colour light glides after the cursor on number tiles and package cards
-if(fine)q('.num,.pack').forEach(c=>{let x=0,y=0,tx=0,ty=0,on=0;
+// packages: the colour light glides after the cursor on number tiles
+if(fine)q('.num').forEach(c=>{let x=0,y=0,tx=0,ty=0,on=0;
 const at=e=>{const r=c.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top},set=()=>{c.style.setProperty('--mx',x.toFixed(1)+'px');c.style.setProperty('--my',y.toFixed(1)+'px')};
 const step=()=>{const k=calm?1:.14;x+=(tx-x)*k;y+=(ty-y)*k;on=Math.abs(tx-x)+Math.abs(ty-y)>.3;set();if(on)requestAnimationFrame(step)};
 c.addEventListener('pointerenter',e=>{at(e);x=tx;y=ty;set()});c.addEventListener('pointermove',e=>{at(e);if(!on){on=1;requestAnimationFrame(step)}})});
