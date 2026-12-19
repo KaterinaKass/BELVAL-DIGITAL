@@ -687,14 +687,6 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 .fsoc svg{width:21px;height:21px}
 @media(hover:hover){footer .fsoc a:hover{color:#fff!important;background:linear-gradient(135deg,#3d5bff,#8a3dff);border-color:transparent}}
 
-/* order page: brighter logo while the header sits on blue, usual colours once it turns white */
-.opage header stop{transition:stop-color .35s}
-.opage header:not(.on):not(.mo) #hg1 stop:first-child{stop-color:#8ff0ff}
-.opage header:not(.on):not(.mo) #hg1 stop:last-child{stop-color:#5cc4ff}
-.opage header:not(.on):not(.mo) #hg2 stop:first-child{stop-color:#c08cff}
-.opage header:not(.on):not(.mo) #hg2 stop:last-child{stop-color:#ff6fbe}
-.opage header:not(.on):not(.mo) #hg3 stop:first-child{stop-color:#ff5c8f}
-.opage header:not(.on):not(.mo) #hg3 stop:last-child{stop-color:#ffbd6b}
 /* order form: soft pink glow and a fine gradient edge instead of the dark shadow */
 .opage .oform{position:relative;border-color:transparent;box-shadow:0 0 44px -6px #ff5fb86b,0 0 120px -10px #b04dff80}
 .opage .oform:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,#ff9ad5,#ff5fb8 30%,#a06bff 65%,#ffb27a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
