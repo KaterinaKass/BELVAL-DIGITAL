@@ -796,3 +796,11 @@ button.hwz{cursor:pointer}.hwz.on{opacity:1;visibility:visible;transform:none;tr
 /* video cards: wider on computers; no scroll bar (drag, swipe or arrow keys) */
 @media(min-width:761px){.reel{flex-basis:400px}.reel p{max-width:14em;min-height:2lh;text-wrap:balance}}
 .reels{scrollbar-width:none}.reels::-webkit-scrollbar{display:none}
+/* How it works on computers: as wide as the blocks above, split in the middle (under Build) */
+@media(min-width:761px){.hw{max-width:none}.hwp{grid-template-columns:1fr 1fr;height:204px}.hwx{padding:0 clamp(28px,3.2vw,48px)}.hwx h3{font-size:26px}.hwx p{margin-top:6px;font-size:17px}.hwx small{margin-top:14px;font-size:14px}.hwz>*{zoom:1.25}.z1{grid-template-columns:min(360px,100%);grid-auto-rows:40px;gap:7px}}
+/* Back to top: dark fill over buttons and fields, under the cursor and with the keyboard */
+.totop{transition:opacity .35s,visibility .35s,translate .35s var(--ease),bottom .4s var(--ease),color .3s,border-color .3s,background-color .3s}
+.totop{border-color:color-mix(in srgb,currentColor 62%,transparent)}
+footer .totop.ov,footer .totop:focus-visible{color:#fff!important;background-color:#141a30eb;border-color:#ffffff73}
+footer .totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #141a30}
+@media(hover:hover){footer .totop:hover{color:#fff!important;background-color:#141a30;border-color:#ffffffb3}}
