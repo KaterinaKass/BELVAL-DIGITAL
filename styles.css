@@ -730,3 +730,7 @@ form .phn{display:block;font-size:13px;line-height:1.4}form .freply,form .fstat{
 .cmp summary:hover:after{background-color:#f4f0e833}
 @media(max-width:760px){.cmp summary .cmph{font-size:18px}.cmp:before{--w:170px;animation-duration:7s}.cmp:not([open]):hover:before{animation-duration:7s}.cmp summary:after,.cmp:not([open]) summary:after{width:34px;height:34px;margin-right:-8px}}
 @media(prefers-reduced-motion:reduce){.cmp:before{animation:none;background:linear-gradient(#ffffff59 0 0)}}
+/* package icons: one even outline, a small float around the centre, no tilt */
+.pkv b{border:0!important;background:linear-gradient(160deg,#ffffff47,#ffffff1f)!important;box-shadow:inset 0 0 0 1px #ffffff8c,0 10px 24px -12px #0000004d!important;animation:pvFlat 6s ease-in-out infinite}
+@keyframes pvFlat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+@media(max-width:760px){@keyframes pvFlat{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}}
