@@ -788,13 +788,12 @@ button.hwz{cursor:pointer}.hwz.on{opacity:1;visibility:visible;transform:none;tr
 .hw :focus-visible{outline:3px solid #fff;outline-offset:-6px}.hwr :focus-visible{outline-color:var(--bleu);outline-offset:0;border-radius:12px}
 @media(max-width:760px){.hwp{grid-template-columns:1fr;grid-template-rows:282px 1fr;height:488px}.hws{order:-1}.hwz{padding:20px 18px}.hwx{padding:0 22px 22px}.hwx b{position:static;margin-bottom:8px;font-size:13px}.hwx p{margin-top:8px;font-size:16px}.hwx small{margin-top:10px}.br{height:232px}.bars{height:212px}.hwr{margin-inline:-6px}.hwr button{font-size:14px}.ms{font-size:15px;padding:11px 16px}.z1{gap:9px}}
 @media(prefers-reduced-motion:reduce){.hw,.hw *,.hw *:before{animation:none!important;transition:none!important}}
-/* video cards: the card and its text stay still; the photo moves closer, the rest step back, the button lights up */
+/* video cards: the card and its text stay still; the photo moves closer, the rest step back; the button lights up only under the pointer */
 .reel>img{transition:scale 1.4s var(--ease),filter .6s var(--ease)!important}.reel .add{transition:background-color .35s,color .35s,border-color .35s}
-@media(hover:hover){.reels:not(.drag):has(.reel:hover) .reel:not(:hover)>img{filter:brightness(.55) saturate(.7)}.reel:hover>img{scale:1.07;filter:brightness(1.08)}.reel:hover .add:not([aria-pressed=true]){background:#f4f0e8;color:#1b2028;border-color:#f4f0e8}}
+@media(hover:hover){.reels:not(.drag):has(.reel:hover) .reel:not(:hover)>img{filter:brightness(.55) saturate(.7)}.reel:hover>img{scale:1.07;filter:brightness(1.08)}.reel .add:not([aria-pressed=true]):hover{background:#f4f0e8;color:#1b2028;border-color:#f4f0e8}}
 /* package tops: background keeps one pace on hover (a speed change made it jump); only the icon eases in and out */
 .pkv{filter:none}.pkv i{filter:blur(34px) saturate(1.25);will-change:transform}
 .pkv .p3d{transition:rotate .9s cubic-bezier(.22,.8,.3,1),scale .9s cubic-bezier(.22,.8,.3,1)}
-/* video cards: wider on computers; the scroll bar is thin and barely there, a little clearer under the pointer */
+/* video cards: wider on computers; no scroll bar (drag, swipe or arrow keys) */
 @media(min-width:761px){.reel{flex-basis:400px}.reel p{max-width:14em;min-height:2lh;text-wrap:balance}}
-.reels{scrollbar-width:thin;scrollbar-color:#ffffff24 transparent;transition:scrollbar-color .4s}
-@media(hover:hover){.reels:hover{scrollbar-color:#ffffff3d transparent}}
+.reels{scrollbar-width:none}.reels::-webkit-scrollbar{display:none}
