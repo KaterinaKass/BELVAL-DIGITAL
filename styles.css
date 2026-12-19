@@ -697,3 +697,6 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 .pcc svg{width:12px;height:12px;margin-left:auto}.pshow{white-space:nowrap}
 .pcc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color:#20232d;background:#fff}
 .pcc:focus-within{outline:2px solid #ff8fd0;outline-offset:2px}.phone input{min-width:0}
+
+/* note under a field that needs fixing */
+.ferr{font-size:13px;line-height:1.35;color:#ffc2dc}form [aria-invalid=true]{border-color:#ff5fa8!important;box-shadow:0 0 0 2px #ff5fa859!important}

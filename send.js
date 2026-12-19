@@ -14,3 +14,19 @@ window.bdSend=(form,subject,text,d)=>{
  return true;
 };
 window.bdSendKey=document.currentScript?.dataset.key||'';
+
+// Field checks with a short note under the field, on both forms. Phone rules are in order.js.
+window.bdErr=(el,force)=>{const bad=!el.validity.valid&&(force||el.value.trim()!==''),box=el.closest('.phone')||el,id='err-'+(el.form.id||'f')+'-'+el.name;let n=document.getElementById(id);
+ if(!bad){if(n)n.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');return}
+ if(!n){n=document.createElement('span');n.className='ferr';n.id=id;n.setAttribute('role','alert');box.after(n)}
+ n.textContent=el.validity.valueMissing?(el.name=='email'?'Please enter your email.':'Please enter your name.'):el.validationMessage;
+ el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',id)};
+document.querySelectorAll('#f,#of').forEach(form=>{const em=form.elements.email;
+ const mail=()=>{const v=em.value.trim(),at=v.indexOf('@'),dom=v.slice(at+1);em.setCustomValidity(!v?'':at<0?'The @ is missing. Example: marie@company.lu':!at?'The part before the @ is missing. Example: marie@company.lu':!dom.includes('.')?'The dot after the @ is missing. Example: marie@company.lu':
+  /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(v)?'':'Please check the email. Example: marie@company.lu')};
+ const on=e=>{if(e.target==em)mail();if(e.target.hasAttribute('aria-invalid'))bdErr(e.target,e.target.required)};
+ form.addEventListener('input',on);form.addEventListener('change',on);
+ form.addEventListener('focusout',e=>{if(e.target.matches('input[name]:not(.hp)'))bdErr(e.target)});
+ let first=null;form.addEventListener('invalid',e=>{e.preventDefault();bdErr(e.target,true);if(!first){first=e.target;setTimeout(()=>{first.focus({preventScroll:true});first.scrollIntoView({block:'center',behavior:'smooth'});first=null})}},true);
+ form.addEventListener('reset',()=>setTimeout(()=>{mail();form.querySelectorAll('[aria-invalid]').forEach(x=>bdErr(x))}));
+ addEventListener('pageshow',mail);mail()});
