@@ -690,3 +690,10 @@ img[src*="/p/pads.webp"]{object-position:50% 12%}
 /* order form: soft pink glow and a fine gradient edge instead of the dark shadow */
 .opage .oform{position:relative;border-color:transparent;box-shadow:0 0 44px -6px #ff5fb86b,0 0 120px -10px #b04dff80}
 .opage .oform:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,#ff9ad5,#ff5fb8 30%,#a06bff 65%,#ffb27a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+
+/* phone: country code list with Luxembourg preselected, then the number */
+.fld{display:grid;gap:6px;min-width:0;font-size:14px}.phone{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.pcc{position:relative;display:flex;align-items:center;gap:8px;min-width:104px;padding:0 13px 0 15px;border-radius:14px;background:var(--ivoire);color:var(--ink)}
+.pcc svg{width:12px;height:12px;margin-left:auto}.pshow{white-space:nowrap}
+.pcc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color:#20232d;background:#fff}
+.pcc:focus-within{outline:2px solid #ff8fd0;outline-offset:2px}.phone input{min-width:0}
