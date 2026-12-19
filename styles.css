@@ -824,3 +824,4 @@ footer .totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow
 @media(hover:hover){.pack:hover .gl{scale:1.05}.pack:hover .gl:before{transform:rotate(24deg) translate(7px,-5px)}}
 @media(max-width:760px){.gl{width:72px;height:72px;margin:-36px 0 0 -36px}.gl:before,.gl:after{border-radius:22px}.packs .pkv .gl svg{width:44px;height:44px;margin:-22px 0 0 -22px}}
 @media(prefers-reduced-motion:reduce){.gl{animation:none}.gl,.gl:before{transition:none}}
+.pvi[src*="centrobill"]{object-position:0 0}
