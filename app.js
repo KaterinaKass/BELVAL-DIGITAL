@@ -87,11 +87,12 @@ if(!calm&&!(navigator.connection&&navigator.connection.saveData)){const V=q('.ph
  addEventListener('touchend',go,{passive:true})}
 // drag the video row
 const rl=document.querySelector('.reels');if(fine){let x0=null,l0,mv=0;rl.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;x0=e.clientX;l0=rl.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;rl.classList.add('drag');rl.scrollLeft=l0-mv});addEventListener('pointerup',()=>{x0=null;rl.classList.remove('drag')})}
+// packages: the colour light glides after the cursor on number tiles and package cards
+if(fine)q('.num,.pack').forEach(c=>{let x=0,y=0,tx=0,ty=0,on=0;
+const at=e=>{const r=c.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top},set=()=>{c.style.setProperty('--mx',x.toFixed(1)+'px');c.style.setProperty('--my',y.toFixed(1)+'px')};
+const step=()=>{const k=calm?1:.14;x+=(tx-x)*k;y+=(ty-y)*k;on=Math.abs(tx-x)+Math.abs(ty-y)>.3;set();if(on)requestAnimationFrame(step)};
+c.addEventListener('pointerenter',e=>{at(e);x=tx;y=ty;set()});c.addEventListener('pointermove',e=>{at(e);if(!on){on=1;requestAnimationFrame(step)}})});
 if(!fine||calm)return;
-// packages number tiles: tilt + glare under the pointer, shared edge spotlight across the grid
-{const g=document.querySelector('.nums'),cs=q('.num',g);g.classList.add('nfx');cs.forEach(c=>c.append(Object.assign(document.createElement('i'),{className:'nglare'})));
-g.addEventListener('pointermove',e=>{cs.forEach(c=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,on=x>=0&&y>=0&&x<=r.width&&y<=r.height;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');c.style.setProperty('--rx',on?((y/r.height-.5)*-8).toFixed(2)+'deg':'0deg');c.style.setProperty('--ry',on?((x/r.width-.5)*10).toFixed(2)+'deg':'0deg');c.classList.toggle('hot',on)});g.classList.add('trk')});
-g.addEventListener('pointerleave',()=>{g.classList.remove('trk');cs.forEach(c=>{c.classList.remove('hot');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})}
 $('hero').addEventListener('pointermove',e=>{silk.m=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]});
 })();
 {const st=document.querySelector('#work .stack');if(st){const cs=[...st.children],d=document.createElement('div');d.className='wdots';d.setAttribute('aria-label','Projects');

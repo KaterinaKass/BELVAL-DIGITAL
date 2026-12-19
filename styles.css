@@ -109,14 +109,6 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 .strip.on h3{bottom:104px}.strip .in p{margin:0}
 @media(max-width:760px){.strip h3,.strip.on h3{bottom:20px}}
 @media(max-width:760px){.n1{left:80%;top:6%;width:22%}.n2{left:13%;top:66%;width:13%}.n3{left:88%;top:62%;width:8%}.n4{left:91%;top:92%;width:6%}}
-.nfx{perspective:900px}
-.nfx .num{position:relative;overflow:hidden;isolation:isolate;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .8s var(--ease),translate .8s var(--ease)}
-.nfx .num>p{position:relative;z-index:2}
-.nglare{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#ffffff38,transparent 62%);opacity:0;transition:opacity .3s}
-.nfx .num:after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;background:radial-gradient(220px circle at var(--mx,-999px) var(--my,-999px),#ffffffd9,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s;pointer-events:none}
-.nfx.trk .num:after,.nfx .num.hot .nglare{opacity:1}
-.nfx.trk .num:not(.hot){transform:scale(.985)}
-.nfx .num.hot{box-shadow:0 26px 56px -16px #0b1230cc}
 .ck{--on:#fff!important;color:#3d7bff!important}.ck circle{fill:currentColor}.ck path{stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .cmp summary{list-style:none;display:flex;align-items:center;gap:14px}.cmp summary::-webkit-details-marker{display:none}
 .cmp summary:after{content:"";width:34px;height:34px;flex:none;border-radius:50%;border:1px solid #f4f0e866;background:#f4f0e814 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 8l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .45s var(--ease),background-color .3s}
@@ -125,7 +117,6 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 .fbig{--fs:clamp(2.3rem,1.4rem + 2.2vw,3.4rem)}.fmark{font-size:var(--fs)}
 .fbig p{margin:18px 0 0 calc(var(--fs)*1.75 + 20px);color:#f4f0e8b3;font-weight:600;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);letter-spacing:-.01em}
 .num{box-shadow:none!important;background:linear-gradient(165deg,#f4f0e824 0%,#f4f0e80a 48%,#0a133a40 100%);border-color:#f4f0e82e}
-.nfx .num.hot{box-shadow:none!important;background:linear-gradient(165deg,#f4f0e833 0%,#f4f0e810 48%,#0a133a55 100%)}
 .pvi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:scale 1.2s var(--ease)}.pj:hover .pvi{scale:1.03}
 @media(max-width:860px){.pv{height:auto!important;aspect-ratio:1/1}}
 .js .rv{opacity:1;translate:none;transition:translate .5s var(--ease),box-shadow .5s}.js .rv:not(.in) .ln{transform:none}.ln{transition:none}.steps li:before{transform:none;transition:none}.js .wd span{animation:none}.l2{animation:flow 14s linear infinite}
@@ -216,16 +207,6 @@ figure video{width:100%;height:100%;object-fit:cover;display:block}
 /* stat cards: colour spotlight, running gradient border, gradient number */
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 .nums .num:nth-child(1){--c1:#7a35ff;--c2:#ff3fa4}.nums .num:nth-child(2){--c1:#2a8cff;--c2:#ffab4a}.nums .num:nth-child(3){--c1:#00c9a7;--c2:#3d7bff}.nums .num:nth-child(4){--c1:#ff2a6d;--c2:#ffb84a}
-.nfx .nglare{background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c1) 70%,transparent),transparent 65%),radial-gradient(260px circle at calc(var(--mx,50%) + 60px) calc(var(--my,50%) + 40px),color-mix(in srgb,var(--c2) 55%,transparent),transparent 65%);filter:blur(6px);transition:opacity .4s}
-.nfx .num:before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--c1) 70%,var(--c2) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;pointer-events:none;animation:nbeam 2.6s linear infinite paused}
-.nfx .num.hot:before{opacity:1;animation-play-state:running}
-@keyframes nbeam{to{--ang:360deg}}
-.nfx .num b{transition:color .3s}
-.nfx .num.hot b{background:linear-gradient(120deg,#fff 10%,var(--c2) 55%,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nfx .num span{transition:letter-spacing .4s var(--ease)}
-.nfx .num.hot span{letter-spacing:.24em}
-.nfx .num.hot{translate:0 -6px}
-@media(prefers-reduced-motion:reduce){.nfx .num:before{animation:none}}
 /* primary buttons: living gradient + light sweep */
 :is(.btn.bl,.add.full,header.on .btn,.btn.iv,form .btn){position:relative;overflow:hidden;isolation:isolate}
 :is(.btn.bl,.add.full,header.on .btn){background:linear-gradient(110deg,#2c3f9e 0%,#3d5bff 35%,#6a3dff 60%,#2c3f9e 100%) 0 0/250% 100%;animation:bflow 6s ease-in-out infinite alternate;box-shadow:0 8px 24px -10px #3d5bffaa}
@@ -317,7 +298,6 @@ form .btn.bl{color:#fff!important}
 .pack{transition:box-shadow .6s var(--ease),outline-color .6s}
 .pack:hover{translate:none!important;box-shadow:0 28px 70px -24px #7a35ff99!important;outline:0!important}
 .pack:hover .pkv img,.pack .pkv{scale:1}
-.nfx .num,.nfx .num.hot,.nfx.trk .num:not(.hot){transform:none!important;translate:none!important}
 /* Our Work on phones: swipe carousel instead of a long stack */
 @media(max-width:760px){
  #work .stack{display:flex!important;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -717,8 +697,7 @@ form .phn{display:block;font-size:13px;line-height:1.4}form .freply,form .fstat{
 .stimes:not([hidden]){display:grid;grid-template-columns:repeat(7,1fr)}.stimes button{padding:10px 0}@media(max-width:760px){.stimes:not([hidden]){grid-template-columns:repeat(4,1fr)}}
 
 /* number tiles: one 1px line; the hover light runs exactly on it */
-.num{border:0;padding:31px 27px 25px;box-shadow:inset 0 0 0 1px #f4f0e838!important}.nfx .num.hot{box-shadow:inset 0 0 0 1px #f4f0e838!important}
-.nfx .num:before,.nfx .num:after{inset:0;padding:1px}
+.num{border:0;padding:31px 27px 25px;box-shadow:inset 0 0 0 1px #f4f0e838!important}
 @media(max-width:760px){.num{padding:23px 19px}}@media(max-width:360px){.num{padding:19px 15px}}
 /* compare bar: calm title, one light travelling along one line, arrow flips without turning */
 .cmp summary .cmph{font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
@@ -734,3 +713,24 @@ form .phn{display:block;font-size:13px;line-height:1.4}form .freply,form .fstat{
 .pkv b{border:0!important;background:linear-gradient(160deg,#ffffff47,#ffffff1f)!important;box-shadow:inset 0 0 0 1px #ffffff8c,0 10px 24px -12px #0000004d!important;animation:pvFlat 6s ease-in-out infinite}
 @keyframes pvFlat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
 @media(max-width:760px){@keyframes pvFlat{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}}
+/* Packages hovers: rich colour light gliding after the cursor, one gradient light running along the edge, cards stay put */
+.pk1{--c1:#7a35ff;--c2:#ff3fa4}.pk2{--c1:#2a6cff;--c2:#8a5cff}.pk3{--c1:#0fae95;--c2:#3d7bff}.pk4{--c1:#ff4b3a;--c2:#ffab2e}
+.num,.pack{--mx:50%;--my:50%;position:relative;overflow:hidden;isolation:isolate}
+.num>*,.pack>.body{position:relative;z-index:1}
+:is(.num,.pack):before,:is(.num,.pack):after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
+.num:before{background:radial-gradient(230px circle at var(--mx) var(--my),color-mix(in srgb,var(--c1) 82%,transparent),color-mix(in srgb,var(--c1) 34%,transparent) 45%,transparent 75%),radial-gradient(280px circle at calc(var(--mx) + 80px) calc(var(--my) + 50px),color-mix(in srgb,var(--c2) 72%,transparent),color-mix(in srgb,var(--c2) 26%,transparent) 48%,transparent 76%)}
+.pack:before{background:radial-gradient(300px circle at var(--mx) var(--my),color-mix(in srgb,var(--c1) 26%,transparent),transparent 72%),radial-gradient(320px circle at calc(var(--mx) + 100px) calc(var(--my) + 80px),color-mix(in srgb,var(--c2) 26%,transparent),transparent 72%)}
+:is(.num,.pack):after{z-index:3;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 45%,var(--c1) 66%,var(--c2) 84%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:nbeam 4.5s linear infinite paused}
+.pack:after{padding:2px}
+@keyframes nbeam{to{--ang:360deg}}
+.num b{background:linear-gradient(115deg,#f4f0e8 0 34%,color-mix(in srgb,var(--c2) 70%,#fff) 60%,var(--c2)) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .7s var(--ease)}
+.pack li .ck{transition:color .35s,scale .35s var(--ease)}
+@media(hover:hover){
+ :is(.num,.pack):hover:before,:is(.num,.pack):hover:after{opacity:1}
+ :is(.num,.pack):hover:after{animation-play-state:running}
+ .num:hover b{background-position:62% 0}
+ .pack:hover{box-shadow:0 32px 44px -30px var(--c1)!important}
+ .pack:hover li .ck{color:var(--c1)!important;scale:1.12}
+ .pack li:nth-child(2) .ck{transition-delay:.05s}.pack li:nth-child(3) .ck{transition-delay:.1s}.pack li:nth-child(4) .ck{transition-delay:.15s}.pack li:nth-child(5) .ck{transition-delay:.2s}.pack li:nth-child(6) .ck{transition-delay:.25s}.pack li:nth-child(7) .ck{transition-delay:.3s}
+}
+@media(prefers-reduced-motion:reduce){:is(.num,.pack):after{animation:none!important}}
