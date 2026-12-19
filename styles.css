@@ -804,10 +804,10 @@ footer .totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow
 @media(max-width:760px){.vtabs{width:100%;margin-bottom:18px}.vtabs button{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.vtabs:before{transition:none}}
 #video{scroll-margin-top:190px}@media(max-width:760px){#video{scroll-margin-top:165px}}
-/* How it works: white card with a clear blue-grey outline, colour only behind the scene */
-.hw{--h1:#4a6cf0;--h2:#7a5cf0;--ln:#b3bde0}
+/* How it works: white card with a quiet grey outline, colour only behind the scene */
+.hw{--h1:#4a6cf0;--h2:#7a5cf0;--ln:#d6d8de}
 .hwh{margin-bottom:20px}.hwh .caps{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);font-weight:600;letter-spacing:-.02em;text-transform:none;line-height:1.2}
-.hwp,.hwr{background:#fff;border:1.5px solid var(--ln)}.hwp{border-bottom:0}
+.hwp,.hwr{background:#fff;border:1px solid var(--ln)}.hwp{border-bottom:0}
 .hwx p,.hwx small,.hwr button{color:#454d6b}
 .hws{border-color:var(--ln);background:radial-gradient(70% 120% at 90% 0,#cdbdf5b3,transparent 70%),radial-gradient(80% 120% at 0 100%,#b4c9f9b3,transparent 70%),#d3dbf7}
 .plc,.br{--ln:#1b202817;box-shadow:0 16px 30px -16px #2d3b8080}.ms{box-shadow:0 8px 18px -10px #2d3b8066}.ms.me{background:#4a62c8}
