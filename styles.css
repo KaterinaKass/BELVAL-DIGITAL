@@ -731,3 +731,5 @@ form .phn{display:block;font-size:13px;line-height:1.4}form .freply,form .fstat{
  .pack li:nth-child(2) .ck{transition-delay:.05s}.pack li:nth-child(3) .ck{transition-delay:.1s}.pack li:nth-child(4) .ck{transition-delay:.15s}.pack li:nth-child(5) .ck{transition-delay:.2s}.pack li:nth-child(6) .ck{transition-delay:.25s}.pack li:nth-child(7) .ck{transition-delay:.3s}
 }
 @media(prefers-reduced-motion:reduce){.num:after{animation:none!important}}
+/* game logo: equal space around the letters of HUSTLE (the font sits high and letter-spacing adds a gap on the right) */
+.xl2{padding:.24em .524em .16em .6em}
