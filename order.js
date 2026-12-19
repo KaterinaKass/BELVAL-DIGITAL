@@ -1,5 +1,5 @@
 const TH=(()=>{try{return JSON.parse(document.getElementById('thumbs').textContent)}catch(e){return{t:{},p:{}}}})();
-const thumb=k=>{const v=TH.t[k],s=document.createElement('span');s.className='oth';s.setAttribute('aria-hidden','true');if(!v)return s;if(v.startsWith('pk')){s.classList.add(v);s.innerHTML='<svg viewBox="0 0 24 24">'+TH.p[v]+'</svg>'}else{const i=new Image();i.src=v;i.alt='';i.loading='lazy';s.append(i)}return s};
+const thumb=k=>{const v=TH.t[k],s=document.createElement('span');s.className='oth';s.setAttribute('aria-hidden','true');if(!v)return s;if(v.startsWith('pk')){s.classList.add(v);s.innerHTML='<svg viewBox="0 0 '+(v==='pkc'?'24 24':'48 48')+'">'+TH.p[v]+'</svg>'}else{const i=new Image();i.src=v;i.alt='';i.loading='lazy';s.append(i)}return s};
 (()=>{const me=document.currentScript,$=i=>document.getElementById(i),K='bdOrder';
 let set=new Set();try{set=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify([...set]))}catch(e){}};
