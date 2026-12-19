@@ -11,7 +11,7 @@ CCS=''.join(_cco(i,x) for i,x in enumerate(_CC.split('|')))
 
 EMAIL='hello@belvaldigital.lu'
 # Formspree form id: requests go to the owner's inbox without the address being on the site
-FORMSPREE=''
+FORMSPREE='xwlbndkn'
 SLOT='<fieldset class="slots" data-slots><legend>Pick a time for a 30-minute call <em>(optional)</em></legend><div class="sdays" role="group" aria-label="Day"></div><div class="stimes" role="group" aria-label="Time" hidden></div><p class="snote" aria-live="polite">Luxembourg time. We confirm by email with a video call link.</p><input type="hidden" name="slot"></fieldset>'
 e=html.escape
 def btn(n,cat,label='Add to order',cls=''):
