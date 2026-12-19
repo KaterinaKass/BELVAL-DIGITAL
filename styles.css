@@ -808,18 +808,13 @@ footer .totop:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow
 @media(max-width:760px){.vtabs{width:100%;margin-bottom:18px}.vtabs button{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.vtabs:before{transition:none}}
 #video{scroll-margin-top:190px}@media(max-width:760px){#video{scroll-margin-top:165px}}
-/* How it works: same dark card as the services above, bright scene on the right */
-.hw{--h1:#5b86ff;--h2:#a06bff;--ln:#ffffff1f}
+/* How it works: light blue-lavender card, between the white page and the dark service cards */
+.hw{--h1:#4a6cf0;--h2:#7a5cf0;--ln:#2d3b8024}
 .hwh{margin-bottom:20px}.hwh .caps{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);font-weight:600;letter-spacing:-.02em;text-transform:none;line-height:1.2}
-.hwp,.hwr{background:var(--nuit2);border:0;color:#fff}.hwr{border-top:1px solid var(--ln)}
-.hwx p,.hwx small{color:#cdd3ea}.hwx small:before{background:#8fb0ff}
-.hws{border-color:transparent;background:radial-gradient(70% 120% at 90% 0,#6a4bb84d,transparent 70%),radial-gradient(80% 120% at 0 100%,#3a62c44d,transparent 70%),#232b56}
-.hwz{color:#fff}.plc,.br,.ms{color:#1b2028}.plc{--ln:#1b202817}.plc,.br{box-shadow:0 18px 36px -16px #0b0e3099}
-.ms{box-shadow:0 10px 22px -12px #0b0e3080}.ms.me{background:#4a62c8}
-.plc [aria-pressed=true] i{background-color:#3d6bff}
-.sw button{background:#ffffff47}.sw [aria-pressed=true]{background:#12a065}
-.bars i{background:linear-gradient(#aebcf5,#6f83d6)}
-.hwl{background:linear-gradient(90deg,var(--h1),var(--h2)) 0 0/calc(var(--p)*25%) 100% no-repeat,#ffffff2e}
-.hwr button{color:#cdd3ea}.hwr button[aria-selected=true]{color:#fff}.hwr button:before{background:#6d7596}
-.hwo{background:linear-gradient(135deg,#3d6bff,#7a4dff);box-shadow:0 0 0 4px #ffffff2e}
-.hw :focus-visible{outline-color:#fff}
+.hwp,.hwr{background:#e6eafa;border:0}.hwr{border-top:1px solid var(--ln)}
+.hwx p,.hwx small,.hwr button{color:#454d6b}
+.hws{border-color:transparent;background:radial-gradient(70% 120% at 90% 0,#cdbdf5b3,transparent 70%),radial-gradient(80% 120% at 0 100%,#b4c9f9b3,transparent 70%),#d3dbf7}
+.plc,.br{--ln:#1b202817;box-shadow:0 16px 30px -16px #2d3b8080}.ms{box-shadow:0 8px 18px -10px #2d3b8066}.ms.me{background:#4a62c8}
+.sw button{background:#2d3b8047}
+.hwl{background:linear-gradient(90deg,var(--h1),var(--h2)) 0 0/calc(var(--p)*25%) 100% no-repeat,#2d3b8030}
+.hwr button:before{background:#a9b3d9}.hwo{box-shadow:0 0 0 4px #fff,0 6px 14px -6px #3d4dff80}
