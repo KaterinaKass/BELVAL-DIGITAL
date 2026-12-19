@@ -187,7 +187,7 @@ def _thumbs(h):
     return m
 _T=_thumbs(H);_P={f'pk{i+1}':PIC[i] for i in range(len(PIC))}
 # Discovery call has no picture: a phone icon on the brand gradient
-_T['Discovery call']='pkc';_T['Studio: Studio session']='assets/img/p/studio-session.svg?'+V('assets/img/p/studio-session.svg');_miss=[k for k in {html.unescape(x) for x in re.findall(r'data-(?:k|pick)="([^"]+)"',H)} if k not in _T];assert not _miss,('no order thumbnail for',_miss);_P['pkc']='<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
+_T['Discovery call']='pkc';_T['Studio: Studio session']='assets/img/p/studio-session.webp?'+V('assets/img/p/studio-session.webp');_miss=[k for k in {html.unescape(x) for x in re.findall(r'data-(?:k|pick)="([^"]+)"',H)} if k not in _T];assert not _miss,('no order thumbnail for',_miss);_P['pkc']='<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
 _S='<script id="thumbs" type="application/json">'+_j.dumps({'t':_T,'p':_P}).replace('</','<\\/')+'</script>'
 H=H.replace('</body>',_S+'</body>',1)
 open('index.html','w').write(H);
