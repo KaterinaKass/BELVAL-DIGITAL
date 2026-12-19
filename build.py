@@ -178,6 +178,8 @@ open('index.html','w').write(H);
 import re as _re
 _head=H[:H.index('<body')].replace('<title>BELVAL DIGITAL | Your Business Online. In Just One Week.</title>','<title>Your order | BELVAL DIGITAL</title>')
 _hdr=_re.search(r'<header>.*?</header>',H,_re.S).group(0).replace('href="#top"','href="index.html"').replace('href="#','href="index.html#').replace('<a class="cart" id="cart"','<a class="cart on" id="cart" aria-current="page"')
+# own gradient ids in this header, so its logo can be brighter on blue without changing the footer logo
+for _g in ('g1','g2','g3'): _hdr=_hdr.replace(f'id="{_g}"',f'id="h{_g}"').replace(f'url(#{_g})',f'url(#h{_g})')
 _ftr=_re.search(r'<footer>.*?</footer>',H,_re.S).group(0).replace('href="#','href="index.html#').replace('"index.html#top" aria-label="Back','"#top" aria-label="Back')
 O=_head+'<body id="top" class="opage">'+_hdr+f'''<main><section class="blue osec"><div class="wrap"><div class="ohead"><p class="caps">Your order</p><h1>Your order</h1><p class="lead">Check the services you picked. Send the list and we reply within one working day with a clear quote, a date and a payment link.</p></div>
 <div class="ogrid"><div class="ocard"><div class="otop"><strong>Selected services</strong><span id="ocount"></span></div><ul class="olist" id="olist" aria-live="polite"></ul><div class="oempty" id="oempty" hidden><p>Your order is empty.</p></div><a class="btn iv obrowse" href="index.html#services">Browse services {AR}</a></div>
