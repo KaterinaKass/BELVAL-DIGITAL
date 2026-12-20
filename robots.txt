@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /game/
 Disallow: /gta/
 Disallow: /assets/img/gta/
+
+Sitemap: https://belval-digital.lu/sitemap.xml
